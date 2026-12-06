@@ -1,4 +1,13 @@
-# Arcanum Community Edition
+# Arcanum Community Edition (C++ Port)
+
+> [!NOTE]
+> **C++23 Fork (`main-cpp`):** This repository is a fork of [Arcanum Community Edition](https://github.com) migrated to compile natively under **C++23**.
+> 
+> **Key changes in this fork:**
+> - Configured CMake build system to compile the codebase as C++23 (`/TP`).
+> - Replaced implicit C-style conversions (`void*`, `enum`, `const char*`) with explicit C++ casts.
+> - Enabled unsigned `char` (`/J`) by default for proper Windows-1251 Cyrillic localization support.
+> - Added safety bounds checking for `SDL_GetKeyboardState` in SDL3.
 
 > [!IMPORTANT]
 > This is a beta, technology preview, or whatever other label you have in mind for a pre-release software.
@@ -23,48 +32,48 @@ You must own the game to play. Purchase your copy on [GOG](https://www.gog.com/g
     ├── arcanum3.dat
     ├── arcanum4.dat
     ├── modules
-    │   ├── Arcanum
-    │   │   ├── movies
-    │   │   │   ├── 00069.bik
-    │   │   │   ├── 01138.bik
-    │   │   │   ├── 02112.bik
-    │   │   │   ├── 50000.bik
-    │   │   │   ├── 51169.bik
-    │   │   │   ├── 91568.bik
-    │   │   │   ├── A0021.bik
-    │   │   │   ├── G0021.bik
-    │   │   │   └── movies.mes
-    │   │   └── sound
-    │   │       └── music
-    │   │           ├── Arcanum.mp3
-    │   │           ├── Caladon.mp3
-    │   │           ├── Caladon_Catacombs.mp3
-    │   │           ├── Cities.mp3
-    │   │           ├── Combat 1.mp3
-    │   │           ├── Combat 2.mp3
-    │   │           ├── Combat 3.mp3
-    │   │           ├── Combat 4.mp3
-    │   │           ├── Combat 5.mp3
-    │   │           ├── Combat 6.mp3
-    │   │           ├── CombatMusic.mp3
-    │   │           ├── Dungeons.mp3
-    │   │           ├── DwarvenMusic.mp3
-    │   │           ├── Interlude.mp3
-    │   │           ├── Isle_of_Despair.mp3
-    │   │           ├── Kerghan.mp3
-    │   │           ├── Mines.mp3
-    │   │           ├── Qintara.mp3
-    │   │           ├── Tarant.mp3
-    │   │           ├── Tarant_Sewers.mp3
-    │   │           ├── Towns.mp3
-    │   │           ├── Tulla.mp3
-    │   │           ├── Vendegoth.mp3
-    │   │           ├── Villages.mp3
-    │   │           ├── Void.mp3
-    │   │           └── Wilderness.mp3
-    │   ├── Arcanum.PATCH0
-    │   ├── Arcanum.dat
-    │   └── Vormantown.dat
+    │   ├── Arcanum
+    │   │   ├── movies
+    │   │   │   ├── 00069.bik
+    │   │   │   ├── 01138.bik
+    │   │   │   ├── 02112.bik
+    │   │   │   ├── 50000.bik
+    │   │   │   ├── 51169.bik
+    │   │   │   ├── 91568.bik
+    │   │   │   ├── A0021.bik
+    │   │   │   ├── G0021.bik
+    │   │   │   └── movies.mes
+    │   │   └── sound
+    │   │       └── music
+    │   │           ├── Arcanum.mp3
+    │   │           ├── Caladon.mp3
+    │   │           ├── Caladon_Catacombs.mp3
+    │   │           ├── Cities.mp3
+    │   │           ├── Combat 1.mp3
+    │   │           ├── Combat 2.mp3
+    │   │           ├── Combat 3.mp3
+    │   │           ├── Combat 4.mp3
+    │   │           ├── Combat 5.mp3
+    │   │           ├── Combat 6.mp3
+    │   │           ├── CombatMusic.mp3
+    │   │           ├── Dungeons.mp3
+    │   │           ├── DwarvenMusic.mp3
+    │   │           ├── Interlude.mp3
+    │   │           ├── Isle_of_Despair.mp3
+    │   │           ├── Kerghan.mp3
+    │   │           ├── Mines.mp3
+    │   │           ├── Qintara.mp3
+    │   │           ├── Tarant.mp3
+    │   │           ├── Tarant_Sewers.mp3
+    │   │           ├── Towns.mp3
+    │   │           ├── Tulla.mp3
+    │   │           ├── Vendegoth.mp3
+    │   │           ├── Villages.mp3
+    │   │           ├── Void.mp3
+    │   │           └── Wilderness.mp3
+    │   ├── Arcanum.PATCH0
+    │   ├── Arcanum.dat
+    │   └── Vormantown.dat
     └── tig.dat
     ```
 </details>
@@ -80,9 +89,8 @@ Download and copy `arcanum-ce.exe` to your `Arcanum` folder. It serves as a drop
 - Alternatively, you can extract the required files from the GOG installer:
 
 ```console
-$ sudo apt install innoextract
-$ innoextract ~/Downloads/setup_arcanum.exe -I app
-$ mv app Arcanum
+\$ sudo apt install innoextract
+\(innoextract ~/Downloads/setup_arcanum.exe -I app\) mv app Arcanum
 ```
 
 - Download and copy `arcanum-ce` to this folder.
@@ -99,9 +107,8 @@ $ mv app Arcanum
 - Alternatively, if you have Homebrew installed, you can extract the required files from the GOG installer:
 
 ```console
-$ brew install innoextract
-$ innoextract ~/Downloads/setup_arcanum.exe -I app
-$ mv app /Applications/Arcanum
+\$ brew install innoextract
+\(innoextract ~/Downloads/setup_arcanum.exe -I app\) mv app /Applications/Arcanum
 ```
 
 - Download and copy `Arcanum Community Edition.app` to this folder.
