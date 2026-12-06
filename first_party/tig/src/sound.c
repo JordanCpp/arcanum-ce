@@ -616,24 +616,25 @@ void tig_sound_set_volume_by_type(TigSoundType type, int volume)
 // 0x533830
 TigSoundType tig_sound_get_type(tig_sound_handle_t sound_handle)
 {
-    TigSoundType type;
+    const TigSoundType invalid_type = static_cast<TigSoundType>(0);
 
     if (!tig_sound_initialized) {
-        return 0;
+        return invalid_type;
     }
 
     if (!sound_handle_is_valid(sound_handle)) {
-        return 0;
+        return invalid_type;
     }
 
-    for (type = 0; type < TIG_SOUND_TYPE_COUNT; type++) {
-        if ((tig_sounds[sound_handle].flags & tig_sound_type_flags[type]) != 0) {
-            return type;
+    for (int i = 0; i < TIG_SOUND_TYPE_COUNT; i++) {
+        if ((tig_sounds[sound_handle].flags & tig_sound_type_flags[i]) != 0) {
+            return static_cast<TigSoundType>(i);
         }
     }
 
-    return 0;
+    return invalid_type;
 }
+
 
 // 0x533880
 void tig_sound_set_type(tig_sound_handle_t sound_handle, TigSoundType type)

@@ -488,7 +488,7 @@ bool tig_button_process_mouse_msg(TigMouseMessageData* mouse)
     }
 
     if (mouse->event == TIG_MESSAGE_MOUSE_LEFT_BUTTON_DOWN) {
-        int new_state;
+        TigButtonState new_state;
 
         button_index = tig_button_handle_to_index(button_handle);
 
@@ -674,7 +674,7 @@ int tig_button_radio_group_create(int count, tig_button_handle_t* button_handles
         btn->group = group;
     }
 
-    tig_button_state_change(button_handles[selected], 0);
+    tig_button_state_change(button_handles[selected], TIG_BUTTON_STATE_PRESSED);
 
     return TIG_OK;
 }

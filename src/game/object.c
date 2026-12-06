@@ -1855,7 +1855,7 @@ bool sub_43D9F0(int x, int y, int64_t* obj_ptr, unsigned int flags)
                 if (locks[col]) {
                     for (v60 = v3->num_hor_tiles[col] - 1; v60 >= 0; v60--) {
                         for (obj_node = sectors[col]->objects.heads[indexes[col]]; obj_node != NULL; obj_node = obj_node->next) {
-                            obj_type = obj_field_int32_get(obj_node->obj, OBJ_F_TYPE);
+                            obj_type = static_cast<ObjectType>(obj_field_int32_get(obj_node->obj, OBJ_F_TYPE));
                             if (!object_type_visibility[obj_type]) {
                                 continue;
                             }
@@ -4594,8 +4594,8 @@ ObjectRenderColors* render_color_array_alloc(void)
 void render_color_array_free(ObjectRenderColors* colors)
 {
     ObjectRenderColorsNode* node;
-
-    node = ((IndexedObjectRenderColors*)((unsigned char*)colors - offsetof(IndexedObjectRenderColors, colors)))->ptr;
+    
+    node = static_cast<ObjectRenderColorsNode*>(((IndexedObjectRenderColors*)((unsigned char*)colors - offsetof(IndexedObjectRenderColors, colors)))->ptr);
     node->next = object_render_color_array_node_head;
     object_render_color_array_node_head = node;
 }

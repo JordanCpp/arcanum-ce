@@ -303,10 +303,10 @@ void sub_4EE5E0(Packet100* pkt)
         ui_refresh_health_bar(obj_pool_perm_lookup(pkt->d.b.field_8));
         break;
     case 2:
-        ui_toggle_primary_button(pkt->d.a.field_8, pkt->d.a.field_C);
+        ui_toggle_primary_button(static_cast<UiPrimaryButton>(pkt->d.a.field_8), pkt->d.a.field_C);
         break;
     case 3:
-        ui_toggle_primary_button(pkt->d.a.field_8, pkt->d.a.field_C);
+        ui_toggle_primary_button(static_cast<UiPrimaryButton>(pkt->d.a.field_8), pkt->d.a.field_C);
         break;
     case 4:
         ui_schematic_feedback(pkt->d.c.field_8,

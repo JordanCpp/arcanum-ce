@@ -38,14 +38,14 @@ static int tig_mouse_state_button_up_flags[TIG_MOUSE_BUTTON_COUNT] = {
 };
 
 // 0x5BE864
-static int tig_message_mouse_button_down_flags[TIG_MOUSE_BUTTON_COUNT] = {
+static TigMessageMouseEvent tig_message_mouse_button_down_flags[TIG_MOUSE_BUTTON_COUNT] = {
     TIG_MESSAGE_MOUSE_LEFT_BUTTON_DOWN,
     TIG_MESSAGE_MOUSE_RIGHT_BUTTON_DOWN,
     TIG_MESSAGE_MOUSE_MIDDLE_BUTTON_DOWN,
 };
 
 // 0x5BE870
-static int tig_message_mouse_button_up_flags[TIG_MOUSE_BUTTON_COUNT] = {
+static TigMessageMouseEvent tig_message_mouse_button_up_flags[TIG_MOUSE_BUTTON_COUNT] = {
     TIG_MESSAGE_MOUSE_LEFT_BUTTON_UP,
     TIG_MESSAGE_MOUSE_RIGHT_BUTTON_UP,
     TIG_MESSAGE_MOUSE_MIDDLE_BUTTON_UP,

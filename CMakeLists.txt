@@ -1,10 +1,12 @@
 cmake_minimum_required(VERSION 3.13)
 
-project(arcanum LANGUAGES C)
+project(arcanum LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED YES)
 
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
 # ------------------------------------------------------------------------------
 # DEPENDENCIES
 # ------------------------------------------------------------------------------
@@ -317,6 +319,8 @@ set(SRCS
     "src/main.c"
 )
 
+set_source_files_properties(${SRCS} PROPERTIES LANGUAGE CXX)
+
 if(ANDROID)
     add_library(arcanum-ce SHARED)
 else()
@@ -326,6 +330,10 @@ endif()
 target_sources(arcanum-ce PUBLIC
     ${SRCS}
 )
+
+if(MSVC)
+    target_compile_options(arcanum-ce PRIVATE /J)
+endif()
 
 target_include_directories(arcanum-ce PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/src"

@@ -31,8 +31,16 @@ void tig_kb_exit(void)
 // 0x52B340
 bool tig_kb_is_key_pressed(SDL_Scancode scancode)
 {
-    return SDL_GetKeyboardState(NULL)[scancode];
+    int numkeys = 0;
+    const bool* state = SDL_GetKeyboardState(&numkeys);
+
+    if (state == nullptr || scancode < 0 || scancode >= numkeys) {
+        return false;
+    }
+
+    return state[scancode];
 }
+
 
 // 0x52B350
 bool tig_kb_get_modifier(SDL_Keymod keymod)

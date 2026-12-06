@@ -1156,7 +1156,7 @@ bool intgame_load(GameLoadInfo* load_info)
     if (tig_file_fread(&intgame_map_button, sizeof(intgame_map_button), 1, load_info->stream) != 1) return false;
 
     for (btn = 0; btn < UI_PRIMARY_BUTTON_COUNT; btn++) {
-        intgame_refresh_primary_button(btn);
+        intgame_refresh_primary_button(static_cast<UiPrimaryButton>(btn));
     }
 
     intgame_counters_refresh();
@@ -3938,7 +3938,7 @@ bool sub_5501C0(void)
     }
 
     for (index = 1; index < 11; index++) {
-        iso_interface_window_disable(index);
+        iso_interface_window_disable(static_cast<RotatingWindowType>(index));
     }
 
     sub_5503F0(ROTWIN_TYPE_MSG, 100);
@@ -4095,7 +4095,7 @@ void intgame_message_window_display_msg(UiMessage* ui_message)
 }
 
 // 0x550770
-void intgame_message_window_display_str(int a1, char* str)
+void intgame_message_window_display_str(int a1, const char* str)
 {
     UiMessage ui_message;
 
@@ -4103,10 +4103,10 @@ void intgame_message_window_display_str(int a1, char* str)
 
     if (dword_64C6D4 != NULL) {
         ui_message.type = UI_MSG_TYPE_FEEDBACK;
-        ui_message.str = str;
+        ui_message.str = const_cast<char*>(str);
         dword_64C6D4(&ui_message);
     } else if (intgame_iso_interface_created) {
-        intgame_message_window_write_text_centered(str, &(intgame_rotwin_text_frame[intgame_iso_window_type].rect));
+        intgame_message_window_write_text_centered(const_cast<char*>(str), &(intgame_rotwin_text_frame[intgame_iso_window_type].rect));
     }
 }
 
@@ -5083,7 +5083,7 @@ bool intgame_mode_set(IntgameMode mode)
             return true;
         }
 
-        mode = 0;
+        mode = static_cast<IntgameMode>(0);
         v18 = false;
         v2 = false;
         v17 = false;

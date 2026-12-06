@@ -1170,7 +1170,7 @@ int tig_art_anim_data(tig_art_id_t art_id, TigArtAnimData* data)
 
     cache_entry = &(tig_art_cache_entries[cache_entry_index]);
 
-    data->flags = cache_entry->hdr.flags;
+    data->flags = static_cast<TigArtAnimFlags>(cache_entry->hdr.flags);
     data->fps = cache_entry->hdr.fps;
     data->bpp = tig_art_bits_per_pixel;
     data->num_frames = cache_entry->hdr.num_frames;

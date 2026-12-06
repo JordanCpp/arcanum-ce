@@ -244,7 +244,7 @@ bool proto_init(GameInitInfo* init_info)
     tig_file_mkdir("proto");
 
     for (index = 0; index < OBJ_TYPE_COUNT; index++) {
-        dword_5E882C[index] = sub_468860(sub_468600(index));
+        dword_5E882C[index] = sub_468860(sub_468600(static_cast<ObjectType>(index)));
     }
 
     rescan = false;
@@ -331,20 +331,21 @@ int64_t sub_4685A0(int a1)
 // 0x4685D0
 ObjectType sub_4685D0(int description)
 {
-    ObjectType object_type;
+    int i;
 
-    for (object_type = OBJ_TYPE_WALL; object_type < OBJ_TYPE_MONSTER; object_type++) {
-        if (description < dword_5B37FC[object_type + 1]) {
+    for (i = OBJ_TYPE_WALL; i < OBJ_TYPE_MONSTER; i++) {
+        if (description < dword_5B37FC[i + 1]) {
             break;
         }
     }
 
-    if (object_type == OBJ_TYPE_MONSTER) {
-        object_type = OBJ_TYPE_NPC;
+    if (i == OBJ_TYPE_MONSTER) {
+        return OBJ_TYPE_NPC;
     }
 
-    return object_type;
+    return static_cast<ObjectType>(i);
 }
+
 
 // 0x468600
 int sub_468600(ObjectType object_type)
@@ -467,10 +468,9 @@ int sub_468720(ObjectType object_type)
 // 0x468800
 void sub_468800(void)
 {
-    ObjectType object_type;
     int description;
 
-    for (object_type = 0; object_type < OBJ_TYPE_COUNT; object_type++) {
+    for (int object_type = 0; object_type < OBJ_TYPE_COUNT; object_type++) {
         for (description = dword_5B37FC[object_type]; description < dword_5B384C[object_type]; description++) {
             obj_deallocate(obj_pool_perm_lookup(sub_468860(description)));
         }

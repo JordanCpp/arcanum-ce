@@ -430,7 +430,7 @@ bool wmap_rnd_mod_load(void)
     // The 54 is a fixed set of tables covering the nine encounter-eligible
     // terrain types × three power tiers × two time-of-day variants.
     num_tables = atoi(mes_file_entry.str) + 54;
-    wmap_rnd_encounter_tables = MALLOC(sizeof(*wmap_rnd_encounter_tables) * num_tables);
+    wmap_rnd_encounter_tables = static_cast<WmapRndEncounterTable*>(MALLOC(sizeof(*wmap_rnd_encounter_tables) * num_tables));
 
     for (table_idx = 0; table_idx < num_tables; table_idx++) {
         table = &(wmap_rnd_encounter_tables[table_idx]);
@@ -1028,7 +1028,8 @@ bool wmap_rnd_check(int64_t loc)
     }
 
     // Determine the encounter terrain type from the tile's base terrain.
-    wmap_rnd_terrain_type = wmap_rnd_determine_terrain(loc);
+    wmap_rnd_terrain_type = static_cast<WmapTerrainType>(wmap_rnd_determine_terrain(loc));
+
     if (wmap_rnd_terrain_type == WMAP_TERRAIN_TYPE_INVALID) {
         return false;
     }

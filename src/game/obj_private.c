@@ -274,7 +274,7 @@ void obj_data_store(ObjDataDescriptor* descr)
         if (descr->storage.value64 != 0) {
             // Allocate the backing int64 on demand if not yet present.
             if (*(int64_t**)descr->ptr == NULL) {
-                *(int64_t**)descr->ptr = MALLOC(sizeof(int64_t));
+                *(int64_t**)descr->ptr = static_cast<int64_t*>(MALLOC(sizeof(int64_t)));
             }
             **(int64_t**)descr->ptr = descr->storage.value64;
         } else {
@@ -328,7 +328,7 @@ void obj_data_store(ObjDataDescriptor* descr)
         if (descr->storage.oid.type != OID_TYPE_NULL) {
             // Non-null handle: allocate `ObjectID` on demand and copy into it.
             if (*(ObjectID**)descr->ptr == NULL) {
-                *(ObjectID**)descr->ptr = MALLOC(sizeof(ObjectID));
+                *(ObjectID**)descr->ptr = (ObjectID*)MALLOC(sizeof(ObjectID));
             }
             **(ObjectID**)descr->ptr = descr->storage.oid;
             break;
@@ -1528,7 +1528,7 @@ void bitset_grow(int id, int cnt)
 
     if (bitset_storage_size + cnt > bitset_storage_capacity) {
         bitset_storage_capacity += ((bitset_storage_size + cnt - bitset_storage_capacity - 1) / BITSET_STORAGE_GROWTH_STEP + 1) * BITSET_STORAGE_GROWTH_STEP;
-        bitset_storage = REALLOC(bitset_storage, sizeof(*bitset_storage) * bitset_storage_capacity);
+        bitset_storage = (int*)REALLOC(bitset_storage, sizeof(*bitset_storage) * bitset_storage_capacity);
     }
 
     // Shift the data of all bitsets that come after `id` to make room.

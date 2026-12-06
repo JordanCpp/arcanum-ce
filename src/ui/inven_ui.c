@@ -674,7 +674,7 @@ void sub_572640(int64_t pc_obj, int64_t target_obj, int mode)
     if (mode == INVEN_UI_MODE_BARTER) {
         substitute_inventory_obj = critter_substitute_inventory_get(target_obj);
         if (substitute_inventory_obj != OBJ_HANDLE_NULL) {
-            prototype_obj = sub_468570(8);
+            prototype_obj = sub_468570(static_cast<ObjectType>(8));
             gold_obj = sub_462540(substitute_inventory_obj, prototype_obj, 0);
             while (gold_obj != OBJ_HANDLE_NULL) {
                 amt = item_gold_get(gold_obj);
@@ -720,7 +720,7 @@ bool inven_ui_create(int64_t pc_obj, int64_t target_obj, int mode)
     tig_button_handle_t button_group[2];
     unsigned int critter_flags2;
 
-    inven_ui_mode = mode;
+    inven_ui_mode = static_cast<InvenUiMode>(mode);
     qword_6813A8 = target_obj;
     qword_682C78 = target_obj;
     inven_ui_target_panel = INVEN_UI_PANEL_INVENTORY;

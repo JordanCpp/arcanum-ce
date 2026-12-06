@@ -998,14 +998,17 @@ tig_sound_handle_t gsound_play_sfx_at_xy_ex(int id, int loops, int64_t x, int64_
         return TIG_SOUND_HANDLE_INVALID;
     }
 
-    gsound_calc_positional_params(x, y, &volume, &extra_volume, size);
+    TigSoundPositionalSize positional_size = static_cast<TigSoundPositionalSize>(size);
+
+    gsound_calc_positional_params(x, y, &volume, &extra_volume, positional_size);
 
     sound_handle = gsound_play_sfx_ex(id, loops, volume, extra_volume);
     tig_sound_set_position(sound_handle, x, y);
-    tig_sound_set_positional_size(sound_handle, size);
+    tig_sound_set_positional_size(sound_handle, positional_size);
 
     return sound_handle;
 }
+
 
 /**
  * Plays an SFX positionally at a map location using the default LARGE size.

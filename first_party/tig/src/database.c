@@ -76,17 +76,17 @@ TigDatabase* tig_database_open(const char* path)
 
     if (fseek(stream, -12, SEEK_END) != 0) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     if (fread(&id, sizeof(id), 1, stream) != 1) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     if (fread(&name_table_size, sizeof(name_table_size), 1, stream) != 1) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     if (id == FOURCC_DAT) {
@@ -94,50 +94,50 @@ TigDatabase* tig_database_open(const char* path)
     } else if (id == FOURCC_DAT1) {
         if (fseek(stream, -24, SEEK_END) != 0) {
             fclose(stream);
-            return false;
+            return nullptr;
         }
 
         if (fread(&guid, sizeof(guid), 1, stream) != 1) {
             fclose(stream);
-            return false;
+            return nullptr;
         }
 
         if (fread(&id, sizeof(id), 1, stream) != 1) {
             fclose(stream);
-            return false;
+            return nullptr;
         }
     } else {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     if (fread(&entry_table_offset, sizeof(entry_table_offset), 1, stream) != 1) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     if (fseek(stream, -4 - entry_table_offset, SEEK_END) != 0) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     if (fread(&entry_table_size, sizeof(entry_table_size), 1, stream) != 1) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     pos = ftell(stream);
     if (pos == -1
         || fseek(stream, 0, SEEK_END) != 0) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     size = ftell(stream);
     if (size == -1
         || fseek(stream, pos, SEEK_SET) != 0) {
         fclose(stream);
-        return false;
+        return nullptr;
     }
 
     offset = (int)size - entry_table_size - entry_table_offset;
@@ -194,7 +194,7 @@ TigDatabase* tig_database_open(const char* path)
         FREE(database->name_table);
         FREE(database->entries);
         FREE(database);
-        return false;
+        return nullptr;
     }
 
     database->next = tig_database_open_databases_head;
@@ -400,7 +400,7 @@ TigDatabaseFileHandle* tig_database_fopen(TigDatabase* database, const char* fil
     TigDatabaseEntry* entry;
 
     if (!tig_database_get_entry(database, file_name, &entry)) {
-        return false;
+        return nullptr;
     }
 
     return tig_database_fopen_entry(database, entry, mode);

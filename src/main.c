@@ -555,7 +555,7 @@ void main_loop(void)
                                     UiMessage ui_message;
 
                                     ui_message.type = UI_MSG_TYPE_FEEDBACK;
-                                    ui_message.str = "Cheater! Here's $1000!";
+                                    ui_message.str = const_cast<char*>("Cheater! Here's $1000!");
                                     ui_display_msg(&ui_message);
 
                                     int64_t gold_obj;

@@ -324,7 +324,7 @@ static int dword_5C9B18 = -1;
 // 0x5C9B20
 static TextEdit wmap_ui_textedit = {
     0,
-    "",
+    const_cast<char*>(""),
     50,
     wmap_ui_textedit_on_enter,
     wmap_ui_textedit_on_change,
@@ -882,7 +882,7 @@ void wmap_ui_destroy(void)
     int tile;
 
     for (mode = 0; mode < WMAP_UI_MODE_COUNT; mode++) {
-        wmap_ui_mode = mode;
+        wmap_ui_mode = static_cast<WmapUiMode>(mode);
 
         if ((wmap_ui_mode_info[mode].flags & 0x1) != 0) {
             if (tig_video_buffer_destroy(wmap_ui_mode_info[mode].video_buffer) == TIG_OK) {
@@ -1604,7 +1604,7 @@ bool wmap_ui_create(void)
     sub_563590(&(wmap_ui_mode_info[wmap_ui_mode].field_3C), false);
 
     mode = wmap_ui_mode;
-    wmap_ui_mode = -1;
+    wmap_ui_mode = static_cast<WmapUiMode>(-1);
     wmap_ui_mode_set(mode);
 
     dword_5C9B18 = -1;
@@ -2632,8 +2632,8 @@ bool wmap_load_townmap_info(void)
     wmap_info->num_vert_tiles = wmap_ui_tmi.num_vert_tiles;
     wmap_info->num_tiles = wmap_ui_tmi.num_hor_tiles * wmap_ui_tmi.num_vert_tiles;
     wmap_info->tiles = (WmapTile*)CALLOC(sizeof(*wmap_info->tiles), wmap_info->num_tiles);
-
-    if (!wmTileArtLockMode(2, 0)) {
+    
+    if (!wmTileArtLockMode(static_cast<WmapUiMode>(2), 0)) {
         tig_debug_printf("wmap_load_townmap_info: ERROR: wmTileArtLockMode failed!\n");
         exit(EXIT_FAILURE);
     }
@@ -2643,8 +2643,9 @@ bool wmap_load_townmap_info(void)
     wmap_info->map_width = wmap_info->tile_width * wmap_info->num_hor_tiles;
     wmap_info->map_height = wmap_info->tile_height * wmap_info->num_vert_tiles;
 
-    wmTileArtUnlockMode(2, 0);
-    wmTileArtUnloadMode(2, 0);
+    wmTileArtUnlockMode(static_cast<WmapUiMode>(2), 0);
+    wmTileArtUnloadMode(static_cast<WmapUiMode>(2), 0);
+
 
     for (index = 0; index < wmap_info->num_tiles; index++) {
         sub_562F90(&(wmap_info->tiles[index]));
@@ -3387,7 +3388,7 @@ void sub_564000(int a1)
     v1[0] = WMAP_NOTE_TYPE_NOTE;
     v1[1] = WMAP_NOTE_TYPE_SKULL;
     v1[2] = WMAP_NOTE_TYPE_CHEST;
-    dword_66D89C = v1[a1];
+    dword_66D89C = static_cast<WmapNoteType>(v1[a1]);
 }
 
 // 0x564030
@@ -3877,8 +3878,8 @@ void wmap_ui_mark_townmap(int64_t obj)
     note.type = WMAP_NOTE_TYPE_QUEST;
 
     dword_66D878 = pc_townmap;
-
-    if (!wmap_note_add_mode(&note, 2)) {
+    
+    if (!wmap_note_add_mode(&note, static_cast<WmapUiMode>(2))) {
         tig_debug_printf("WmapUI: WARNING: Attempt to mark TownMap Failed: Note didn't Add!\n");
     }
 }

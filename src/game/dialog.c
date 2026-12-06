@@ -1326,11 +1326,11 @@ int sub_414F50(DialogState* a1, int* a2)
     }
 
     dialog = &(dialog_files[a1->dlg]);
-    entry = bsearch(&key,
+    entry = static_cast<DialogFileEntry*>(bsearch(&key,
         dialog->entries,
         dialog->entries_length,
         sizeof(key),
-        dialog_entry_compare);
+        dialog_entry_compare));
 
     if (entry == NULL) {
         return 0;
@@ -2344,11 +2344,12 @@ bool dialog_search(int dlg, DialogFileEntry* entry)
 {
     DialogFileEntry* found;
 
-    found = bsearch(entry,
+    found = static_cast<DialogFileEntry*>(bsearch(entry,
         dialog_files[dlg].entries,
         dialog_files[dlg].entries_length,
         sizeof(*entry),
-        dialog_entry_compare);
+        dialog_entry_compare));
+
     if (found == NULL) {
         return false;
     }

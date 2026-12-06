@@ -125,7 +125,7 @@ bool invensource_init(GameInitInfo* init_info)
             return false;
         }
 
-        invensource_sets = MALLOC(sizeof(*invensource_sets) * invensource_num_sets);
+        invensource_sets = (NamedInvenSourceSet*)MALLOC(sizeof(*invensource_sets) * invensource_num_sets);
 
         // Parse the message files into the sets array.
         if (!parse_set_data(invensource_mes_file, invensourcebuy_mes_file)) {

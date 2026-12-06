@@ -148,7 +148,7 @@ void monstergen_get(int64_t obj, GeneratorInfo* info)
     info->max_total = (data >> 7) & 0x7F;
     info->cur_total = data & 0x7F;
     info->cur_concurrent = monstergen_concurrent_get(info->id);
-    info->rate = (obj_field_int32_get(obj, OBJ_F_NPC_FLAGS) >> 21) & (GENERATOR_RATE_COUNT - 1);
+    info->rate = static_cast<GeneratorRate>((obj_field_int32_get(obj, OBJ_F_NPC_FLAGS) >> 21) & (GENERATOR_RATE_COUNT - 1));
     info->enabled = !monstergen_is_disabled(info->id);
 }
 

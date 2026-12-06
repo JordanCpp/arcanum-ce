@@ -204,7 +204,7 @@ SpellUiActivate spell_ui_activate(int64_t obj, int spl)
 
     if (!combat_check_cast_spell(qword_683500)) {
         dword_683508 = false;
-        return false;
+        return static_cast<SpellUiActivate>(0);
     }
 
     target_flags_set(tgt);

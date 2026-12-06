@@ -29,10 +29,11 @@ bool sector_light_list_reset(SectorLightList* list)
     while (node != NULL) {
         next = node->next;
 
-        if (sub_4DD110(node->data)) {
-            sub_4D9570(node->data);
+        Light* light = static_cast<Light*>(node->data);
+        if (sub_4DD110(light)) {
+            sub_4D9570(light);
         } else {
-            light_stop_animating(node->data);
+            light_stop_animating(light);
         }
         sector_block_list_node_destroy(node);
 
@@ -44,6 +45,7 @@ bool sector_light_list_reset(SectorLightList* list)
 
     return true;
 }
+
 
 // 0x4F71B0
 bool sector_light_list_exit(SectorLightList* list)
@@ -241,9 +243,10 @@ bool sector_light_list_save(SectorLightList* list, TigFile* stream)
 
     node = list->head;
     while (node != NULL) {
-        if (sub_4DD110(node->data)) {
-            light_clear_modified(node->data);
-            if (!light_write(stream, node->data)) {
+        Light* light = static_cast<Light*>(node->data);
+        if (sub_4DD110(light)) {
+            light_clear_modified(light);
+            if (!light_write(stream, light)) {
                 return false;
             }
             cnt++;
@@ -273,6 +276,7 @@ bool sector_light_list_save(SectorLightList* list, TigFile* stream)
     return true;
 }
 
+
 // 0x4F7710
 bool sector_light_list_is_modified(SectorLightList* list)
 {
@@ -284,8 +288,9 @@ bool sector_light_list_is_modified(SectorLightList* list)
 
     node = list->head;
     while (node != NULL) {
-        if (sub_4DD110(node->data)
-            && light_is_modified(node->data)) {
+        Light* light = static_cast<Light*>(node->data);
+        if (sub_4DD110(light)
+            && light_is_modified(light)) {
             return true;
         }
         node = node->next;
@@ -293,6 +298,7 @@ bool sector_light_list_is_modified(SectorLightList* list)
 
     return false;
 }
+
 
 // 0x4F7760
 bool sector_light_list_save_with_dif(SectorLightList* list, TigFile* stream)

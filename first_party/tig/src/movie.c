@@ -135,7 +135,7 @@ int tig_movie_play(const char* path, TigMovieFlags movie_flags, int sound_track)
 
     if (key != -1) {
         // Wait until the key is released.
-        while (tig_kb_is_key_pressed(key)) {
+        while (tig_kb_is_key_pressed(static_cast<SDL_Scancode>(key))) {
             tig_ping();
         }
     }
@@ -260,7 +260,7 @@ s32 BINKCALL SdlMixerOpen(struct BINKSND* snd, u32 freq, s32 bits, s32 chans, u3
     MIX_GetMixerFormat(mixer, &dst_spec);
 
     snddata->min_buffer_size = 16536;
-    snddata->buffer = SDL_malloc(snddata->min_buffer_size * 2);
+    snddata->buffer = (u8*)SDL_malloc(snddata->min_buffer_size * 2);
     if (snddata->buffer == NULL) {
         return 0;
     }

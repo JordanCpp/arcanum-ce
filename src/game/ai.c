@@ -3128,7 +3128,7 @@ int ai_can_speak(int64_t npc_obj, int64_t pc_obj, bool a3)
 }
 
 // 0x4AD950
-int ai_check_follow(int64_t npc_obj, int64_t pc_obj, bool ignore_charisma_limits)
+AiFollow ai_check_follow(int64_t npc_obj, int64_t pc_obj, bool ignore_charisma_limits)
 {
     int64_t mind_controlled_by_obj;
     int64_t leader_obj;
@@ -4212,9 +4212,9 @@ void ai_npc_fighting_toggle(void)
 
     ui_message.type = UI_MSG_TYPE_EXCLAMATION;
     if (ai_npc_fighting_enabled) {
-        ui_message.str = "NPC fighting is ON";
+        ui_message.str = const_cast<char*>("NPC fighting is ON");
     } else {
-        ui_message.str = "NPC fighting is OFF";
+        ui_message.str = const_cast<char*>("NPC fighting is OFF");
     }
     ui_display_msg(&ui_message);
 }

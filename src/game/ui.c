@@ -36,7 +36,7 @@ bool ui_timeevent_process(TimeEvent* timeevent)
     } else {
         tig_idxtable_get(&stru_5E87C8, timeevent->params[1].integer_value, &ui_message);
         ui_display_msg(&ui_message);
-        FREE(ui_message.str);
+        FREE(const_cast<char*>(ui_message.str));
     }
 
     return true;

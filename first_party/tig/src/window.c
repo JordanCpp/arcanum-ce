@@ -1079,8 +1079,8 @@ int tig_window_tint(tig_window_handle_t window_handle, TigRect* rect, int a3, in
         // No intersection, nothing to refresh.
         return TIG_OK;
     }
-
-    rc = tig_video_buffer_tint(win->video_buffer, &dirty_rect, a3, a4);
+    
+    rc = tig_video_buffer_tint(win->video_buffer, &dirty_rect, a3, static_cast<TigVideoBufferTintMode>(a4));
 
     dirty_rect.x += win->frame.x;
     dirty_rect.y += win->frame.y;

@@ -93,7 +93,7 @@ void tig_message_ping(void)
     tig_message_enqueue(&message);
 
     for (index = 0; index < tig_message_key_handlers_count; index++) {
-        if (tig_kb_is_key_pressed(tig_message_key_handlers[index].key)) {
+        if (tig_kb_is_key_pressed(static_cast<SDL_Scancode>(tig_message_key_handlers[index].key))) {
             if (!tig_message_key_triggers[index]) {
                 tig_message_key_triggers[index] = true;
                 tig_message_key_handlers[index].callback(tig_message_key_handlers[index].key);

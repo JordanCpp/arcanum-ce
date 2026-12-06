@@ -187,7 +187,7 @@ void cyclic_ui_control_init(CyclicUiControlInfo* info)
 {
     info->x = 0;
     info->y = 0;
-    info->type = 0;
+    info->type = static_cast<CyclicUiControlType>(0);
     info->max_value = 0;
     info->title = NULL;
     info->mes_file_path = NULL;

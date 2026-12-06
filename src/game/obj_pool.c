@@ -640,7 +640,7 @@ void obj_pool_perm_clear(void)
     int write_idx;
 
     cnt = 0;
-    scratch = MALLOC(sizeof(*scratch) * obj_pool_perm_oid_table_size);
+    scratch = (PermOidLookupEntry*)MALLOC(sizeof(*scratch) * obj_pool_perm_oid_table_size);
 
     // Walk backward through the table, collecting `OID_TYPE_A` entries into the
     // tail of scratch (also backward) so their original order is preserved.

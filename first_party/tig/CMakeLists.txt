@@ -63,6 +63,8 @@ set(SRCS
     "src/window.c"
 )
 
+set_source_files_properties(${SRCS} PROPERTIES LANGUAGE CXX)
+
 add_library(tig_common INTERFACE)
 
 target_include_directories(tig_common INTERFACE
@@ -92,6 +94,11 @@ add_library(tig STATIC
     ${HDRS}
     ${SRCS}
 )
+
+if(MSVC)
+    target_compile_options(tig PRIVATE /TP)
+    target_compile_options(tig PRIVATE /J)
+endif()
 
 # Derive settings from common library.
 target_link_libraries(tig PUBLIC tig_common)

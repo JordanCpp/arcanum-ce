@@ -599,6 +599,7 @@ void sub_4E8CE0(int a1, int a2, int a3, int a4, uint16_t* value)
 int sub_4E8D60(int a1, int a2, int a3)
 {
     // TODO: Incomplete.
+    return 0;
 }
 
 // 0x4E8DC0
@@ -910,7 +911,7 @@ void sub_4E9490(void* dst, void* src, int size)
     strm.zalloc = Z_NULL;
     strm.zfree = Z_NULL;
     strm.opaque = Z_NULL;
-    strm.next_in = src;
+    strm.next_in = static_cast<Bytef*>(src);
     strm.avail_in = 0;
 
     rc = inflateInit(&strm);
@@ -919,9 +920,9 @@ void sub_4E9490(void* dst, void* src, int size)
         exit(EXIT_FAILURE);
     }
 
-    strm.next_out = dst;
+    strm.next_out = static_cast<Bytef*>(dst);
     strm.avail_in = size;
-    strm.next_in = src;
+    strm.next_in = static_cast<Bytef*>(src);
     strm.avail_out = 2 * (int)terrain_header.width;
 
     rc = inflate(&strm, Z_FINISH);

@@ -2356,11 +2356,11 @@ void combat_process_crit_hit(CombatContext* combat)
     npc_attacks_pc = target_obj_type == OBJ_TYPE_PC
         && attacker_obj_type == OBJ_TYPE_NPC;
 
-    crit_body_type = obj_field_int32_get(combat->target_obj, OBJ_F_CRITTER_CRIT_HIT_CHART);
+    crit_body_type = static_cast<CritBodyType>(obj_field_int32_get(combat->target_obj, OBJ_F_CRITTER_CRIT_HIT_CHART));
 
     if (combat->weapon_obj != OBJ_HANDLE_NULL
         && obj_field_int32_get(combat->weapon_obj, OBJ_F_TYPE) == OBJ_TYPE_WEAPON) {
-        crit_hit_type = obj_field_int32_get(combat->weapon_obj, OBJ_F_WEAPON_CRIT_HIT_CHART);
+        crit_hit_type = static_cast<CritHitType>(obj_field_int32_get(combat->weapon_obj, OBJ_F_WEAPON_CRIT_HIT_CHART));
         if ((combat->flags & 0x20000) == 0) {
             chance = item_adjust_magic(combat->weapon_obj,
                 combat->attacker_obj,
@@ -2507,7 +2507,7 @@ void combat_process_crit_miss(CombatContext* combat)
 
     if (combat->weapon_obj != OBJ_HANDLE_NULL) {
         if (obj_field_int32_get(combat->weapon_obj, OBJ_F_TYPE) == OBJ_TYPE_WEAPON) {
-            crit_miss_type = obj_field_int32_get(combat->weapon_obj, OBJ_F_WEAPON_CRIT_MISS_CHART);
+            crit_miss_type = static_cast<CritMissType>(obj_field_int32_get(combat->weapon_obj, OBJ_F_WEAPON_CRIT_MISS_CHART));
             if ((combat->flags & 0x20000) == 0) {
                 chance = item_adjust_magic(combat->weapon_obj,
                     combat->attacker_obj,
@@ -2609,7 +2609,6 @@ void combat_calc_dmg(CombatContext* combat)
     unsigned int critter_flags = 0;
     unsigned int critter_flags2 = 0;
     unsigned int spell_flags = 0;
-    DamageType damage_type;
     int min_damage;
     int max_damage;
     int damage;
@@ -2624,7 +2623,9 @@ void combat_calc_dmg(CombatContext* combat)
         spell_flags = obj_field_int32_get(combat->target_obj, OBJ_F_SPELL_FLAGS);
     }
 
-    for (damage_type = 0; damage_type < DAMAGE_TYPE_COUNT; damage_type++) {
+    for (int i = 0; i < DAMAGE_TYPE_COUNT; i++) {
+        DamageType damage_type = static_cast<DamageType>(i);
+
         item_weapon_damage(combat->weapon_obj,
             combat->attacker_obj,
             damage_type,

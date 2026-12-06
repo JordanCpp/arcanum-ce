@@ -1009,6 +1009,7 @@ int sub_4209C0(WmapPathInfo* path_info)
 int sub_420E30(PathCreateInfo* path_create_info, tig_duration_t ms)
 {
     // TODO: Incomplete.
+    return 0;
 }
 
 // 0x421AC0

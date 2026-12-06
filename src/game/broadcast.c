@@ -34,7 +34,7 @@ typedef struct BroadcastCommand {
 } BroadcastCommand;
 
 static int broadcast_match_str_to_base_type(const char* str);
-static int broadcast_match_str_to_cmd_type(const char* str);
+static BroadcastCommandType broadcast_match_str_to_cmd_type(const char* str);
 static void sub_4C3B90(void);
 
 // 0x5FDC4C
@@ -465,7 +465,7 @@ void broadcast_msg_client(int64_t pc_obj, Broadcast* bcast)
 }
 
 // 0x4C3B40
-int broadcast_match_str_to_cmd_type(const char* str)
+BroadcastCommandType broadcast_match_str_to_cmd_type(const char* str)
 {
     int index;
 
@@ -475,7 +475,7 @@ int broadcast_match_str_to_cmd_type(const char* str)
 
     for (index = 0; index < num_broadcast_commands; index++) {
         if (SDL_strcasecmp(str, broadcast_commands[index].str) == 0) {
-            return broadcast_commands[index].type;
+            return static_cast<BroadcastCommandType>(broadcast_commands[index].type);
         }
     }
 

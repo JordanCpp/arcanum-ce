@@ -2782,7 +2782,7 @@ char* sub_543040(int index)
     if (mainmenu_ui_gsl.names != NULL) {
         return mainmenu_ui_gsl.names[index] + 8;
     } else {
-        return "";
+        return const_cast<char*>("");
     }
 }
 
@@ -3700,8 +3700,8 @@ void mainmenu_ui_new_char_refresh(TigRect* rect)
         if (tig_window_fill(mainmenu_ui_window_handle, &mainmenu_ui_shared_char_name_rect, tig_color_make(0, 0, 0)) != TIG_OK) {
             tig_debug_printf("MainMenu-UI: mmUINewCharRefreshFunc: ERROR: Window Fill Failed.\n");
         }
-
-        str = mainmenu_ui_textedit_buffer[0] != '\0' ? mainmenu_ui_textedit_buffer : " ";
+        
+        str = mainmenu_ui_textedit_buffer[0] != '\0' ? mainmenu_ui_textedit_buffer : const_cast<char*>(" ");
 
         // FIXME: Useless.
         mes_file_entry.num = 500; // "Choose Name"
@@ -5141,7 +5141,7 @@ bool mainmenu_ui_message_filter(TigMessage* msg)
                         }
 
                         mainmenu_ui_close(false);
-                        mainmenu_ui_window_type = window->buttons[idx].field_10;
+                        mainmenu_ui_window_type = static_cast<MainMenuWindowType>(window->buttons[idx].field_10);
                         mainmenu_ui_open();
                         return true;
                     }
@@ -5275,7 +5275,7 @@ bool mainmenu_ui_message_filter(TigMessage* msg)
                 return false;
             case MM_WINDOW_1:
                 mainmenu_ui_close(false);
-                mainmenu_ui_window_type = 2;
+                mainmenu_ui_window_type = static_cast<MainMenuWindowType>(2);
                 mainmenu_ui_open();
                 return true;
             case MM_WINDOW_MAINMENU:
@@ -5283,7 +5283,7 @@ bool mainmenu_ui_message_filter(TigMessage* msg)
                     && dword_64C43C > 1) {
                     gsound_play_sfx(0, 1);
                     sub_5412D0();
-                    mainmenu_ui_window_type = 0;
+                    mainmenu_ui_window_type = static_cast<MainMenuWindowType>(0);
                     mainmenu_ui_exit_game();
                 }
                 return false;
@@ -5405,7 +5405,7 @@ bool mainmenu_ui_message_filter(TigMessage* msg)
                 }
 
                 mainmenu_ui_close(false);
-                mainmenu_ui_window_type = window->buttons[idx].field_10;
+                mainmenu_ui_window_type = static_cast<MainMenuWindowType>(window->buttons[idx].field_10);
                 mainmenu_ui_open();
                 return true;
             }
@@ -5630,7 +5630,7 @@ void sub_5480C0(int a1)
                 sub_5412D0();
             } else {
                 mainmenu_ui_close(false);
-                mainmenu_ui_window_type++;
+                mainmenu_ui_window_type = static_cast<MainMenuWindowType>(static_cast<int>(mainmenu_ui_window_type) + 1);
                 mainmenu_ui_open();
             }
         }

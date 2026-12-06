@@ -79,12 +79,12 @@ static void sub_44B030(ScriptAction* action, ScriptState* state);
 static void sub_44B170(ScriptAction* action, ScriptState* state);
 static void script_float_line(ScriptAction* action, ScriptState* state);
 static void script_print_line(ScriptAction* action, ScriptState* state);
-static int script_resolve_focus_obj(ScriptFocusObject type, int index, ScriptState* state, int64_t* objs, ObjectList* l);
-static void sub_44B8F0(ScriptFocusObject type, ObjectList* l);
-static int64_t script_get_obj(ScriptFocusObject type, int index, ScriptState* state);
-static void script_set_obj(ScriptFocusObject type, int index, ScriptState* state, int64_t obj);
-static int script_get_value(ScriptValueType type, int index, ScriptState* state);
-static void script_set_value(ScriptValueType type, int index, ScriptState* state, int value);
+static int script_resolve_focus_obj(int type, int index, ScriptState* state, int64_t* objs, ObjectList* l);
+static void sub_44B8F0(int type, ObjectList* l);
+static int64_t script_get_obj(int type, int index, ScriptState* state);
+static void script_set_obj(int type, int index, ScriptState* state, int64_t obj);
+static int script_get_value(int type, int index, ScriptState* state);
+static void script_set_value(int type, int index, ScriptState* state, int value);
 static int sub_44BC60(ScriptState* state);
 static bool sub_44C140(Script* scr, unsigned int index, ScriptCondition* entry);
 static bool sub_44C1B0(ScriptFile* script_file, unsigned int index, ScriptCondition* entry);
@@ -542,12 +542,12 @@ char* script_story_state_info(int story_state_num)
     MesFileEntry mes_file_entry;
 
     if (script_story_state_mes_file == MES_FILE_HANDLE_INVALID) {
-        return "";
+        return const_cast<char*>("");
     }
 
     mes_file_entry.num = story_state_num;
     if (!mes_search(script_story_state_mes_file, &mes_file_entry)) {
-        return "";
+        return const_cast<char*>("");
     }
 
     mes_get_msg(script_story_state_mes_file, &mes_file_entry);
@@ -2989,7 +2989,7 @@ void script_print_line(ScriptAction* action, ScriptState* state)
 }
 
 // 0x44B4E0
-int script_resolve_focus_obj(ScriptFocusObject type, int index, ScriptState* state, int64_t* objs, ObjectList* l)
+int script_resolve_focus_obj(int type, int index, ScriptState* state, int64_t* objs, ObjectList* l)
 {
     ObjectNode* node;
     int cnt = 0;
@@ -3147,7 +3147,7 @@ int script_resolve_focus_obj(ScriptFocusObject type, int index, ScriptState* sta
 }
 
 // 0x44B8F0
-void sub_44B8F0(ScriptFocusObject type, ObjectList* l)
+void sub_44B8F0(int type, ObjectList* l)
 {
     switch (type) {
     case SFO_EVERY_FOLLOWER:
@@ -3178,7 +3178,7 @@ void sub_44B8F0(ScriptFocusObject type, ObjectList* l)
 }
 
 // 0x44B960
-int64_t script_get_obj(ScriptFocusObject type, int index, ScriptState* state)
+int64_t script_get_obj(int type, int index, ScriptState* state)
 {
     ObjectList l;
     int64_t objs[100];
@@ -3190,7 +3190,7 @@ int64_t script_get_obj(ScriptFocusObject type, int index, ScriptState* state)
 }
 
 // 0x44B9B0
-void script_set_obj(ScriptFocusObject type, int index, ScriptState* state, int64_t obj)
+void script_set_obj(int type, int index, ScriptState* state, int64_t obj)
 {
     switch (type) {
     case SFO_TRIGGERER:
@@ -3214,7 +3214,7 @@ void script_set_obj(ScriptFocusObject type, int index, ScriptState* state, int64
 }
 
 // 0x44BA70
-int script_get_value(ScriptValueType type, int index, ScriptState* state)
+int script_get_value(int type, int index, ScriptState* state)
 {
     int64_t obj;
 
@@ -3241,7 +3241,7 @@ int script_get_value(ScriptValueType type, int index, ScriptState* state)
 }
 
 // 0x44BB50
-void script_set_value(ScriptValueType type, int index, ScriptState* state, int value)
+void script_set_value(int type, int index, ScriptState* state, int value)
 {
     int64_t obj;
 

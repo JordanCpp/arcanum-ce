@@ -5312,7 +5312,7 @@ void sub_457000(int mt_id, int action)
     MagicTechRunInfo* run_info;
 
     if (magictech_id_to_run_info(mt_id, &run_info)) {
-        run_info->action = action;
+        run_info->action = static_cast<MagicTechAction>(action);
         sub_451070(run_info);
     }
 }
@@ -5323,7 +5323,7 @@ void sub_457030(int mt_id, int action)
     MagicTechRunInfo* run_info;
 
     if (magictech_id_to_run_info(mt_id, &run_info)) {
-        run_info->action = action;
+        run_info->action = static_cast<MagicTechAction>(action);
         sub_457060(run_info);
     }
 }
@@ -5889,13 +5889,13 @@ void magictech_build_effect_info(MagicTechInfo* info, char* str)
 
     component_list = &(info->components[action]);
     if (component_list->entries != NULL) {
-        component_list->entries = REALLOC(component_list->entries, sizeof(*component_list->entries) * (component_list->cnt + 1));
+        component_list->entries = (MagicTechComponentInfo*)REALLOC(component_list->entries, sizeof(*component_list->entries) * (component_list->cnt + 1));
         if (component_list->entries == NULL) {
             tig_debug_printf("magictech_build_effect_info: Error: failed realloc component list!\n");
             exit(EXIT_FAILURE);
         }
     } else {
-        component_list->entries = MALLOC(sizeof(*component_list->entries));
+        component_list->entries = (MagicTechComponentInfo*)MALLOC(sizeof(*component_list->entries));
     }
 
     component_info = &(component_list->entries[component_list->cnt++]);

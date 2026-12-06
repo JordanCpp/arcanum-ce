@@ -2380,7 +2380,6 @@ int item_total_attack(int64_t critter_obj)
     int effectiveness;
     int v2;
     int v3;
-    DamageType damage_type;
     int min_dam;
     int max_dam;
 
@@ -2395,7 +2394,9 @@ int item_total_attack(int64_t critter_obj)
     v3 = effectiveness * dword_5B32EC;
     v2 = dword_5B32EC;
 
-    for (damage_type = 0; damage_type < DAMAGE_TYPE_COUNT; damage_type++) {
+    for (int i = 0; i < DAMAGE_TYPE_COUNT; i++) {
+        DamageType damage_type = static_cast<DamageType>(i);
+
         item_weapon_damage(weapon_obj,
             critter_obj,
             damage_type,
@@ -2410,6 +2411,7 @@ int item_total_attack(int64_t critter_obj)
 
     return v3 / (v2 + 6);
 }
+
 
 // 0x464700
 int item_total_defence(int64_t obj)
@@ -2890,11 +2892,11 @@ void item_wield_best(int64_t critter_obj, int inventory_location, int64_t target
                     || obj_field_int32_get(item_obj, OBJ_F_WEAPON_AMMO_CONSUMPTION) <= item_ammo_quantity_get(critter_obj, ammo_type)) {
                     int total_dam = 0;
                     int skill = item_weapon_skill(item_obj);
-                    for (DamageType damage_type = 0; damage_type < DAMAGE_TYPE_COUNT; damage_type++) {
+                    for (int i = 0; i < DAMAGE_TYPE_COUNT; i++) {
                         int min_dam;
                         int max_dam;
 
-                        item_weapon_damage(item_obj, critter_obj, damage_type, skill, false, &min_dam, &max_dam);
+                        item_weapon_damage(item_obj, critter_obj, static_cast<DamageType>(i), skill, false, &min_dam, &max_dam);
                         total_dam = (min_dam + max_dam) / 2;
                     }
 

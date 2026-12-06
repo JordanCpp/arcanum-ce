@@ -585,7 +585,7 @@ bool map_open(const char* base_path, const char* save_path, bool a3)
     TigFile* stream;
     MapProperties map_properties;
     char tmp[80];
-    char* pch;
+    const char* pch;
     int map;
     MapNewInfo new_map_info;
 

@@ -91,7 +91,7 @@ static void object_convert_scalar_ids_to_handles(Object* object);
 static void object_convert_array_ids_to_handles(Object* object);
 static bool convert_handle_to_id(void* entry, int index);
 static bool convert_id_to_handle(void* entry, int index);
-static int sub_40C030(ObjectType object_type);
+static int sub_40C030(int object_type);
 static bool object_field_valid(int type, int fld);
 static bool sub_40C560(Object* object, int fld);
 static void sub_40C580(Object* object);
@@ -2294,7 +2294,7 @@ void obj_debug_aid(tig_art_id_t aid)
 // 0x408710
 Object* obj_allocate(int64_t* obj_ptr)
 {
-    return obj_pool_allocate(obj_ptr);
+    return static_cast<Object*>(obj_pool_allocate(obj_ptr));
 }
 
 // 0x408020
@@ -2367,7 +2367,7 @@ bool obj_inst_next(int64_t* obj_ptr, int* iter_ptr)
 // 0x408720
 Object* obj_lock(int64_t obj)
 {
-    return obj_pool_lock(obj);
+    return static_cast<Object*>(obj_pool_lock(obj));
 }
 
 // 0x408740
@@ -2952,7 +2952,7 @@ bool obj_proto_read_file(TigFile* stream, int64_t* obj_ptr, ObjectID oid)
     }
 
     size = 4 * sub_40C030(object->type);
-    object->field_4C = MALLOC(size);
+    object->field_4C = (int*)MALLOC(size);
     if (!objf_read(object->field_4C, size, stream)) {
         obj_unlock(obj);
         obj_pool_deallocate(obj);
@@ -3123,7 +3123,7 @@ bool obj_proto_read_mem(uint8_t* data, int64_t* obj_ptr)
     mem_read_advance(&(object->type), sizeof(object->type), &data);
 
     size = sizeof(*object->field_4C) * sub_40C030(object->type);
-    object->field_4C = MALLOC(size);
+    object->field_4C = (int*)MALLOC(size);
     mem_read_advance(object->field_4C, size, &data);
 
     object->field_40 = 0;
@@ -3958,9 +3958,9 @@ void obj_handle_field_lists_init(void)
 
     for (fld = 0; fld < OBJ_F_TOTAL_NORMAL; fld++) {
         if (object_fields[fld].type == OD_TYPE_HANDLE) {
-            obj_scalar_handle_fields[obj_scalar_handle_field_cnt++] = fld;
+            obj_scalar_handle_fields[obj_scalar_handle_field_cnt++] = static_cast<ObjectField>(fld);
         } else if (object_fields[fld].type == OD_TYPE_HANDLE_ARRAY) {
-            obj_array_handle_fields[obj_array_handle_field_cnt++] = fld;
+            obj_array_handle_fields[obj_array_handle_field_cnt++] = static_cast<ObjectField>(fld);
         }
     }
 }
@@ -4148,7 +4148,8 @@ bool convert_id_to_handle(void* entry, int index)
 }
 
 // 0x40C030
-int sub_40C030(ObjectType object_type)
+//int sub_40C030(ObjectType object_type)
+int sub_40C030(int object_type)
 {
     int v1;
 

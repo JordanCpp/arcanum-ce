@@ -1423,6 +1423,7 @@ tig_art_id_t sub_41E200(tig_art_id_t art_id)
 int sub_41E960(int a1)
 {
     // TODO: Incomplete.
+    return 0;
 }
 
 // 0x41F090

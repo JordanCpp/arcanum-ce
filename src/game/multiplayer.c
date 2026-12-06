@@ -805,7 +805,7 @@ void multiplayer_start_play(PlayerCreateInfo* player_create_info)
     modal_dialog_info.redraw = gamelib_redraw;
 
     if (sub_4A40D0(0)) {
-        if (!sub_4420D0(sub_4A4180(0), &(player_create_info->obj), player_create_info->loc)) {
+        if (!sub_4420D0(static_cast<uint8_t*>(sub_4A4180(0)), &(player_create_info->obj), player_create_info->loc)) {
             exit(EXIT_FAILURE);
         }
 
@@ -1784,7 +1784,7 @@ bool load_char(const char* path, int64_t* obj_ptr)
         return false;
     }
 
-    data = MALLOC(size);
+    data = (uint8_t*)MALLOC(size);
     if (data == NULL) {
         tig_file_fclose(stream);
         *obj_ptr = OBJ_HANDLE_NULL;
@@ -1837,7 +1837,7 @@ void sub_4A40F0(int player, ObjectID oid, int level, void* data, int size)
     }
 
     // NOTE: What are 8 extra bytes for?
-    off_5F0BC8[player] = MALLOC(sizeof(S5F0BC8) + 8 + size);
+    off_5F0BC8[player] = (S5F0BC8*)MALLOC(sizeof(S5F0BC8) + 8 + size);
     off_5F0BC8[player]->oid = oid;
     off_5F0BC8[player]->level = level;
     off_5F0BC8[player]->size = size;

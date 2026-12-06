@@ -574,7 +574,7 @@ bool load_tile_edges(void)
         v1[cnt * v2 + v3] = true;
     } while (mes_find_next(tilename_mes_file, &mes_file_entry));
 
-    dword_603AF8 = MALLOC(sizeof(*dword_603AF8) * cnt * cnt);
+    dword_603AF8 = (int*)MALLOC(sizeof(*dword_603AF8) * cnt * cnt);
 
     for (v2 = 0; v2 < cnt; v2++) {
         for (v3 = 0; v3 < cnt; v3++) {
@@ -1954,7 +1954,7 @@ bool load_roof_data(void)
         return false;
     }
 
-    roof_file_names = MALLOC(sizeof(char*) * num_roof_file_names);
+    roof_file_names = (char**)MALLOC(sizeof(char*) * num_roof_file_names);
     index = 0;
     do {
         roof_file_names[index++] = mes_file_entry.str;

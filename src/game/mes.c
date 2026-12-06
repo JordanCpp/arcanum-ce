@@ -148,11 +148,11 @@ void mes_get_msg(mes_file_handle_t mes_file_handle, MesFileEntry* mes_file_entry
     MesFileEntry* found;
 
     // Search for the entry using binary search.
-    found = bsearch(mes_file_entry,
+    found = static_cast<MesFileEntry*>(bsearch(mes_file_entry,
         mes_files[mes_file_handle].entries,
         mes_files[mes_file_handle].num_entries,
         sizeof(MesFileEntry),
-        compare_mes_file_entry);
+        compare_mes_file_entry));
 
     // Set an error message if not found.
     if (found == NULL) {
@@ -195,12 +195,12 @@ bool mes_find_next(mes_file_handle_t mes_file_handle, MesFileEntry* mes_file_ent
     int index;
 
     // Search for the current entry to find its index.
-    found = tig_bsearch(mes_file_entry,
+    found = static_cast<MesFileEntry*>(tig_bsearch(mes_file_entry,
         mes_files[mes_file_handle].entries,
         mes_files[mes_file_handle].num_entries,
         sizeof(MesFileEntry),
         compare_mes_file_entry,
-        &exists);
+        &exists));
 
     index = (int)(found - mes_files[mes_file_handle].entries);
     if (exists) {
@@ -258,11 +258,11 @@ int mes_entries_count_in_range(mes_file_handle_t mes_file_handle, int start, int
 
     // Search for the starting entry.
     mes_file_entry.num = start;
-    found = bsearch(&mes_file_entry,
+    found = static_cast<MesFileEntry*>(bsearch(&mes_file_entry,
         mes_files[mes_file_handle].entries,
         mes_files[mes_file_handle].num_entries,
         sizeof(MesFileEntry),
-        compare_mes_file_entry);
+        compare_mes_file_entry));
 
     if (found != NULL) {
         // Count entries from the starting point until the end number is exceeded.
@@ -289,11 +289,11 @@ bool mes_search(mes_file_handle_t mes_file_handle, MesFileEntry* mes_file_entry)
     MesFileEntry* found;
 
     // Search for the entry using binary search.
-    found = bsearch(mes_file_entry,
+    found = static_cast<MesFileEntry*>(bsearch(mes_file_entry,
         mes_files[mes_file_handle].entries,
         mes_files[mes_file_handle].num_entries,
         sizeof(MesFileEntry),
-        compare_mes_file_entry);
+        compare_mes_file_entry));
 
     if (found == NULL) {
         return false;
