@@ -33,37 +33,35 @@ set(HDRS
 
 # Keep alphabetically sorted.
 set(SRCS
-    "src/art.c"
-    "src/bmp.c"
-    "src/bsearch.c"
-    "src/button.c"
-    "src/color.c"
-    "src/compat.c"
-    "src/core.c"
-    "src/database.c"
-    "src/debug.c"
-    "src/draw.c"
-    "src/file_cache.c"
-    "src/file.c"
-    "src/find_file.c"
-    "src/font.c"
-    "src/guid.c"
-    "src/idxtable.c"
-    "src/kb.c"
-    "src/memory.c"
-    "src/message.c"
-    "src/mouse.c"
-    "src/movie.c"
-    "src/palette.c"
-    "src/rect.c"
-    "src/sound.c"
-    "src/str_parse.c"
-    "src/timer.c"
-    "src/video.c"
-    "src/window.c"
+    "src/art.cpp"
+    "src/bmp.cpp"
+    "src/bsearch.cpp"
+    "src/button.cpp"
+    "src/color.cpp"
+    "src/compat.cpp"
+    "src/core.cpp"
+    "src/database.cpp"
+    "src/debug.cpp"
+    "src/draw.cpp"
+    "src/file_cache.cpp"
+    "src/file.cpp"
+    "src/find_file.cpp"
+    "src/font.cpp"
+    "src/guid.cpp"
+    "src/idxtable.cpp"
+    "src/kb.cpp"
+    "src/memory.cpp"
+    "src/message.cpp"
+    "src/mouse.cpp"
+    "src/movie.cpp"
+    "src/palette.cpp"
+    "src/rect.cpp"
+    "src/sound.cpp"
+    "src/str_parse.cpp"
+    "src/timer.cpp"
+    "src/video.cpp"
+    "src/window.cpp"
 )
-
-set_source_files_properties(${SRCS} PROPERTIES LANGUAGE CXX)
 
 add_library(tig_common INTERFACE)
 
@@ -96,8 +94,9 @@ add_library(tig STATIC
 )
 
 if(MSVC)
-    target_compile_options(tig PRIVATE /TP)
     target_compile_options(tig PRIVATE /J)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(tig PRIVATE -funsigned-char)
 endif()
 
 # Derive settings from common library.
