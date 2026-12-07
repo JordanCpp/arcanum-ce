@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct TigBmp {
     /* 0000 */ char name[TIG_MAX_PATH];
@@ -20,8 +17,5 @@ typedef struct TigBmp {
 int tig_bmp_create(TigBmp* bmp);
 int tig_bmp_destroy(TigBmp* bmp);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_BMP_H_ */

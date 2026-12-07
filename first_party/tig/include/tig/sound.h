@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef int tig_sound_handle_t;
 
@@ -179,8 +176,5 @@ void tig_sound_quick_play(int id);
 
 void tig_sound_set_active(bool is_active);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_SOUND_H_ */

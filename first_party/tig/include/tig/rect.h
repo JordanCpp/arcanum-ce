@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // A 2D axis-aligned rectangle whose coordinates are specified using origin and
 // size.
@@ -104,8 +101,5 @@ int tig_line_intersection(const TigRect* rect, TigLine* line);
 // Returns `TIG_OK`.
 int tig_line_bounding_box(const TigLine* line, TigRect* rect);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_RECT_H_ */

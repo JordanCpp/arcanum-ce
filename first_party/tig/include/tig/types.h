@@ -8,9 +8,6 @@
 #define SDL_INCLUDE_STDBOOL_H
 #include <SDL3/SDL.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TIG_MAX_PATH 260
 
@@ -126,8 +123,5 @@ typedef struct TigInitInfo {
     const char* window_name;
 } TigInitInfo;
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_TYPES_H_ */

@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct TigPalette {
     uint32_t colors[256];
@@ -66,8 +63,5 @@ void tig_palette_modify(const TigPaletteModifyInfo* modify_info);
 // This value is used to calculate system memory usage in art cache.
 size_t tig_palette_system_memory_size(void);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_PALETTE_H_ */

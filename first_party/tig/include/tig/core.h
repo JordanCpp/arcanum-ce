@@ -4,9 +4,6 @@
 #include "tig/timer.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern tig_timestamp_t tig_ping_timestamp;
 
@@ -16,8 +13,5 @@ void tig_ping(void);
 void tig_set_active(bool is_active);
 bool tig_get_active(void);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_CORE_H_ */

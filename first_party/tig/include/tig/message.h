@@ -4,9 +4,6 @@
 #include "tig/timer.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef int (*TigMessageKeyboardCallback)(int);
 
@@ -90,8 +87,5 @@ int tig_message_dequeue(TigMessage* message);
 // returns `TIG_OK`.
 int tig_message_post_quit(int exit_code);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_MESSAGE_H_ */

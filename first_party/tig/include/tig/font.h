@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TIG_FONT_HANDLE_INVALID ((tig_font_handle_t)0)
 
@@ -42,8 +39,5 @@ void tig_font_pop(void);
 void tig_font_measure(TigFont* font);
 int tig_font_write(TigVideoBuffer* video_buffer, const char* str, const TigRect* rect, TigRect* dirty_rect);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_FONT_H_ */

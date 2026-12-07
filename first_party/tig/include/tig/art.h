@@ -4,9 +4,6 @@
 #include "tig/color.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TIG_ART_ID_INVALID ((tig_art_id_t)(-1))
 
@@ -529,8 +526,5 @@ void sub_505000(tig_art_id_t art_id, TigPalette* src_palette, TigPalette* dst_pa
 void tig_art_cache_set_video_memory_fullness(int fullness);
 tig_art_id_t tig_art_id_reset(tig_art_id_t art_id);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_ART_H_ */

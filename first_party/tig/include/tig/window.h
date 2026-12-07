@@ -4,9 +4,6 @@
 #include "tig/rect.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TIG_WINDOW_HANDLE_INVALID ((tig_window_handle_t)(-1))
 
@@ -123,8 +120,5 @@ int tig_window_vbid_get(tig_window_handle_t window_handle, TigVideoBuffer** vide
 int tig_window_modal_dialog(TigWindowModalDialogInfo* modal_info, TigWindowModalDialogChoice* choice_ptr);
 int tig_window_move(tig_window_handle_t window_handle, int x, int y);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_WINDOW_H_ */

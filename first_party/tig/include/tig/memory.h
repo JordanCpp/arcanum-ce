@@ -5,9 +5,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // Signature of function used during `tig_memory_print_stats`.
 typedef void (*TigMemoryOutputFunc)(const char*);
@@ -68,8 +65,5 @@ bool tig_memory_validate_memory_leaks(void);
 
 #endif
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_MEMORY_H_ */

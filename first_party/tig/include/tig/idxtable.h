@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct TigFile TigFile;
 
@@ -47,8 +44,5 @@ bool tig_idxtable_contains(TigIdxTable* idxtable, int key);
 void tig_idxtable_remove(TigIdxTable* idxtable, int key);
 int tig_idxtable_count(TigIdxTable* idxtable);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_IDXTABLE_H_ */

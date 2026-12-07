@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 int tig_str_parse_init(TigInitInfo* init_info);
 void tig_str_parse_exit(void);
@@ -32,8 +29,5 @@ bool tig_str_parse_named_flag_list_64(char** str, const char* name, const char**
 bool tig_str_parse_named_flag_list_direct(char** str, const char* name, const char** keys, int length, unsigned int* value);
 void tig_str_parse_flag_list_direct(char** str, const char** keys, int length, unsigned int* value);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_STR_PARSE_H_ */

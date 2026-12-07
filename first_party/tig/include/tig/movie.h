@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef unsigned int TigMovieFlags;
 
@@ -26,8 +23,5 @@ int tig_movie_play(const char* path, TigMovieFlags movie_flags, int sound_track)
 // Returns `true` if movie is currently being played.
 bool tig_movie_is_playing(void);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_MOVIE_H_ */

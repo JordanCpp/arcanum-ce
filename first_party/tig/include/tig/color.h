@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern unsigned int tig_color_red_mask;
 extern unsigned int tig_color_green_mask;
@@ -131,8 +128,5 @@ static inline int tig_color_alpha(tig_color_t color)
     return (color & tig_color_red_mask) >> tig_color_red_shift;
 }
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_COLOR_H_ */

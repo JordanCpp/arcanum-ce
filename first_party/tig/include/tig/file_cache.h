@@ -5,9 +5,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // Represents cached file.
 typedef struct TigFileCacheEntry {
@@ -62,8 +59,5 @@ TigFileCacheEntry* tig_file_cache_acquire(TigFileCache* cache, const char* path)
 // Releases access to given entry.
 void tig_file_cache_release(TigFileCache* cache, TigFileCacheEntry* entry);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_FILE_CACHE_H_ */

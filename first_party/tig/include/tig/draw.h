@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef enum TigDrawLineMode {
     TIG_DRAW_LINE_MODE_NORMAL = 0,
@@ -43,8 +40,5 @@ void tig_draw_get_line_mode(TigDrawLineModeInfo* line_info);
 void tig_draw_set_line_style(TigDrawLineStyleInfo* style_info);
 void tig_draw_get_line_style(TigDrawLineStyleInfo* style_info);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_DRAW_H_ */

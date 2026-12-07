@@ -4,9 +4,6 @@
 #include "tig/message.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TIG_BUTTON_HANDLE_INVALID ((tig_button_handle_t)(-1))
 
@@ -58,8 +55,5 @@ int tig_button_show_force(tig_button_handle_t button_handle);
 int tig_button_hide_force(tig_button_handle_t button_handle);
 void tig_button_set_art(tig_button_handle_t button_handle, tig_art_id_t art_id);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_BUTTON_H_ */

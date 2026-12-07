@@ -4,9 +4,6 @@
 #include "tig/rect.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef enum TigMouseButton {
     TIG_MOUSE_BUTTON_LEFT,
@@ -93,8 +90,5 @@ int tig_mouse_cursor_overlay(tig_art_id_t art_id, int x, int y);
 
 void tig_mouse_wheel(int dx, int dy);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_MOUSE_H_ */

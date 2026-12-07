@@ -3,9 +3,6 @@
 
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // Represents point in time as in integer number of milliseconds elapsed since
 // arbitrary reference point.
@@ -43,8 +40,5 @@ tig_duration_t tig_timer_elapsed(tig_timestamp_t start);
 // Returns number of milliseconds elapsed between `end` and `start`.
 tig_duration_t tig_timer_between(tig_timestamp_t start, tig_timestamp_t end);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_TIMER_H_ */

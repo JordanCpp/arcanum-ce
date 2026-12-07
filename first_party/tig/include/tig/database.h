@@ -4,9 +4,6 @@
 #include "tig/guid.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct TigDatabase TigDatabase;
 typedef struct TigDatabaseEntry TigDatabaseEntry;
@@ -83,8 +80,5 @@ void tig_database_clearerr(TigDatabaseFileHandle* stream);
 int tig_database_feof(TigDatabaseFileHandle* stream);
 int tig_database_ferror(TigDatabaseFileHandle* stream);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_DATABASE_H_ */

@@ -6,9 +6,6 @@
 #include "tig/guid.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TIG_FILE_ATTRIBUTE_0x01 0x01
 #define TIG_FILE_ATTRIBUTE_READONLY 0x02
@@ -87,8 +84,5 @@ bool tig_file_copy(const char* src, const char* dst);
 
 SDL_IOStream* tig_file_io_open(const char* path, const char* mode);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_FILE_H_ */

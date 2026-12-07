@@ -5,9 +5,6 @@
 #include "tig/rect.h"
 #include "tig/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef unsigned TigFadeFlags;
 
@@ -139,8 +136,5 @@ int tig_video_buffer_tint(TigVideoBuffer* video_buffer, TigRect* rect, tig_color
 int tig_video_buffer_save_to_bmp(TigVideoBufferSaveToBmpInfo* save_info);
 int tig_video_buffer_load_from_bmp(const char* filename, TigVideoBuffer** video_buffer_ptr, unsigned int flags);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* TIG_VIDEO_H_ */
