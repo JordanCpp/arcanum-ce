@@ -10,7 +10,7 @@ typedef unsigned TigFadeFlags;
 #define TIG_FADE_OUT 0x0u
 #define TIG_FADE_IN 0x1u
 
-typedef unsigned int TigVideoBufferCreateFlags;
+typedef std::uint32_t TigVideoBufferCreateFlags;
 
 #define TIG_VIDEO_BUFFER_CREATE_COLOR_KEY 0x0001
 #define TIG_VIDEO_BUFFER_CREATE_VIDEO_MEMORY 0x0002
@@ -18,7 +18,7 @@ typedef unsigned int TigVideoBufferCreateFlags;
 #define TIG_VIDEO_BUFFER_CREATE_RENDER_TARGET 0x0008
 #define TIG_VIDEO_BUFFER_CREATE_TEXTURE 0x0010
 
-typedef unsigned int TigVideoBufferFlags;
+typedef std::uint32_t TigVideoBufferFlags;
 
 #define TIG_VIDEO_BUFFER_LOCKED 0x0001
 #define TIG_VIDEO_BUFFER_COLOR_KEY 0x0002
@@ -27,7 +27,7 @@ typedef unsigned int TigVideoBufferFlags;
 #define TIG_VIDEO_BUFFER_RENDER_TARGET 0x0010
 #define TIG_VIDEO_BUFFER_TEXTURE 0x0020
 
-typedef unsigned int TigVideoBufferBlitFlags;
+typedef std::uint32_t TigVideoBufferBlitFlags;
 
 #define TIG_VIDEO_BUFFER_BLIT_FLIP_X 0x0001
 #define TIG_VIDEO_BUFFER_BLIT_FLIP_Y 0x0002
@@ -55,8 +55,8 @@ struct TigVideoBufferCreateInfo {
     /* 0000 */ TigVideoBufferCreateFlags flags;
     /* 0004 */ int width;
     /* 0008 */ int height;
-    /* 000C */ unsigned int background_color;
-    /* 0010 */ unsigned int color_key;
+    /* 000C */ std::uint32_t background_color;
+    /* 0010 */ std::uint32_t color_key;
 };
 
 struct TigVideoBufferData {
@@ -74,7 +74,7 @@ struct TigVideoBufferBlitInfo {
     /* 0000 */ TigVideoBufferBlitFlags flags;
     /* 0004 */ TigVideoBuffer* src_video_buffer;
     /* 0008 */ TigRect* src_rect;
-    /* 000C */ uint8_t alpha[4];
+    /* 000C */ std::uint8_t alpha[4];
     /* 0010 */ tig_color_t lerp_colors[4];
     /* 0020 */ TigRect* lerp_rect;
     /* 0024 */ TigVideoBuffer* dst_video_buffer;
@@ -95,7 +95,7 @@ enum TigVideoBufferTintMode {
 };
 
 struct TigVideoBufferSaveToBmpInfo {
-    /* 0000 */ unsigned int flags;
+    /* 0000 */ std::uint32_t flags;
     /* 0004 */ TigVideoBuffer* video_buffer;
     /* 0008 */ char path[TIG_MAX_PATH];
     /* 010C */ TigRect* rect;
@@ -111,7 +111,7 @@ int tig_video_fill(const TigRect* rect, tig_color_t color);
 int tig_video_flip(void);
 int tig_video_screenshot_set_settings(TigVideoScreenshotSettings* settings);
 int tig_video_screenshot_make(void);
-int tig_video_get_palette(unsigned int* colors);
+int tig_video_get_palette(std::uint32_t* colors);
 int tig_video_3d_check_initialized(void);
 int tig_video_3d_check_hardware(void);
 int tig_video_3d_begin_scene(void);
@@ -128,11 +128,11 @@ int tig_video_buffer_unlock(TigVideoBuffer* video_buffer);
 int tig_video_buffer_outline(TigVideoBuffer* video_buffer, TigRect* rect, tig_color_t color);
 int tig_video_buffer_fill(TigVideoBuffer* video_buffer, TigRect* rect, tig_color_t color);
 int tig_video_buffer_line(TigVideoBuffer* video_buffer, TigLine* line, TigRect* a3, tig_color_t color);
-int sub_520FB0(TigVideoBuffer* video_buffer, unsigned int flags);
+int sub_520FB0(TigVideoBuffer* video_buffer, std::uint32_t flags);
 int tig_video_buffer_blit(TigVideoBufferBlitInfo* blit_info);
-int tig_video_buffer_get_pixel_color(TigVideoBuffer* video_buffer, int x, int y, unsigned int* color);
+int tig_video_buffer_get_pixel_color(TigVideoBuffer* video_buffer, int x, int y, std::uint32_t* color);
 int tig_video_buffer_tint(TigVideoBuffer* video_buffer, TigRect* rect, tig_color_t tint_color, TigVideoBufferTintMode mode);
 int tig_video_buffer_save_to_bmp(TigVideoBufferSaveToBmpInfo* save_info);
-int tig_video_buffer_load_from_bmp(const char* filename, TigVideoBuffer** video_buffer_ptr, unsigned int flags);
+int tig_video_buffer_load_from_bmp(const char* filename, TigVideoBuffer** video_buffer_ptr, std::uint32_t flags);
 
 

@@ -1,8 +1,8 @@
 #include "tig/str_parse.h"
 
-#include <ctype.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cctype>
+#include <cstdlib>
+#include <cstring>
 
 #include "tig/debug.h"
 
@@ -320,7 +320,7 @@ void tig_str_match_str_to_list(char** str, const char** list, int list_length, i
 }
 
 // 0x531FB0
-void tig_str_parse_flag_list(char** str, const char** keys, const unsigned int* values, int length, unsigned int* value)
+void tig_str_parse_flag_list(char** str, const char** keys, const std::uint32_t* values, int length, std::uint32_t* value)
 {
     *value = 0;
 
@@ -578,7 +578,7 @@ bool tig_str_parse_named_range(char** str, const char* name, int* start, int* en
 }
 
 // 0x532630
-bool tig_str_parse_named_flag_list(char** str, const char* name, const char** keys, const unsigned int* values, int length, unsigned int* value)
+bool tig_str_parse_named_flag_list(char** str, const char* name, const char** keys, const std::uint32_t* values, int length, std::uint32_t* value)
 {
     *value = 0;
 
@@ -726,7 +726,7 @@ bool tig_str_parse_named_flag_list_64(char** str, const char* name, const char**
 }
 
 // 0x532AC0
-bool tig_str_parse_named_flag_list_direct(char** str, const char* name, const char** keys, int length, unsigned int* value)
+bool tig_str_parse_named_flag_list_direct(char** str, const char* name, const char** keys, int length, std::uint32_t* value)
 {
     *value = 0;
 
@@ -750,7 +750,7 @@ bool tig_str_parse_named_flag_list_direct(char** str, const char* name, const ch
 }
 
 // 0x532B90
-void tig_str_parse_flag_list_direct(char** str, const char** keys, int length, unsigned int* value)
+void tig_str_parse_flag_list_direct(char** str, const char** keys, int length, std::uint32_t* value)
 {
     *value = 0;
 

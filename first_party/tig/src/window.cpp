@@ -1,6 +1,6 @@
 #include "tig/window.h"
 
-#include <ctype.h>
+#include <cctype>
 
 #include "tig/art.h"
 #include "tig/bmp.h"
@@ -50,12 +50,12 @@ typedef enum TigWindowUsage {
 } TigWindowUsafe;
 
 struct TigWindow {
-    /* 0000 */ unsigned int usage;
-    /* 0004 */ unsigned int flags;
+    /* 0000 */ std::uint32_t usage;
+    /* 0004 */ std::uint32_t flags;
     /* 0008 */ TigRect frame;
     /* 0018 */ TigRect bounds;
-    /* 0028 */ unsigned int background_color;
-    /* 002C */ unsigned int color_key;
+    /* 0028 */ std::uint32_t background_color;
+    /* 002C */ std::uint32_t color_key;
     /* 0030 */ TigVideoBuffer* video_buffer;
     /* 0034 */ TigVideoBuffer* secondary_video_buffer;
     /* 0038 */ int num_buttons;
@@ -459,7 +459,7 @@ void sub_51D050(TigRect* src_rect, TigVideoBuffer* dst_video_buffer, int dx, int
 
     while (top_window_index >= 0 && head != NULL) {
         tig_window_handle_t window_handle = tig_window_stack[top_window_index];
-        unsigned int window_index = tig_window_handle_to_index(window_handle);
+        std::uint32_t window_index = tig_window_handle_to_index(window_handle);
         TigWindow* win = &(windows[window_index]);
 
         if ((win->flags & TIG_WINDOW_HIDDEN) == 0) {
@@ -737,8 +737,8 @@ int tig_window_blit(TigWindowBlitInfo* win_blit_info)
 {
     TigVideoBufferBlitInfo vb_blit_info;
     TigRect dirty_rect;
-    unsigned int src_window_index;
-    unsigned int dst_window_index;
+    std::uint32_t src_window_index;
+    std::uint32_t dst_window_index;
 
     switch (win_blit_info->type) {
     case TIG_WINDOW_BLIT_WINDOW_TO_WINDOW:
@@ -1341,7 +1341,7 @@ int tig_window_get_at_position(int x, int y, tig_window_handle_t* window_handle_
     tig_window_handle_t window_handle;
     int window_index;
     TigWindow* win;
-    unsigned int color;
+    std::uint32_t color;
 
     for (index = tig_window_num_windows - 1; index >= 0; index--) {
         window_handle = tig_window_stack[index];
@@ -1375,7 +1375,7 @@ bool tig_window_filter_message(TigMessage* msg)
     tig_window_handle_t window_handle;
     int window_index;
     TigWindow* win;
-    unsigned int flags[TIG_WINDOW_MAX];
+    std::uint32_t flags[TIG_WINDOW_MAX];
     TigWindowMessageFilterFunc filters[TIG_WINDOW_MAX];
     int cnt;
 

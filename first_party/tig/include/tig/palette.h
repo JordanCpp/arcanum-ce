@@ -7,14 +7,14 @@ struct TigPalette {
     uint32_t colors[256];
 };
 
-typedef unsigned int TigPaletteModifyFlags;
+typedef std::uint32_t TigPaletteModifyFlags;
 
 #define TIG_PALETTE_MODIFY_TINT 0x1
 #define TIG_PALETTE_MODIFY_GRAYSCALE 0x2
 
 struct TigPaletteModifyInfo {
     /* 0000 */ TigPaletteModifyFlags flags;
-    /* 0004 */ unsigned int tint_color;
+    /* 0004 */ std::uint32_t tint_color;
     /* 0008 */ TigPalette* src_palette;
     /* 000C */ TigPalette* dst_palette;
 };
@@ -38,7 +38,7 @@ TigPalette* tig_palette_create(void);
 void tig_palette_destroy(TigPalette* palette);
 
 // Fill palette object with specified color.
-void tig_palette_fill(TigPalette* palette, unsigned int color);
+void tig_palette_fill(TigPalette* palette, std::uint32_t color);
 
 // Copy `src` palette into `dst`.
 //
@@ -60,6 +60,6 @@ void tig_palette_modify(const TigPaletteModifyInfo* modify_info);
 // Returns amount of system memory required for palette (including overhead).
 //
 // This value is used to calculate system memory usage in art cache.
-size_t tig_palette_system_memory_size(void);
+std::size_t tig_palette_system_memory_size(void);
 
 

@@ -4,22 +4,22 @@
 
 static void tig_color_mult_tables_init(void);
 static void tig_color_mult_tables_exit(void);
-static unsigned int tig_color_mask_to_shift(unsigned int mask);
+static std::uint32_t tig_color_mask_to_shift(std::uint32_t mask);
 
 // 0x62B2A0
 static bool tig_color_initialized;
 
-unsigned int tig_color_red_mask;
-unsigned int tig_color_green_mask;
-unsigned int tig_color_blue_mask;
-unsigned int tig_color_alpha_mask;
+std::uint32_t tig_color_red_mask;
+std::uint32_t tig_color_green_mask;
+std::uint32_t tig_color_blue_mask;
+std::uint32_t tig_color_alpha_mask;
 
-unsigned int tig_color_red_shift;
-unsigned int tig_color_green_shift;
-unsigned int tig_color_blue_shift;
-unsigned int tig_color_alpha_shift;
+std::uint32_t tig_color_red_shift;
+std::uint32_t tig_color_green_shift;
+std::uint32_t tig_color_blue_shift;
+std::uint32_t tig_color_alpha_shift;
 
-uint8_t* tig_color_mult_table;
+std::uint8_t* tig_color_mult_table;
 
 // 0x52BFC0
 int tig_color_init(TigInitInfo* init_info)
@@ -48,7 +48,7 @@ void tig_color_exit(void)
 }
 
 // 0x52C160
-int tig_color_set_rgba_settings(unsigned int red_mask, unsigned int green_mask, unsigned int blue_mask, unsigned int alpha_mask)
+int tig_color_set_rgba_settings(std::uint32_t red_mask, std::uint32_t green_mask, std::uint32_t blue_mask, std::uint32_t alpha_mask)
 {
     tig_color_red_mask = red_mask;
     tig_color_green_mask = green_mask;
@@ -66,7 +66,7 @@ int tig_color_set_rgba_settings(unsigned int red_mask, unsigned int green_mask, 
 }
 
 // 0x52C2B0
-void tig_color_get_masks(unsigned int* red_mask, unsigned int* green_mask, unsigned int* blue_mask)
+void tig_color_get_masks(std::uint32_t* red_mask, std::uint32_t* green_mask, std::uint32_t* blue_mask)
 {
     *red_mask = tig_color_red_mask;
     *green_mask = tig_color_green_mask;
@@ -74,7 +74,7 @@ void tig_color_get_masks(unsigned int* red_mask, unsigned int* green_mask, unsig
 }
 
 // 0x52C2E0
-void tig_color_get_shifts(unsigned int* red_shift, unsigned int* green_shift, unsigned int* blue_shift)
+void tig_color_get_shifts(std::uint32_t* red_shift, std::uint32_t* green_shift, std::uint32_t* blue_shift)
 {
     *red_shift = tig_color_red_shift;
     *green_shift = tig_color_green_shift;
@@ -84,10 +84,10 @@ void tig_color_get_shifts(unsigned int* red_shift, unsigned int* green_shift, un
 // 0x52C370
 tig_color_t tig_color_rgb_to_grayscale(tig_color_t color)
 {
-    unsigned int r;
-    unsigned int g;
-    unsigned int b;
-    unsigned int gray;
+    std::uint32_t r;
+    std::uint32_t g;
+    std::uint32_t b;
+    std::uint32_t gray;
 
     r = (color & tig_color_red_mask) >> tig_color_red_shift;
     g = (color & tig_color_green_mask) >> tig_color_green_shift;
@@ -99,7 +99,7 @@ tig_color_t tig_color_rgb_to_grayscale(tig_color_t color)
 }
 
 // 0x52C560
-unsigned int tig_color_index_of(tig_color_t color)
+std::uint32_t tig_color_index_of(tig_color_t color)
 {
     int red;
     int green;
@@ -115,15 +115,15 @@ unsigned int tig_color_index_of(tig_color_t color)
 // 0x52C7C0
 void tig_color_mult_tables_init(void)
 {
-    unsigned int a;
-    unsigned int b;
+    std::uint32_t a;
+    std::uint32_t b;
 
     tig_color_mult_tables_exit();
 
-    tig_color_mult_table = (uint8_t*)MALLOC(256 * 256);
+    tig_color_mult_table = (std::uint8_t*)MALLOC(256 * 256);
     for (a = 0; a < 256; a++) {
         for (b = 0; b < 256; b++) {
-            tig_color_mult_table[256 * a + b] = (uint8_t)(a * b / 255);
+            tig_color_mult_table[256 * a + b] = (std::uint8_t)(a * b / 255);
         }
     }
 }
@@ -137,9 +137,9 @@ void tig_color_mult_tables_exit(void)
     }
 }
 
-unsigned int tig_color_mask_to_shift(unsigned int mask)
+std::uint32_t tig_color_mask_to_shift(std::uint32_t mask)
 {
-    unsigned int shift = 0;
+    std::uint32_t shift = 0;
     if (mask == 0) {
         return 0;
     }

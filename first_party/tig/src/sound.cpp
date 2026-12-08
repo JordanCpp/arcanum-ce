@@ -1,6 +1,6 @@
 #include "tig/sound.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include <mss_compat.h>
 
@@ -15,7 +15,7 @@
 #define FIRST_EFFECT_HANDLE 6
 #define SOUND_HANDLE_MAX 60
 
-typedef unsigned int TigSoundFlags;
+typedef std::uint32_t TigSoundFlags;
 
 #define TIG_SOUND_STREAMED 0x01u
 #define TIG_SOUND_MEMORY 0x02u

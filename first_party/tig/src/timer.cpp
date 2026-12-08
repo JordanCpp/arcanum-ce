@@ -9,7 +9,7 @@
 
 #include "tig/timer.h"
 
-#include <limits.h>
+#include <climits>
 
 // 0x52DF80
 int tig_timer_init(TigInitInfo* init_info)
@@ -40,7 +40,7 @@ tig_duration_t tig_timer_elapsed(tig_timestamp_t start)
 // 0x52DFC0
 tig_duration_t tig_timer_between(tig_timestamp_t start, tig_timestamp_t end)
 {
-    unsigned int diff = end - start;
+    std::uint32_t diff = end - start;
     if (diff > INT_MAX) {
         diff = INT_MAX;
     }

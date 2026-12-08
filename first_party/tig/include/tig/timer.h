@@ -11,7 +11,7 @@
 // the reference point might be something else. In general the game should not
 // rely on it's meaning. Instead it should only be used to calculate duration
 // with `tig_timer_elapsed` or `tig_timer_between`.
-typedef unsigned int tig_timestamp_t;
+typedef std::uint32_t tig_timestamp_t;
 
 // Represents a difference between two time points.
 //

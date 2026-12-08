@@ -1,20 +1,17 @@
 #pragma once
 
-#include <assert.h>
-#include <stdbool.h>
-#include <stdint.h>
-
-#define SDL_INCLUDE_STDBOOL_H
+#include <cassert>
+#include <cstdint>
+#include <cstddef>
 #include <SDL3/SDL.h>
-
 
 #define TIG_MAX_PATH 260
 
-typedef unsigned int tig_art_id_t;
-typedef unsigned int tig_button_handle_t;
-typedef unsigned int tig_color_t;
+typedef std::uint32_t tig_art_id_t;
+typedef std::uint32_t tig_button_handle_t;
+typedef std::uint32_t tig_color_t;
 typedef intptr_t tig_font_handle_t;
-typedef unsigned int tig_window_handle_t;
+typedef std::uint32_t tig_window_handle_t;
 
 typedef struct TigRect TigRect;
 typedef struct TigVideoBuffer TigVideoBuffer;
@@ -77,7 +74,7 @@ enum TigError {
     TIG_ERR_GENERIC = 16,
 };
 
-typedef unsigned int TigInitFlags;
+typedef std::uint32_t TigInitFlags;
 
 // Display FPS counter in the top-left corner of the window.
 //
@@ -102,9 +99,9 @@ typedef unsigned int TigInitFlags;
 // the executable name).
 #define TIG_INITIALIZE_SET_WINDOW_NAME 0x4000u
 
-typedef int (*TigArtFilePathResolver)(tig_art_id_t art_id, char* path, size_t maxlen);
+typedef int (*TigArtFilePathResolver)(tig_art_id_t art_id, char* path, std::size_t maxlen);
 typedef tig_art_id_t (*TigArtIdResetFunc)(tig_art_id_t art_id);
-typedef int (*TigSoundFilePathResolver)(int sound_id, char* path, size_t maxlen);
+typedef int (*TigSoundFilePathResolver)(int sound_id, char* path, std::size_t maxlen);
 
 struct TigInitInfo {
     TigInitFlags flags;
@@ -117,8 +114,8 @@ struct TigInitInfo {
     TigArtIdResetFunc art_id_reset_func;
     TigSoundFilePathResolver sound_file_path_resolver;
     const char* mss_redist_path;
-    unsigned int texture_width;
-    unsigned int texture_height;
+    std::uint32_t texture_width;
+    std::uint32_t texture_height;
     const char* window_name;
 };
 

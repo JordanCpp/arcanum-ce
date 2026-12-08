@@ -23,7 +23,7 @@
 #define MISS_LEFT 0x1
 
 static void tig_rect_node_reserve(void);
-static void sub_52DC90(float x, float y, TigLine* line, unsigned int* flags);
+static void sub_52DC90(float x, float y, TigLine* line, std::uint32_t* flags);
 
 // 0x62B2A4
 static TigRectListNode* tig_rect_free_node_head;
@@ -206,9 +206,9 @@ void sub_52D480(TigRectListNode** node_ptr, TigRect* rect)
     int y;
     int width;
     int height;
-    unsigned int flags1;
-    unsigned int flags2;
-    unsigned int flags;
+    std::uint32_t flags1;
+    std::uint32_t flags2;
+    std::uint32_t flags;
     int dx;
     int dy;
 
@@ -625,7 +625,7 @@ int tig_rect_union(const TigRect* a, const TigRect* b, TigRect* r)
 }
 
 // 0x52DC90
-void sub_52DC90(float x, float y, TigLine* line, unsigned int* flags)
+void sub_52DC90(float x, float y, TigLine* line, std::uint32_t* flags)
 {
     *flags = 0;
 
@@ -650,9 +650,9 @@ int tig_line_intersection(const TigRect* rect, TigLine* line)
     float x2, y2;
     float x3, y3;
     TigLine temp_line;
-    unsigned int flags1;
-    unsigned int flags2;
-    unsigned int flags;
+    std::uint32_t flags1;
+    std::uint32_t flags2;
+    std::uint32_t flags;
 
     x1 = (float)line->x1;
     y1 = (float)line->y1;

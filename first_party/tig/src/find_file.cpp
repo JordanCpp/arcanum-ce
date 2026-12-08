@@ -1,7 +1,7 @@
 #include "tig/find_file.h"
 
-#include <stdio.h>
-#include <string.h>
+#include <cstdio>
+#include <cstring>
 
 #include "tig/compat.h"
 #include "tig/memory.h"

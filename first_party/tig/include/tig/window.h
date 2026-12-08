@@ -8,7 +8,7 @@
 
 #define TIG_WINDOW_TOP (-2)
 
-typedef unsigned int TigWindowFlags;
+typedef std::uint32_t TigWindowFlags;
 
 #define TIG_WINDOW_TRANSPARENT 0x0001
 #define TIG_WINDOW_MESSAGE_FILTER 0x0002
@@ -24,8 +24,8 @@ typedef bool (*TigWindowMessageFilterFunc)(TigMessage* msg);
 struct TigWindowData {
     /* 0000 */ TigWindowFlags flags;
     /* 0004 */ TigRect rect;
-    /* 0014 */ unsigned int background_color;
-    /* 0018 */ unsigned int color_key;
+    /* 0014 */ std::uint32_t background_color;
+    /* 0018 */ std::uint32_t color_key;
     /* 001C */ TigWindowMessageFilterFunc message_filter;
 };
 
@@ -42,11 +42,11 @@ enum TigWindowBltType {
 
 struct TigWindowBlitInfo {
     /* 0000 */ int type;
-    /* 0004 */ unsigned int vb_blit_flags;
+    /* 0004 */ std::uint32_t vb_blit_flags;
     /* 0008 */ tig_window_handle_t src_window_handle;
     /* 000C */ TigVideoBuffer* src_video_buffer;
     /* 0010 */ TigRect* src_rect;
-    /* 0014 */ uint8_t alpha[4];
+    /* 0014 */ std::uint8_t alpha[4];
     /* 0018 */ int field_18;
     /* 001C */ tig_window_handle_t dst_window_handle;
     /* 0020 */ TigVideoBuffer* dst_video_buffer;

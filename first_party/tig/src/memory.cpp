@@ -1,8 +1,8 @@
 #include "tig/memory.h"
 
 #include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 
 #define START_GUARD_BYTE 0xAA
 #define START_GUARD_SIZE ((int)sizeof(void*))
@@ -11,7 +11,7 @@
 
 struct TigMemoryBlock {
     /* 0000 */ void* data;
-    /* 0004 */ size_t size;
+    /* 0004 */ std::size_t size;
     /* 0008 */ const char* file;
     /* 000C */ int line;
     /* 0010 */ struct TigMemoryBlock* next;
@@ -25,22 +25,22 @@ static SDL_NORETURN void tig_memory_fatal_error(const char* format, ...);
 static void tig_memory_validate(TigMemoryBlock* block, const char* file, int line);
 
 // 0x603DE8
-static size_t tig_memory_max_overhead;
+static std::size_t tig_memory_max_overhead;
 
 // 0x603DEC
-static size_t tig_memory_max_blocks;
+static std::size_t tig_memory_max_blocks;
 
 // 0x603DF0
-static size_t tig_memory_current_overhead;
+static std::size_t tig_memory_current_overhead;
 
 // 0x603DF4
-static size_t tig_memory_max_allocated;
+static std::size_t tig_memory_max_allocated;
 
 // 0x603DF8
-static size_t tig_memory_current_allocated;
+static std::size_t tig_memory_current_allocated;
 
 // 0x603DFC
-static size_t tig_memory_current_blocks;
+static std::size_t tig_memory_current_blocks;
 
 // 0x0603E00
 static TigMemoryOutputFunc tig_memory_output_func;
@@ -79,7 +79,7 @@ void tig_memory_exit(void)
 }
 
 // 0x4FE3C0
-void* tig_memory_calloc(size_t count, size_t size, const char* file, int line)
+void* tig_memory_calloc(std::size_t count, std::size_t size, const char* file, int line)
 {
     void* ptr;
 
@@ -143,7 +143,7 @@ void tig_memory_free(void* ptr, const char* file, int line)
 }
 
 // 0x4FE500
-void* tig_memory_alloc(size_t size, const char* file, int line)
+void* tig_memory_alloc(std::size_t size, const char* file, int line)
 {
     void* ptr;
     TigMemoryBlock* block;
@@ -198,11 +198,11 @@ void* tig_memory_alloc(size_t size, const char* file, int line)
 }
 
 // 0x4FE5F0
-void* tig_memory_realloc(void* ptr, size_t size, const char* file, int line)
+void* tig_memory_realloc(void* ptr, std::size_t size, const char* file, int line)
 {
     TigMemoryBlock* block;
     TigMemoryBlock* prev;
-    size_t old_size;
+    std::size_t old_size;
 
     if (!tig_memory_initialized) {
         tig_memory_init(NULL);
@@ -345,9 +345,9 @@ void tig_memory_print_stats(TigMemoryPrintStatsOptions opts)
     } else if ((opts & TIG_MEMORY_STATS_PRINT_GROUPED_BLOCKS) != 0) {
         TigMemoryBlock** array;
         TigMemoryBlock* curr;
-        size_t index;
-        size_t allocated;
-        size_t blocks;
+        std::size_t index;
+        std::size_t allocated;
+        std::size_t blocks;
 
         array = (TigMemoryBlock**)malloc(sizeof(TigMemoryBlock*) * tig_memory_current_blocks);
 
@@ -423,11 +423,11 @@ void tig_memory_validate_all(const char* file, int line)
 }
 
 // 0x4FEA30
-void tig_memory_get_system_status(size_t* total, size_t* available)
+void tig_memory_get_system_status(std::size_t* total, std::size_t* available)
 {
     // SDL exposes installed RAM in megabytes, but the original API had this
     // value in bytes.
-    *total = (size_t)SDL_GetSystemRAM() * 1024 * 1024;
+    *total = (std::size_t)SDL_GetSystemRAM() * 1024 * 1024;
 
     // SDL does not have API to get available RAM.
     *available = *total;

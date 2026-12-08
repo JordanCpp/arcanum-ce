@@ -71,7 +71,7 @@ void tig_movie_exit(void)
 // 0x531530
 int tig_movie_play(const char* path, TigMovieFlags movie_flags, int sound_track)
 {
-    unsigned int bink_open_flags = 0;
+    std::uint32_t bink_open_flags = 0;
     TigMessage message;
     bool stop;
     int key = -1;

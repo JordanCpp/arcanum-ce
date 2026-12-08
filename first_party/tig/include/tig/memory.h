@@ -1,6 +1,6 @@
 #pragma once
 
-#include <stdlib.h>
+#include <cstdlib>
 
 #include "tig/types.h"
 
@@ -20,15 +20,15 @@ typedef uint32_t TigMemoryPrintStatsOptions;
 
 int tig_memory_init(TigInitInfo* init_info);
 void tig_memory_exit(void);
-void* tig_memory_calloc(size_t count, size_t size, const char* file, int line);
+void* tig_memory_calloc(std::size_t count, std::size_t size, const char* file, int line);
 void tig_memory_free(void* ptr, const char* file, int line);
-void* tig_memory_alloc(size_t size, const char* file, int line);
-void* tig_memory_realloc(void* ptr, size_t size, const char* file, int line);
+void* tig_memory_alloc(std::size_t size, const char* file, int line);
+void* tig_memory_realloc(void* ptr, std::size_t size, const char* file, int line);
 char* tig_memory_strdup(const char* str, const char* file, int line);
 void tig_memory_set_output_func(TigMemoryOutputFunc func);
 void tig_memory_print_stats(TigMemoryPrintStatsOptions opts);
 void tig_memory_validate_all(const char* file, int line);
-void tig_memory_get_system_status(size_t* total, size_t* available);
+void tig_memory_get_system_status(std::size_t* total, std::size_t* available);
 
 // NOTE: Unlike Fallouts, where entire code base use similar functionality to
 // manage memory, allocation functions of this module are never used (at least
@@ -52,10 +52,10 @@ void tig_memory_get_system_status(size_t* total, size_t* available);
 #ifndef NDEBUG
 
 struct TigMemoryStats {
-    size_t current_allocated;
-    size_t current_blocks;
-    size_t max_allocated;
-    size_t max_blocks;
+    std::size_t current_allocated;
+    std::size_t current_blocks;
+    std::size_t max_allocated;
+    std::size_t max_blocks;
 };
 
 void tig_memory_stats(TigMemoryStats* stats);

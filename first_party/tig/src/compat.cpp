@@ -1,7 +1,7 @@
 #include "tig/compat.h"
 
 #ifdef _WIN32
-#include <stdlib.h>
+#include <cstdlib>
 #else
 #include <dirent.h>
 #endif
@@ -38,7 +38,7 @@ void compat_resolve_path(char* path)
 
     while (dir != NULL) {
         char* sep = strchr(pch, '/');
-        size_t length;
+        std::size_t length;
         if (sep != NULL) {
             length = sep - pch;
         } else {
@@ -77,10 +77,10 @@ void compat_resolve_path(char* path)
 #endif
 }
 
-void compat_append_path(char* path, size_t size, const char* comp)
+void compat_append_path(char* path, std::size_t size, const char* comp)
 {
-    size_t path_len = strlen(path);
-    size_t comp_len = strlen(comp);
+    std::size_t path_len = strlen(path);
+    std::size_t comp_len = strlen(comp);
 
     if (path_len + comp_len + 1 >= size) {
         return;
@@ -94,12 +94,12 @@ void compat_append_path(char* path, size_t size, const char* comp)
     strncat(path, comp, comp_len);
 }
 
-void compat_join_path_ex(char* path, size_t size, ...)
+void compat_join_path_ex(char* path, std::size_t size, ...)
 {
     va_list args;
     const char* comp;
-    size_t comp_len;
-    size_t path_len = 0;
+    std::size_t comp_len;
+    std::size_t path_len = 0;
 
     path[0] = '\0';
 
@@ -137,7 +137,7 @@ void compat_splitpath(const char* path, char* drive, char* dir, char* fname, cha
     }
 
     if (drive != NULL) {
-        size_t drive_size = path - drive_start;
+        std::size_t drive_size = path - drive_start;
         if (drive_size > COMPAT_MAX_DRIVE - 1) {
             drive_size = COMPAT_MAX_DRIVE - 1;
         }
@@ -164,7 +164,7 @@ void compat_splitpath(const char* path, char* drive, char* dir, char* fname, cha
     }
 
     if (dir != NULL) {
-        size_t dir_size = fname_start - dir_start;
+        std::size_t dir_size = fname_start - dir_start;
         if (dir_size > COMPAT_MAX_DIR - 1) {
             dir_size = COMPAT_MAX_DIR - 1;
         }
@@ -173,7 +173,7 @@ void compat_splitpath(const char* path, char* drive, char* dir, char* fname, cha
     }
 
     if (fname != NULL) {
-        size_t fname_length = ext_start - fname_start;
+        std::size_t fname_length = ext_start - fname_start;
         if (fname_length > COMPAT_MAX_FNAME - 1) {
             fname_length = COMPAT_MAX_FNAME - 1;
         }
@@ -182,7 +182,7 @@ void compat_splitpath(const char* path, char* drive, char* dir, char* fname, cha
     }
 
     if (ext != NULL) {
-        size_t ext_length = end - ext_start;
+        std::size_t ext_length = end - ext_start;
         if (ext_length > COMPAT_MAX_EXT - 1) {
             ext_length = COMPAT_MAX_EXT - 1;
         }

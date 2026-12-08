@@ -1,7 +1,7 @@
 #include "tig/art.h"
 
-#include <limits.h>
-#include <stdio.h>
+#include <climits>
+#include <cstdio>
 
 #include "tig/bmp.h"
 #include "tig/color.h"
@@ -130,7 +130,7 @@ struct TigArtFileFrameData {
 static_assert(sizeof(TigArtFileFrameData) == 0x1C, "wrong size");
 
 struct TigArtHeader {
-    /* 0000 */ unsigned int flags;
+    /* 0000 */ std::uint32_t flags;
     /* 0004 */ int fps;
     /* 0008 */ int bpp;
     /* 000C */ TigPalette* palette_tbl[MAX_PALETTES];
@@ -138,34 +138,34 @@ struct TigArtHeader {
     /* 0020 */ int num_frames;
     /* 0024 */ TigArtFileFrameData* frames_tbl[MAX_ROTATIONS];
     /* 0044 */ int data_size[MAX_ROTATIONS];
-    /* 0064 */ uint8_t* pixels_tbl[MAX_ROTATIONS];
+    /* 0064 */ std::uint8_t* pixels_tbl[MAX_ROTATIONS];
 };
 
 #define TIG_ART_CACHE_ENTRY_MODIFIED 0x02
 
 struct TigArtCacheEntry {
-    /* 0000 */ unsigned int flags;
+    /* 0000 */ std::uint32_t flags;
     /* 0004 */ char path[TIG_MAX_PATH];
     /* 0108 */ tig_timestamp_t time;
-    /* 010C */ unsigned int art_id;
+    /* 010C */ std::uint32_t art_id;
     /* 0110 */ TigArtHeader hdr;
-    /* 0194 */ uint8_t dirty[MAX_PALETTES][MAX_ROTATIONS];
+    /* 0194 */ std::uint8_t dirty[MAX_PALETTES][MAX_ROTATIONS];
     /* 01B4 */ TigVideoBuffer** video_buffers[MAX_PALETTES][MAX_ROTATIONS];
-    /* 0234 */ uint8_t** pixels_tbl[MAX_ROTATIONS];
+    /* 0234 */ std::uint8_t** pixels_tbl[MAX_ROTATIONS];
     /* 0254 */ TigPalette* palette_tbl[MAX_PALETTES];
     /* 0264 */ art_size_t system_memory_usage;
     /* 0268 */ art_size_t video_memory_usage;
 };
 
 static int art_get_video_buffer(int cache_entry_index, tig_art_id_t art_id, TigVideoBuffer** video_buffer_ptr);
-static int sub_505940(unsigned int art_blt_flags, unsigned int* vb_blt_flags_ptr);
+static int sub_505940(std::uint32_t art_blt_flags, std::uint32_t* vb_blt_flags_ptr);
 static int sub_5059F0(int cache_entry_index, TigArtBlitInfo* blit_info);
 static int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info);
 static int sub_51AA90(tig_art_id_t art_id);
 static void tig_art_cache_check_fullness(void);
 static int tig_art_cache_entry_compare_time(const void* va, const void* vb);
 static int tig_art_cache_entry_compare_name(const void* va, const void* vb);
-static int tig_art_build_path(unsigned int art_id, char* path, size_t maxlen);
+static int tig_art_build_path(std::uint32_t art_id, char* path, std::size_t maxlen);
 static bool tig_art_cache_find(const char* path, int* index);
 static bool tig_art_cache_entry_load(tig_art_id_t art_id, const char* path, int index);
 static void tig_art_cache_entry_unload(int cache_entry_index);
@@ -371,8 +371,8 @@ static int dword_604754;
 // 0x500590
 int tig_art_init(TigInitInfo* init_info)
 {
-    size_t total_memory;
-    size_t available_memory;
+    std::size_t total_memory;
+    std::size_t available_memory;
 
     if (tig_art_initialized) {
         return TIG_ERR_ALREADY_INITIALIZED;
@@ -431,7 +431,7 @@ void tig_art_ping(void)
 }
 
 // 0x501DD0
-int tig_art_misc_id_create(unsigned int num, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_misc_id_create(std::uint32_t num, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (num >= ART_ID_MAX_NUM
         || palette >= MAX_PALETTES) {
@@ -505,7 +505,7 @@ TigArtBlitPaletteAdjustCallback sub_5022C0(void)
 void sub_5022D0(void)
 {
     int index;
-    unsigned int palette;
+    std::uint32_t palette;
 
     for (index = 0; index < tig_art_cache_entries_length; index++) {
         for (palette = 0; palette < MAX_PALETTES; palette++) {
@@ -528,7 +528,7 @@ int tig_art_blit(TigArtBlitInfo* blit_info)
     TigVideoBufferBlitInfo vb_blit_info;
     int rc;
     int cache_entry_index;
-    unsigned int type;
+    std::uint32_t type;
 
     mut_art_blit_info = *blit_info;
 
@@ -540,7 +540,7 @@ int tig_art_blit(TigArtBlitInfo* blit_info)
     type = tig_art_type(mut_art_blit_info.art_id);
     if (type == TIG_ART_TYPE_TILE) {
         if (tig_art_tile_id_flippable_get(mut_art_blit_info.art_id)) {
-            unsigned int flags = tig_art_id_flags_get(mut_art_blit_info.art_id);
+            std::uint32_t flags = tig_art_id_flags_get(mut_art_blit_info.art_id);
             if ((flags & 0x1) != 0) {
                 if ((mut_art_blit_info.flags & TIG_ART_BLT_FLIP_X) != 0) {
                     mut_art_blit_info.flags &= ~TIG_ART_BLT_FLIP_X;
@@ -671,7 +671,7 @@ int tig_art_type(tig_art_id_t art_id)
 }
 
 // 0x502710
-unsigned int tig_art_num_get(tig_art_id_t art_id)
+std::uint32_t tig_art_num_get(tig_art_id_t art_id)
 {
     switch (tig_art_type(art_id)) {
     case TIG_ART_TYPE_TILE:
@@ -691,11 +691,11 @@ unsigned int tig_art_num_get(tig_art_id_t art_id)
 }
 
 // 0x502780
-tig_art_id_t tig_art_num_set(tig_art_id_t art_id, unsigned int value)
+tig_art_id_t tig_art_num_set(tig_art_id_t art_id, std::uint32_t value)
 {
-    unsigned int max;
-    unsigned int mask;
-    unsigned int shift;
+    std::uint32_t max;
+    std::uint32_t mask;
+    std::uint32_t shift;
 
     switch (tig_art_type(art_id)) {
     case TIG_ART_TYPE_TILE:
@@ -735,9 +735,9 @@ tig_art_id_t tig_art_num_set(tig_art_id_t art_id, unsigned int value)
 }
 
 // 0x502830
-unsigned int sub_502830(tig_art_id_t art_id)
+std::uint32_t sub_502830(tig_art_id_t art_id)
 {
-    unsigned int max;
+    std::uint32_t max;
     int type;
 
     if (tig_art_type(art_id) != TIG_ART_TYPE_ITEM) {
@@ -797,7 +797,7 @@ tig_art_id_t tig_art_id_rotation_inc(tig_art_id_t art_id)
 tig_art_id_t tig_art_id_rotation_set(tig_art_id_t art_id, int rotation)
 {
     int type;
-    unsigned int mask;
+    std::uint32_t mask;
     int shift;
     int old_rotation;
     int old_cardinal_direction;
@@ -1075,7 +1075,7 @@ int sub_502E00(tig_art_id_t art_id)
 }
 
 // 0x502E50
-int sub_502E50(tig_art_id_t art_id, int x, int y, unsigned int* color_ptr)
+int sub_502E50(tig_art_id_t art_id, int x, int y, std::uint32_t* color_ptr)
 {
     TigArtCacheEntry* cache_entry;
     int cache_entry_index;
@@ -1083,7 +1083,7 @@ int sub_502E50(tig_art_id_t art_id, int x, int y, unsigned int* color_ptr)
     int frame;
     int type;
     int palette;
-    uint8_t byte;
+    std::uint8_t byte;
 
     cache_entry_index = sub_51AA90(art_id);
     if (cache_entry_index == -1) {
@@ -1257,12 +1257,12 @@ int tig_art_frame_data(tig_art_id_t art_id, TigArtFrameData* data)
 }
 
 // 0x503340
-int sub_503340(tig_art_id_t art_id, uint8_t* dst, int pitch)
+int sub_503340(tig_art_id_t art_id, std::uint8_t* dst, int pitch)
 {
     int cache_entry_index;
     int rotation;
     int v2;
-    uint8_t* src;
+    std::uint8_t* src;
     int width;
     int height;
 
@@ -1424,7 +1424,7 @@ int tig_art_size(tig_art_id_t art_id, int* width_ptr, int* height_ptr)
 }
 
 // 0x503600
-int tig_art_tile_id_create(unsigned int num1, unsigned int num2, unsigned int a3, unsigned int a4, unsigned int type, unsigned int flippable1, unsigned int flippable2, unsigned int a8, tig_art_id_t* art_id_ptr)
+int tig_art_tile_id_create(std::uint32_t num1, std::uint32_t num2, std::uint32_t a3, std::uint32_t a4, std::uint32_t type, std::uint32_t flippable1, std::uint32_t flippable2, std::uint32_t a8, tig_art_id_t* art_id_ptr)
 {
     if (num1 >= TILE_ID_MAX_NUM
         || num2 >= TILE_ID_MAX_NUM
@@ -1619,7 +1619,7 @@ int tig_art_tile_id_flippable2_get(tig_art_id_t art_id)
 }
 
 // 0x5039D0
-int tig_art_wall_id_create(unsigned int num, int p_piece, int variation, int rotation, unsigned int palette, int damaged, tig_art_id_t* art_id_ptr)
+int tig_art_wall_id_create(std::uint32_t num, int p_piece, int variation, int rotation, std::uint32_t palette, int damaged, tig_art_id_t* art_id_ptr)
 {
     if (num >= WALL_ID_MAX_NUM
         || p_piece >= 46 // FIXME: Likely error, should be WALL_ID_MAX_P_PIECE(64).
@@ -1736,7 +1736,7 @@ tig_art_id_t tig_art_id_damaged_set(tig_art_id_t art_id, int value)
 }
 
 // 0x503C00
-int tig_art_critter_id_create(unsigned int gender, int body_type, int armor, unsigned int shield, unsigned int frame, int rotation, int anim, int weapon, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_critter_id_create(std::uint32_t gender, int body_type, int armor, std::uint32_t shield, std::uint32_t frame, int rotation, int anim, int weapon, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (gender >= 2
         || body_type >= 8
@@ -1765,7 +1765,7 @@ int tig_art_critter_id_create(unsigned int gender, int body_type, int armor, uns
 }
 
 // 0x503CD0
-int tig_art_monster_id_create(int specie, int armor, unsigned int shield, unsigned int frame, int rotation, int anim, int weapon, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_monster_id_create(int specie, int armor, std::uint32_t shield, std::uint32_t frame, int rotation, int anim, int weapon, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (specie >= TIG_ART_MONSTER_SPECIE_COUNT
         || armor >= 8
@@ -1792,7 +1792,7 @@ int tig_art_monster_id_create(int specie, int armor, unsigned int shield, unsign
 }
 
 // 0x503D80
-int tig_art_unique_npc_id_create(int num, unsigned int shield, unsigned int frame, int rotation, int anim, int weapon, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_unique_npc_id_create(int num, std::uint32_t shield, std::uint32_t frame, int rotation, int anim, int weapon, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (num >= UNIQUE_NPC_ID_MAX_NUM
         || shield >= 2
@@ -2032,7 +2032,7 @@ tig_art_id_t tig_art_critter_id_shield_set(tig_art_id_t art_id, int value)
 }
 
 // 0x5041D0
-int tig_art_portal_id_create(unsigned int num, int type, int a3, unsigned int frame, int rotation, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_portal_id_create(std::uint32_t num, int type, int a3, std::uint32_t frame, int rotation, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (num >= ART_ID_MAX_NUM
         || type >= 2
@@ -2065,7 +2065,7 @@ int tig_art_portal_id_type_get(tig_art_id_t art_id)
 }
 
 // 0x504290
-int tig_art_scenery_id_create(unsigned int num, int type, unsigned int frame, int rotation, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_scenery_id_create(std::uint32_t num, int type, std::uint32_t frame, int rotation, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (num >= ART_ID_MAX_NUM
         || type >= SCENERY_ID_MAX_TYPE
@@ -2096,7 +2096,7 @@ int tig_art_scenery_id_type_get(tig_art_id_t art_id)
 }
 
 // 0x504330
-int tig_art_interface_id_create(unsigned int num, unsigned int frame, unsigned char a3, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_interface_id_create(std::uint32_t num, std::uint32_t frame, unsigned char a3, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     if (num >= INTERFACE_ID_MAX_NUM
         || frame >= INTERFACE_ID_MAX_FRAME
@@ -2124,10 +2124,10 @@ int sub_504390(tig_art_id_t art_id)
 }
 
 // 0x5043C0
-int tig_art_item_id_create(int num, int disposition, int damaged, int destroyed, int subtype, int type, int armor_coverage, unsigned int palette, tig_art_id_t* art_id_ptr)
+int tig_art_item_id_create(int num, int disposition, int damaged, int destroyed, int subtype, int type, int armor_coverage, std::uint32_t palette, tig_art_id_t* art_id_ptr)
 {
     // NOTE: Unsigned compare
-    if ((unsigned int)num >= 0x3E8
+    if ((std::uint32_t)num >= 0x3E8
         || disposition >= ITEM_ID_MAX_DISPOSITION
         || (damaged & ~0x800) != 0
         || (destroyed & ~0x400) != 0
@@ -2253,7 +2253,7 @@ tig_art_id_t tig_art_item_id_destroyed_set(tig_art_id_t art_id, int value)
 }
 
 // 0x5045F0
-int tig_art_container_id_create(unsigned int num, int type, unsigned int frame, int rotation, unsigned int a5, tig_art_id_t* art_id_ptr)
+int tig_art_container_id_create(std::uint32_t num, int type, std::uint32_t frame, int rotation, std::uint32_t a5, tig_art_id_t* art_id_ptr)
 {
     if (num >= ART_ID_MAX_NUM
         || type >= CONTAINER_ID_MAX_TYPE
@@ -2284,7 +2284,7 @@ int tig_art_container_id_type_get(tig_art_id_t art_id)
 }
 
 // 0x504690
-int tig_art_light_id_create(unsigned int num, unsigned int frame, unsigned int rotation, int a4, tig_art_id_t* art_id_ptr)
+int tig_art_light_id_create(std::uint32_t num, std::uint32_t frame, std::uint32_t rotation, int a4, tig_art_id_t* art_id_ptr)
 {
     if (num >= ART_ID_MAX_NUM
         || frame >= LIGHT_ID_MAX_FRAME
@@ -2341,7 +2341,7 @@ int sub_504790(tig_art_id_t art_id)
 }
 
 // 0x5047B0
-int tig_art_roof_id_create(unsigned int num, int piece, unsigned int fill, unsigned int fade, tig_art_id_t* art_id_ptr)
+int tig_art_roof_id_create(std::uint32_t num, int piece, std::uint32_t fill, std::uint32_t fade, tig_art_id_t* art_id_ptr)
 {
     int flipped;
     int palette;
@@ -2414,7 +2414,7 @@ tig_art_id_t tig_art_roof_id_piece_set(tig_art_id_t art_id, int frame)
 }
 
 // 0x5048D0
-unsigned int tig_art_roof_id_fill_get(tig_art_id_t art_id)
+std::uint32_t tig_art_roof_id_fill_get(tig_art_id_t art_id)
 {
     if (tig_art_type(art_id) != TIG_ART_TYPE_ROOF) {
         return 0;
@@ -2424,7 +2424,7 @@ unsigned int tig_art_roof_id_fill_get(tig_art_id_t art_id)
 }
 
 // 0x504900
-tig_art_id_t tig_art_roof_id_fill_set(tig_art_id_t art_id, unsigned int value)
+tig_art_id_t tig_art_roof_id_fill_set(tig_art_id_t art_id, std::uint32_t value)
 {
     if (tig_art_type(art_id) != TIG_ART_TYPE_ROOF) {
         return art_id;
@@ -2442,7 +2442,7 @@ tig_art_id_t tig_art_roof_id_fill_set(tig_art_id_t art_id, unsigned int value)
 }
 
 // 0x504940
-unsigned int tig_art_roof_id_fade_get(tig_art_id_t art_id)
+std::uint32_t tig_art_roof_id_fade_get(tig_art_id_t art_id)
 {
     if (tig_art_type(art_id) != TIG_ART_TYPE_ROOF) {
         return 0;
@@ -2452,7 +2452,7 @@ unsigned int tig_art_roof_id_fade_get(tig_art_id_t art_id)
 }
 
 // 0x504970
-tig_art_id_t tig_art_roof_id_fade_set(tig_art_id_t art_id, unsigned int value)
+tig_art_id_t tig_art_roof_id_fade_set(tig_art_id_t art_id, std::uint32_t value)
 {
     if (tig_art_type(art_id) != TIG_ART_TYPE_ROOF) {
         return art_id;
@@ -2470,7 +2470,7 @@ tig_art_id_t tig_art_roof_id_fade_set(tig_art_id_t art_id, unsigned int value)
 }
 
 // 0x5049B0
-int tig_art_facade_id_create(unsigned int num, unsigned int tile_num, unsigned int type, unsigned int flippable, unsigned int frame, unsigned int walkable, tig_art_id_t* art_id_ptr)
+int tig_art_facade_id_create(std::uint32_t num, std::uint32_t tile_num, std::uint32_t type, std::uint32_t flippable, std::uint32_t frame, std::uint32_t walkable, tig_art_id_t* art_id_ptr)
 {
     if (num >= FACADE_ID_MAX_NUM
         || tile_num >= TILE_ID_MAX_NUM
@@ -2531,7 +2531,7 @@ int tig_art_facade_id_walkable_get(tig_art_id_t art_id)
 }
 
 // 0x504AE0
-int tig_art_eye_candy_id_create(unsigned int num, unsigned int frame, int rotation, int translucency, int type, unsigned int palette, int scale, tig_art_id_t* art_id)
+int tig_art_eye_candy_id_create(std::uint32_t num, std::uint32_t frame, int rotation, int translucency, int type, std::uint32_t palette, int scale, tig_art_id_t* art_id)
 {
     if (num >= ART_ID_MAX_NUM
         || frame >= EYE_CANDY_ID_MAX_FRAME
@@ -2893,7 +2893,7 @@ int art_get_video_buffer(int cache_entry_index, tig_art_id_t art_id, TigVideoBuf
 }
 
 // 0x505940
-int sub_505940(unsigned int art_blt_flags, unsigned int* vb_blt_flags_ptr)
+int sub_505940(std::uint32_t art_blt_flags, std::uint32_t* vb_blt_flags_ptr)
 {
     if ((art_blt_flags & 0x1802C) != 0) {
         return TIG_ERR_INVALID_PARAM;
@@ -2965,11 +2965,11 @@ int sub_5059F0(int cache_entry_index, TigArtBlitInfo* blit_info)
     int rotation;
     int frame;
     int palette;
-    uint8_t* src_pixels;
+    std::uint8_t* src_pixels;
     int width;
     int height;
     int delta;
-    uint8_t* dst_pixels;
+    std::uint8_t* dst_pixels;
     int dst_skip;
     int x;
     int y;
@@ -3007,10 +3007,10 @@ int sub_5059F0(int cache_entry_index, TigArtBlitInfo* blit_info)
     }
 
     if (delta > 0) {
-        dst_pixels = (uint8_t*)video_buffer_data.pixels;
+        dst_pixels = (std::uint8_t*)video_buffer_data.pixels;
         dst_skip = video_buffer_data.pitch / 4 - width;
     } else {
-        dst_pixels = (uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch / 4 * (height - 1);
+        dst_pixels = (std::uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch / 4 * (height - 1);
         dst_skip = -width - video_buffer_data.pitch / 4;
     }
     for (y = 0; y < height; y++) {
@@ -3047,12 +3047,12 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
     int rotation;
     int frame;
     int palette;
-    uint8_t* src_pixels;
+    std::uint8_t* src_pixels;
     int src_pitch;
     int src_step;
     int width;
     int height;
-    uint8_t* dst_pixels;
+    std::uint8_t* dst_pixels;
     int dst_skip;
     int x;
     int y;
@@ -3069,7 +3069,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
     float current_alpha;
     float alpha_horizontal_step;
     uint32_t* mask;
-    unsigned int flip;
+    std::uint32_t flip;
     int src_checkerboard_cur_x;
     int src_checkerboard_cur_y;
     int dst_checkerboard_cur_x;
@@ -3197,15 +3197,15 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
 
     switch (tig_art_bits_per_pixel) {
     case 16:
-        dst_pixels = (uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch * dst_rect.y + 2 * dst_rect.x;
+        dst_pixels = (std::uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch * dst_rect.y + 2 * dst_rect.x;
         dst_skip = video_buffer_data.pitch - dst_rect.width * 2;
         break;
     case 24:
-        dst_pixels = (uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch * dst_rect.y + 3 * dst_rect.x;
+        dst_pixels = (std::uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch * dst_rect.y + 3 * dst_rect.x;
         dst_skip = video_buffer_data.pitch - dst_rect.width * 3;
         break;
     case 32:
-        dst_pixels = (uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch * dst_rect.y + 4 * dst_rect.x;
+        dst_pixels = (std::uint8_t*)video_buffer_data.pixels + video_buffer_data.pitch * dst_rect.y + 4 * dst_rect.x;
         dst_skip = video_buffer_data.pitch - dst_rect.width * 4;
         break;
     default:
@@ -3269,7 +3269,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
     if (stretched) {
         float width_error;
         float height_error;
-        uint8_t* prev_src_pixels = src_pixels;
+        std::uint8_t* prev_src_pixels = src_pixels;
 
         if ((blit_info->flags & TIG_ART_BLT_BLEND_COLOR_CONST) != 0) {
             if ((blit_info->flags & TIG_ART_BLT_BLEND_ADD) != 0) {
@@ -3500,7 +3500,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
                     break;
                 default:
                     start_alpha_vertical_step = ((float)blit_info->alpha[3] - (float)blit_info->alpha[0]) / height;
-                    end_alpha_vertical_step = ((float)(uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
+                    end_alpha_vertical_step = ((float)(std::uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
                     start_alpha_x = (float)src_rect.x;
                     end_alpha_x = (float)(width - src_rect.width - src_rect.x);
                     alpha_range = ((src_rect.y * end_alpha_vertical_step + (float)blit_info->alpha[1]) - (src_rect.y * start_alpha_vertical_step + (float)blit_info->alpha[0])) / width;
@@ -3906,7 +3906,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
                     break;
                 default:
                     start_alpha_vertical_step = ((float)blit_info->alpha[3] - (float)blit_info->alpha[0]) / height;
-                    end_alpha_vertical_step = ((float)(uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
+                    end_alpha_vertical_step = ((float)(std::uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
                     start_alpha_x = (float)src_rect.x;
                     end_alpha_x = (float)(width - src_rect.width - src_rect.x);
                     alpha_range = ((src_rect.y * end_alpha_vertical_step + (float)blit_info->alpha[1]) - (src_rect.y * start_alpha_vertical_step + (float)blit_info->alpha[0])) / width;
@@ -4307,7 +4307,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
                     break;
                 default:
                     start_alpha_vertical_step = ((float)blit_info->alpha[3] - (float)blit_info->alpha[0]) / height;
-                    end_alpha_vertical_step = ((float)(uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
+                    end_alpha_vertical_step = ((float)(std::uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
                     start_alpha_x = (float)src_rect.x;
                     end_alpha_x = (float)(width - src_rect.width - src_rect.x);
                     alpha_range = ((src_rect.y * end_alpha_vertical_step + (float)blit_info->alpha[1]) - (src_rect.y * start_alpha_vertical_step + (float)blit_info->alpha[0])) / width;
@@ -4601,7 +4601,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
                     break;
                 default:
                     start_alpha_vertical_step = ((float)blit_info->alpha[3] - (float)blit_info->alpha[0]) / height;
-                    end_alpha_vertical_step = ((float)(uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
+                    end_alpha_vertical_step = ((float)(std::uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
                     start_alpha_x = (float)src_rect.x;
                     end_alpha_x = (float)(width - src_rect.width - src_rect.x);
                     alpha_range = ((src_rect.y * end_alpha_vertical_step + (float)blit_info->alpha[1]) - (src_rect.y * start_alpha_vertical_step + (float)blit_info->alpha[0])) / width;
@@ -4863,7 +4863,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
                     break;
                 default:
                     start_alpha_vertical_step = ((float)blit_info->alpha[3] - (float)blit_info->alpha[0]) / height;
-                    end_alpha_vertical_step = ((float)(uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
+                    end_alpha_vertical_step = ((float)(std::uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
                     start_alpha_x = (float)src_rect.x;
                     end_alpha_x = (float)(width - src_rect.width - src_rect.x);
                     alpha_range = ((src_rect.y * end_alpha_vertical_step + (float)blit_info->alpha[1]) - (src_rect.y * start_alpha_vertical_step + (float)blit_info->alpha[0])) / width;
@@ -5022,7 +5022,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
 
                     for (x = 0; x < dst_rect.width; x++) {
                         if (*src_pixels != 0) {
-                            uint32_t color = tig_color_make((uint8_t)r, (uint8_t)g, (uint8_t)b);
+                            uint32_t color = tig_color_make((std::uint8_t)r, (std::uint8_t)g, (std::uint8_t)b);
                             color = tig_color_mul(plt->colors[*src_pixels], color);
                             *(uint32_t*)dst_pixels = color;
                         }
@@ -5180,7 +5180,7 @@ int art_blit(int cache_entry_index, TigArtBlitInfo* blit_info)
                     break;
                 default:
                     start_alpha_vertical_step = ((float)blit_info->alpha[3] - (float)blit_info->alpha[0]) / height;
-                    end_alpha_vertical_step = ((float)(uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
+                    end_alpha_vertical_step = ((float)(std::uint8_t)blit_info->alpha[2] - (float)blit_info->alpha[1]) / height;
                     start_alpha_x = (float)src_rect.x;
                     end_alpha_x = (float)(width - src_rect.width - src_rect.x);
                     alpha_range = ((src_rect.y * end_alpha_vertical_step + (float)blit_info->alpha[1]) - (src_rect.y * start_alpha_vertical_step + (float)blit_info->alpha[0])) / width;
@@ -5449,7 +5449,7 @@ int tig_art_cache_entry_compare_name(const void* va, const void* vb)
 }
 
 // 0x51AE50
-int tig_art_build_path(unsigned int art_id, char* path, size_t maxlen)
+int tig_art_build_path(std::uint32_t art_id, char* path, std::size_t maxlen)
 {
     if (tig_art_type(art_id) == TIG_ART_TYPE_MISC) {
         switch (tig_art_num_get(art_id)) {
@@ -5598,8 +5598,8 @@ bool tig_art_cache_entry_load(tig_art_id_t art_id, const char* path, int cache_e
 
     for (index = 0; index < num_rotations; index++) {
         rotation = (index + start) % MAX_ROTATIONS;
-        art->pixels_tbl[rotation] = (uint8_t**)MALLOC(sizeof(uint8_t*) * art->hdr.num_frames);
-        art->system_memory_usage += sizeof(uint8_t*) * art->hdr.num_frames;
+        art->pixels_tbl[rotation] = (std::uint8_t**)MALLOC(sizeof(std::uint8_t*) * art->hdr.num_frames);
+        art->system_memory_usage += sizeof(std::uint8_t*) * art->hdr.num_frames;
 
         offset = 0;
         for (frame = 0; frame < art->hdr.num_frames; ++frame) {
@@ -5813,14 +5813,14 @@ int sub_51B710(tig_art_id_t art_id, const char* filename, TigArtHeader* hdr, Tig
         hdr->frames_tbl[rotation] = (TigArtFileFrameData*)MALLOC(sizeof(TigArtFileFrameData) * hdr->num_frames);
         *size_ptr += sizeof(TigArtFileFrameData) * hdr->num_frames;
 
-        if (tig_file_fread(hdr->frames_tbl[rotation], sizeof(TigArtFileFrameData), hdr->num_frames, stream) != (size_t)hdr->num_frames) {
+        if (tig_file_fread(hdr->frames_tbl[rotation], sizeof(TigArtFileFrameData), hdr->num_frames, stream) != (std::size_t)hdr->num_frames) {
             sub_51BE50(stream, hdr, palette_tbl);
             return TIG_ERR_GENERIC;
         }
     }
 
     for (index = 0; index < num_rotations; index++) {
-        uint8_t* bytes;
+        std::uint8_t* bytes;
         art_size_t total_size;
 
         // Calculate total size of pixels data.
@@ -5830,7 +5830,7 @@ int sub_51B710(tig_art_id_t art_id, const char* filename, TigArtHeader* hdr, Tig
         }
 
         // Allocate appropriate memory.
-        hdr->pixels_tbl[index] = (uint8_t*)MALLOC(total_size);
+        hdr->pixels_tbl[index] = (std::uint8_t*)MALLOC(total_size);
 
         // Store size for later use.
         size_tbl[index] = total_size;
@@ -5841,15 +5841,15 @@ int sub_51B710(tig_art_id_t art_id, const char* filename, TigArtHeader* hdr, Tig
         for (frame = 0; frame < hdr->num_frames; ++frame) {
             if (hdr->frames_tbl[index][frame].data_size == hdr->frames_tbl[index][frame].width * hdr->frames_tbl[index][frame].height) {
                 // Pixels are not compressed, read everything in one go.
-                if (tig_file_fread(bytes, 1, hdr->frames_tbl[index][frame].data_size, stream) != (size_t)hdr->frames_tbl[index][frame].data_size) {
+                if (tig_file_fread(bytes, 1, hdr->frames_tbl[index][frame].data_size, stream) != (std::size_t)hdr->frames_tbl[index][frame].data_size) {
                     sub_51BE50(stream, hdr, palette_tbl);
                     return TIG_ERR_GENERIC;
                 }
                 bytes += hdr->frames_tbl[index][frame].data_size;
             } else if (hdr->frames_tbl[index][frame].data_size > 0) {
                 // Pixels are RLE-encoded.
-                uint8_t value;
-                uint8_t color;
+                std::uint8_t value;
+                std::uint8_t color;
                 int len;
                 int cnt = 0;
 
@@ -5861,7 +5861,7 @@ int sub_51B710(tig_art_id_t art_id, const char* filename, TigArtHeader* hdr, Tig
 
                     len = value & 0x7F;
                     if ((value & 0x80) != 0) {
-                        if (tig_file_fread(bytes, 1, len, stream) != (size_t)len) {
+                        if (tig_file_fread(bytes, 1, len, stream) != (std::size_t)len) {
                             sub_51BE50(stream, hdr, palette_tbl);
                             return TIG_ERR_GENERIC;
                         }

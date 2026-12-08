@@ -1,10 +1,10 @@
 #include "tig/file.h"
 
-#include <limits.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <climits>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 #include <fpattern/fpattern.h>
 
@@ -24,7 +24,7 @@
 
 struct TigFile {
     /* 0000 */ char* path;
-    /* 0004 */ unsigned int flags;
+    /* 0004 */ std::uint32_t flags;
     /* 0008 */ union {
         TigDatabaseFileHandle* database_file_stream;
         FILE* plain_file_stream;
@@ -46,7 +46,7 @@ struct TigFileRepository {
 
 struct TigFileIgnore {
     /* 0000 */ char* path;
-    /* 0004 */ unsigned int flags;
+    /* 0004 */ std::uint32_t flags;
     /* 0008 */ struct TigFileIgnore* next;
 };
 
@@ -59,7 +59,7 @@ static bool tig_file_archive_native(const char* dst, const char* src);
 static bool tig_file_unarchive_native(const char* src, const char* dst);
 static bool copy_file_path(const char* dst, const char* src);
 static bool copy_file_stream(TigFile* dst_stream, TigFile* src_stream);
-static bool copy_file_stream_size(TigFile* dst_stream, TigFile* src_stream, size_t size);
+static bool copy_file_stream_size(TigFile* dst_stream, TigFile* src_stream, std::size_t size);
 static bool tig_file_archive_worker_native(const char* path, TigFile* stream1, TigFile* stream2);
 static bool tig_file_repository_add_native(const char* path);
 static bool tig_file_repository_remove_native(const char* file_name);
@@ -77,10 +77,10 @@ static TigFile* tig_file_create(void);
 static void tig_file_destroy(TigFile* stream);
 static bool tig_file_close_internal(TigFile* stream);
 static int tig_file_open_internal_native(const char* path, const char* mode, TigFile* stream);
-static void tig_file_process_attribs(SDL_PathType type, unsigned int* flags);
+static void tig_file_process_attribs(SDL_PathType type, std::uint32_t* flags);
 static void tig_file_list_add(TigFileList* list, TigFileInfo* info);
-static bool sub_5310C0(const char* filename, const void* owner, size_t size);
-static unsigned int tig_file_ignored(const char* path);
+static bool sub_5310C0(const char* filename, const void* owner, std::size_t size);
+static std::uint32_t tig_file_ignored(const char* path);
 static bool tig_file_copy_native(const char* src, const char* dst);
 static bool tig_file_copy_internal(TigFile* dst, TigFile* src);
 static int tig_file_rmdir_recursively_native(const char* path);
@@ -124,7 +124,7 @@ bool tig_file_empty_directory_native(const char* path)
     bool success;
     char pattern[TIG_MAX_PATH];
     TigFileList list;
-    unsigned int index;
+    std::uint32_t index;
 
     if (!tig_file_is_directory_native(path)) {
         return false;
@@ -196,7 +196,7 @@ bool tig_file_copy_directory(const char* dst, const char* src)
     char path1[TIG_MAX_PATH];
     char path2[TIG_MAX_PATH];
     TigFileList list;
-    unsigned int index;
+    std::uint32_t index;
 
     SDL_snprintf(path1, sizeof(path1), "%s\\*.*", src);
     tig_file_list_create(&list, path1);
@@ -398,7 +398,7 @@ bool copy_file_path(const char* dst, const char* src)
 // 0x52E8D0
 bool copy_file_stream(TigFile* dst_stream, TigFile* src_stream)
 {
-    size_t size = tig_file_filelength(src_stream);
+    std::size_t size = tig_file_filelength(src_stream);
     if (size != 0) {
         return copy_file_stream_size(dst_stream, src_stream, size);
     } else {
@@ -407,7 +407,7 @@ bool copy_file_stream(TigFile* dst_stream, TigFile* src_stream)
 }
 
 // 0x52E900
-bool copy_file_stream_size(TigFile* dst_stream, TigFile* src_stream, size_t size)
+bool copy_file_stream_size(TigFile* dst_stream, TigFile* src_stream, std::size_t size)
 {
     unsigned char buffer[COPY_BUFFER_SIZE];
 
@@ -443,7 +443,7 @@ bool tig_file_archive_worker_native(const char* path, TigFile* index_stream, Tig
 {
     char pattern[TIG_MAX_PATH];
     TigFileList list;
-    unsigned int index;
+    std::uint32_t index;
     int type;
     int size;
     TigFile* tmp_stream;
@@ -748,7 +748,7 @@ bool tig_file_repository_guid(const char* path, TigGuid* guid)
 int tig_file_mkdir_ex_native(const char* path)
 {
     char temp_path[TIG_MAX_PATH];
-    size_t temp_path_length;
+    std::size_t temp_path_length;
     TigFileRepository* repo;
 
     temp_path[0] = '\0';
@@ -807,10 +807,10 @@ int tig_file_rmdir_ex_native(const char* path)
 }
 
 // 0x52F370
-void tig_file_ignore(const char* path, unsigned int flags)
+void tig_file_ignore(const char* path, std::uint32_t flags)
 {
     TigFileIgnore* ignore;
-    size_t path_length;
+    std::size_t path_length;
     char* pch;
 
     if ((flags & (TIG_FILE_DATABASE | TIG_FILE_PLAIN)) != 0) {
@@ -843,7 +843,7 @@ bool tig_file_extract_native(const char* filename, char* path)
     TigFileRepository* repo;
     TigFindFileData ffd;
     char tmp[TIG_MAX_PATH];
-    unsigned int ignored;
+    std::uint32_t ignored;
 
     first_directory_repo = NULL;
     if (filename[0] == '.' || filename[0] == '\\' || filename[1] == ':' || filename[0] == '/') {
@@ -937,11 +937,11 @@ bool tig_file_extract_native(const char* filename, char* path)
 void tig_file_list_create_native(TigFileList* list, const char* pattern)
 {
     char mutable_pattern[TIG_MAX_PATH];
-    size_t pattern_length;
+    std::size_t pattern_length;
     TigFileInfo info;
     TigFindFileData directory_ffd;
     TigFileRepository* repo;
-    unsigned int ignored;
+    std::uint32_t ignored;
     TigDatabaseFindFileData database_ffd;
     char path[TIG_MAX_PATH];
     char fname[COMPAT_MAX_FNAME];
@@ -961,7 +961,7 @@ void tig_file_list_create_native(TigFileList* list, const char* pattern)
         if (tig_find_first_file(mutable_pattern, &directory_ffd)) {
             do {
                 tig_file_process_attribs(directory_ffd.path_info.type, &(info.attributes));
-                info.size = (size_t)directory_ffd.path_info.size;
+                info.size = (std::size_t)directory_ffd.path_info.size;
                 strcpy(info.path, directory_ffd.name);
                 info.modify_time = SDL_NS_TO_SECONDS(directory_ffd.path_info.modify_time);
 
@@ -999,7 +999,7 @@ void tig_file_list_create_native(TigFileList* list, const char* pattern)
                     if (tig_find_first_file(path, &directory_ffd)) {
                         do {
                             tig_file_process_attribs(directory_ffd.path_info.type, &(info.attributes));
-                            info.size = (size_t)directory_ffd.path_info.size;
+                            info.size = (std::size_t)directory_ffd.path_info.size;
                             strcpy(info.path, directory_ffd.name);
                             info.modify_time = SDL_NS_TO_SECONDS(directory_ffd.path_info.modify_time);
 
@@ -1066,7 +1066,7 @@ bool tig_file_exists_native(const char* file_name, TigFileInfo* info)
     TigFindFileData ffd;
     TigFileRepository* repo;
     TigDatabaseEntry* database_entry;
-    unsigned int ignored;
+    std::uint32_t ignored;
     char path[TIG_MAX_PATH];
     char fname[COMPAT_MAX_FNAME];
     char ext[COMPAT_MAX_EXT];
@@ -1081,7 +1081,7 @@ bool tig_file_exists_native(const char* file_name, TigFileInfo* info)
 
         if (info != NULL) {
             tig_file_process_attribs(ffd.path_info.type, &(info->attributes));
-            info->size = (size_t)ffd.path_info.size;
+            info->size = (std::size_t)ffd.path_info.size;
             strcpy(info->path, ffd.name);
             info->modify_time = SDL_NS_TO_SECONDS(ffd.path_info.modify_time);
         }
@@ -1099,7 +1099,7 @@ bool tig_file_exists_native(const char* file_name, TigFileInfo* info)
                 if (tig_find_first_file(path, &ffd)) {
                     if (info != NULL) {
                         tig_file_process_attribs(ffd.path_info.type, &(info->attributes));
-                        info->size = (size_t)ffd.path_info.size;
+                        info->size = (std::size_t)ffd.path_info.size;
                         strcpy(info->path, ffd.name);
                         info->modify_time = SDL_NS_TO_SECONDS(ffd.path_info.modify_time);
                     }
@@ -1139,7 +1139,7 @@ bool tig_file_exists_in_path_native(const char* search_path, const char* file_na
     TigFindFileData ffd;
     TigFileRepository* repo;
     TigDatabaseEntry* database_entry;
-    unsigned int ignored;
+    std::uint32_t ignored;
     char path[TIG_MAX_PATH];
     char fname[COMPAT_MAX_FNAME];
     char ext[COMPAT_MAX_EXT];
@@ -1160,7 +1160,7 @@ bool tig_file_exists_in_path_native(const char* search_path, const char* file_na
                 if (tig_find_first_file(path, &ffd)) {
                     if (info != NULL) {
                         tig_file_process_attribs(ffd.path_info.type, &(info->attributes));
-                        info->size = (size_t)ffd.path_info.size;
+                        info->size = (std::size_t)ffd.path_info.size;
                         strcpy(info->path, ffd.name);
                         info->modify_time = SDL_NS_TO_SECONDS(ffd.path_info.modify_time);
                     }
@@ -1338,7 +1338,7 @@ int tig_file_setbuf(TigFile* stream, char* buffer)
 }
 
 // 0x530440
-int tig_file_setvbuf(TigFile* stream, char* buffer, int mode, size_t size)
+int tig_file_setvbuf(TigFile* stream, char* buffer, int mode, std::size_t size)
 {
     if ((stream->flags & TIG_FILE_DATABASE) != 0) {
         return tig_database_setvbuf(stream->impl.database_file_stream, buffer, mode, size);
@@ -1449,7 +1449,7 @@ int tig_file_ungetc(int ch, TigFile* stream)
 }
 
 // 0x530640
-size_t tig_file_fread(void* buffer, size_t size, size_t count, TigFile* stream)
+std::size_t tig_file_fread(void* buffer, std::size_t size, std::size_t count, TigFile* stream)
 {
     if (size == 0 || count == 0) {
         return 0;
@@ -1467,7 +1467,7 @@ size_t tig_file_fread(void* buffer, size_t size, size_t count, TigFile* stream)
 }
 
 // 0x5306A0
-size_t tig_file_fwrite(const void* buffer, size_t size, size_t count, TigFile* stream)
+std::size_t tig_file_fwrite(const void* buffer, std::size_t size, std::size_t count, TigFile* stream)
 {
     if ((stream->flags & TIG_FILE_DATABASE) != 0) {
         return tig_database_fwrite(buffer, size, count, stream->impl.database_file_stream);
@@ -1578,7 +1578,7 @@ int tig_file_ferror(TigFile* stream)
 }
 
 // 0x5308E0
-bool tig_file_lock(const char* filename, const void* owner, size_t size)
+bool tig_file_lock(const char* filename, const void* owner, std::size_t size)
 {
     char path[TIG_MAX_PATH];
     TigFileRepository* repo;
@@ -1626,14 +1626,14 @@ bool tig_file_lock(const char* filename, const void* owner, size_t size)
 }
 
 // 0x530A10
-bool tig_file_unlock(const char* filename, const void* owner, size_t size)
+bool tig_file_unlock(const char* filename, const void* owner, std::size_t size)
 {
     bool unlocked = true;
     char drive[COMPAT_MAX_DRIVE];
     char dir[COMPAT_MAX_DIR];
     char path[TIG_MAX_PATH];
     TigFileList file_list;
-    unsigned int index;
+    std::uint32_t index;
 
     compat_splitpath(filename, drive, dir, NULL, NULL);
 
@@ -1655,7 +1655,7 @@ bool tig_file_unlock(const char* filename, const void* owner, size_t size)
 }
 
 // 0x530AE0
-bool tig_file_locked_by(const char* filename, const void* owner, size_t size)
+bool tig_file_locked_by(const char* filename, const void* owner, std::size_t size)
 {
     char path[TIG_MAX_PATH];
     TigFileRepository* repo;
@@ -1728,7 +1728,7 @@ bool tig_file_close_internal(TigFile* stream)
 // 0x530C70
 int tig_file_open_internal_native(const char* path, const char* mode, TigFile* stream)
 {
-    unsigned int ignored;
+    std::uint32_t ignored;
     TigFileRepository* repo;
     TigFileRepository* writeable_repo;
     TigDatabaseEntry* database_entry;
@@ -1804,7 +1804,7 @@ int tig_file_open_internal_native(const char* path, const char* mode, TigFile* s
 }
 
 // 0x530F90
-void tig_file_process_attribs(SDL_PathType type, unsigned int* flags)
+void tig_file_process_attribs(SDL_PathType type, std::uint32_t* flags)
 {
     *flags = 0;
 
@@ -1847,10 +1847,10 @@ void tig_file_list_add(TigFileList* list, TigFileInfo* info)
 }
 
 // 0x5310C0
-bool sub_5310C0(const char* filename, const void* owner, size_t size)
+bool sub_5310C0(const char* filename, const void* owner, std::size_t size)
 {
     FILE* stream;
-    uint8_t file_owner[1024];
+    std::uint8_t file_owner[1024];
 
     stream = fopen(filename, "rb");
     if (stream == NULL) {
@@ -1877,7 +1877,7 @@ bool sub_5310C0(const char* filename, const void* owner, size_t size)
 }
 
 // 0x531170
-unsigned int tig_file_ignored(const char* path)
+std::uint32_t tig_file_ignored(const char* path)
 {
     if (!fpattern_isvalid(path)) {
         return 0;
@@ -1930,7 +1930,7 @@ bool tig_file_copy_native(const char* src, const char* dst)
 bool tig_file_copy_internal(TigFile* dst, TigFile* src)
 {
     unsigned char buffer[1 << 15];
-    unsigned int size;
+    std::uint32_t size;
 
     size = tig_file_filelength(src);
     if (src == 0) {
@@ -2029,20 +2029,20 @@ static Sint64 tig_file_io_seek(void* userdata, Sint64 offset, SDL_IOWhence whenc
     return tig_file_ftell(stream);
 }
 
-static size_t tig_file_io_read(void* userdata, void* ptr, size_t size, SDL_IOStatus* status)
+static std::size_t tig_file_io_read(void* userdata, void* ptr, std::size_t size, SDL_IOStatus* status)
 {
     TigFile* stream = (TigFile*)userdata;
-    size_t bytes = tig_file_fread(ptr, 1, size, stream);
+    std::size_t bytes = tig_file_fread(ptr, 1, size, stream);
 
     (void)status;
 
     return bytes;
 }
 
-static size_t tig_file_io_write(void* userdata, const void* ptr, size_t size, SDL_IOStatus* status)
+static std::size_t tig_file_io_write(void* userdata, const void* ptr, std::size_t size, SDL_IOStatus* status)
 {
     TigFile* stream = (TigFile*)userdata;
-    size_t bytes = tig_file_fwrite(ptr, 1, size, stream);
+    std::size_t bytes = tig_file_fwrite(ptr, 1, size, stream);
 
     (void)status;
 

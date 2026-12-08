@@ -1,6 +1,6 @@
 #pragma once
 
-#include <stdlib.h>
+#include <cstdlib>
 
 #include "tig/guid.h"
 #include "tig/types.h"
@@ -19,13 +19,13 @@ typedef struct TigFile TigFile;
 
 struct TigFileInfo {
     char path[TIG_MAX_PATH];
-    unsigned int attributes;
-    size_t size;
+    std::uint32_t attributes;
+    std::size_t size;
     time_t modify_time;
 };
 
 struct TigFileList {
-    unsigned int count;
+    std::uint32_t count;
     TigFileInfo* entries;
 };
 
@@ -58,7 +58,7 @@ int tig_file_fflush(TigFile* stream);
 TigFile* tig_file_fopen(const char* path, const char* mode);
 TigFile* tig_file_reopen(const char* path, const char* mode, TigFile* stream);
 int tig_file_setbuf(TigFile* stream, char* buffer);
-int tig_file_setvbuf(TigFile* stream, char* buffer, int mode, size_t size);
+int tig_file_setvbuf(TigFile* stream, char* buffer, int mode, std::size_t size);
 int tig_file_fprintf(TigFile* stream, const char* format, ...);
 int tig_file_vfprintf(TigFile* stream, const char* format, va_list args);
 int tig_file_fgetc(TigFile* stream);
@@ -66,8 +66,8 @@ char* tig_file_fgets(char* buffer, int max_count, TigFile* stream);
 int tig_file_fputc(int ch, TigFile* stream);
 int tig_file_fputs(const char* str, TigFile* stream);
 int tig_file_ungetc(int ch, TigFile* stream);
-size_t tig_file_fread(void* buffer, size_t size, size_t count, TigFile* stream);
-size_t tig_file_fwrite(const void* buffer, size_t size, size_t count, TigFile* stream);
+std::size_t tig_file_fread(void* buffer, std::size_t size, std::size_t count, TigFile* stream);
+std::size_t tig_file_fwrite(const void* buffer, std::size_t size, std::size_t count, TigFile* stream);
 int tig_file_fgetpos(TigFile* stream, int* pos_ptr);
 int tig_file_fseek(TigFile* stream, int offset, int origin);
 int tig_file_fsetpos(TigFile* stream, int* pos);
@@ -76,9 +76,9 @@ void tig_file_rewind(TigFile* stream);
 void tig_file_clearerr(TigFile* stream);
 int tig_file_feof(TigFile* stream);
 int tig_file_ferror(TigFile* stream);
-bool tig_file_lock(const char* filename, const void* owner, size_t size);
-bool tig_file_unlock(const char* filename, const void* owner, size_t size);
-bool tig_file_locked_by(const char* filename, const void* owner, size_t size);
+bool tig_file_lock(const char* filename, const void* owner, std::size_t size);
+bool tig_file_unlock(const char* filename, const void* owner, std::size_t size);
+bool tig_file_locked_by(const char* filename, const void* owner, std::size_t size);
 bool tig_file_copy(const char* src, const char* dst);
 
 SDL_IOStream* tig_file_io_open(const char* path, const char* mode);

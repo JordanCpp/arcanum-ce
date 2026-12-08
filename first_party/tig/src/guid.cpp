@@ -1,13 +1,13 @@
 #include "tig/guid.h"
 
-#include <stdlib.h>
-#include <time.h>
+#include <cstdlib>
+#include <ctime>
 
 int tig_guid_init(TigInitInfo* init_info)
 {
     (void)init_info;
 
-    srand((unsigned int)time(NULL));
+    srand((std::uint32_t)time(NULL));
 
     return TIG_OK;
 }
@@ -24,7 +24,7 @@ void tig_guid_exit(void)
  */
 void tig_guid_create(TigGuid* guid)
 {
-    uint8_t bytes[16];
+    std::uint8_t bytes[16];
     int i;
 
     for (i = 0; i < 16; i++) {

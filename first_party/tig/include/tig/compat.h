@@ -18,8 +18,8 @@
 
 void compat_windows_path_to_native(char* path);
 void compat_resolve_path(char* path);
-void compat_append_path(char* path, size_t size, const char* comp);
-void compat_join_path_ex(char* path, size_t size, ...);
+void compat_append_path(char* path, std::size_t size, const char* comp);
+void compat_join_path_ex(char* path, std::size_t size, ...);
 #define compat_join_path(path, size, ...) compat_join_path_ex(path, size, __VA_ARGS__, NULL)
 void compat_splitpath(const char* path, char* drive, char* dir, char* fname, char* ext);
 void compat_makepath(char* path, const char* drive, const char* dir, const char* fname, const char* ext);

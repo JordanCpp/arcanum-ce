@@ -13,7 +13,7 @@ enum TigButtonState {
     TIG_BUTTON_STATE_MOUSE_OUTSIDE,
 };
 
-typedef unsigned int TigButtonFlags;
+typedef std::uint32_t TigButtonFlags;
 
 #define TIG_BUTTON_MOMENTARY 0x01u
 #define TIG_BUTTON_TOGGLE 0x02u

@@ -1,7 +1,7 @@
 #include "tig/database.h"
 
-#include <stdarg.h>
-#include <stdio.h>
+#include <cstdarg>
+#include <cstdio>
 
 #include <fpattern/fpattern.h>
 #include <zlib.h>
@@ -25,7 +25,7 @@ struct DecompressionContext {
 #define TIG_DATABASE_FILE_TEXT_MODE 0x08
 
 struct TigDatabaseFileHandle {
-    unsigned int flags;
+    std::uint32_t flags;
     TigDatabase* database;
     TigDatabaseEntry* entry;
     FILE* underlying_stream;
@@ -43,7 +43,7 @@ static int tig_database_find_entry_by_path(const void* a1, const void* a2);
 static bool tig_database_fclose_internal(TigDatabaseFileHandle* stream);
 static bool tig_database_fopen_internal(TigDatabase* database, TigDatabaseEntry* entry, const char* mode, TigDatabaseFileHandle* stream);
 static int tig_database_fgetc_internal(TigDatabaseFileHandle* stream);
-static bool tig_database_fread_internal(void* buffer, size_t size, TigDatabaseFileHandle* stream);
+static bool tig_database_fread_internal(void* buffer, std::size_t size, TigDatabaseFileHandle* stream);
 
 // 0x638BBC
 static unsigned char tig_database_decompression_buffer[DECOMPRESSION_BUFFER_SIZE];
@@ -63,7 +63,7 @@ TigDatabase* tig_database_open(const char* path)
     TigDatabase* database;
     TigDatabaseEntry* entry;
     int offset;
-    unsigned int index;
+    std::uint32_t index;
     int name_size;
     char* name;
     long pos;
@@ -312,7 +312,7 @@ void tig_database_find_prepare(TigDatabaseFindFileData* ffd)
 // 0x53C0D0
 bool tig_database_find_next_entry(TigDatabaseFindFileData* ffd)
 {
-    unsigned int index;
+    std::uint32_t index;
 
     index = ffd->index;
     if (index >= ffd->database->entries_count) {
@@ -450,7 +450,7 @@ int tig_database_setbuf(TigDatabaseFileHandle* stream, char* buffer)
 }
 
 // 0x53C370
-int tig_database_setvbuf(TigDatabaseFileHandle* stream, char* buffer, int mode, size_t size)
+int tig_database_setvbuf(TigDatabaseFileHandle* stream, char* buffer, int mode, std::size_t size)
 {
     // Database does not support writing.
     (void)stream;
@@ -554,10 +554,10 @@ int tig_database_ungetc(int ch, TigDatabaseFileHandle* stream)
 }
 
 // 0x53C4A0
-size_t tig_database_fread(void* buffer, size_t size, size_t count, TigDatabaseFileHandle* stream)
+std::size_t tig_database_fread(void* buffer, std::size_t size, std::size_t count, TigDatabaseFileHandle* stream)
 {
-    size_t bytes_to_read;
-    size_t bytes_read;
+    std::size_t bytes_to_read;
+    std::size_t bytes_read;
     unsigned char* byte_buffer = (unsigned char*)buffer;
 
     if (size == 0 || count == 0) {
@@ -588,7 +588,7 @@ size_t tig_database_fread(void* buffer, size_t size, size_t count, TigDatabaseFi
 }
 
 // 0x53C520
-size_t tig_database_fwrite(const void* buffer, size_t size, size_t count, TigDatabaseFileHandle* stream)
+std::size_t tig_database_fwrite(const void* buffer, std::size_t size, std::size_t count, TigDatabaseFileHandle* stream)
 {
     // Database does not support writing.
     (void)buffer;
@@ -638,7 +638,7 @@ int tig_database_fseek(TigDatabaseFileHandle* stream, int offset, int origin)
     }
 
     // FIX: Original code treats seeking to the end of stream as error.
-    if (pos < 0 || (unsigned int)pos > stream->entry->size) {
+    if (pos < 0 || (std::uint32_t)pos > stream->entry->size) {
         stream->flags |= TIG_DATABASE_FILE_ERROR;
         return 1;
     }
@@ -649,7 +649,7 @@ int tig_database_fseek(TigDatabaseFileHandle* stream, int offset, int origin)
             return 1;
         }
     } else if ((stream->entry->flags & TIG_DATABASE_ENTRY_COMPRESSED) != 0) {
-        unsigned int bytes_to_skip;
+        std::uint32_t bytes_to_skip;
 
         if (pos < stream->pos) {
             if (fseek(stream->underlying_stream, stream->entry->offset, SEEK_SET) != 0) {
@@ -737,9 +737,9 @@ void tig_database_load_ignored(TigDatabase* database)
     SDL_PathInfo path_info;
     FILE* stream;
     char file_name[TIG_MAX_PATH];
-    size_t file_name_length;
+    std::size_t file_name_length;
     int file_name_segments_count;
-    unsigned int index;
+    std::uint32_t index;
 
     strcpy(path, database->path);
     strcat(path, ".ignore");
@@ -895,7 +895,7 @@ int tig_database_fgetc_internal(TigDatabaseFileHandle* stream)
         return stream->ungotten;
     }
 
-    if ((unsigned int)stream->pos >= stream->entry->size) {
+    if ((std::uint32_t)stream->pos >= stream->entry->size) {
         stream->flags |= TIG_DATABASE_FILE_EOF;
     }
 
@@ -911,9 +911,9 @@ int tig_database_fgetc_internal(TigDatabaseFileHandle* stream)
 }
 
 // 0x53D0A0
-bool tig_database_fread_internal(void* buffer, size_t size, TigDatabaseFileHandle* stream)
+bool tig_database_fread_internal(void* buffer, std::size_t size, TigDatabaseFileHandle* stream)
 {
-    size_t bytes_to_read;
+    std::size_t bytes_to_read;
     int rc;
 
     if ((stream->entry->flags & TIG_DATABASE_ENTRY_PLAIN) != 0) {

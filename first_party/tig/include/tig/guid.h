@@ -4,7 +4,7 @@
 
 
 struct TigGuid {
-    uint8_t data[16];
+    std::uint8_t data[16];
 };
 
 // Serializeable.

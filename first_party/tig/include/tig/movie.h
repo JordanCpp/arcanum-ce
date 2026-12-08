@@ -3,7 +3,7 @@
 #include "tig/types.h"
 
 
-typedef unsigned int TigMovieFlags;
+typedef std::uint32_t TigMovieFlags;
 
 #define TIG_MOVIE_IGNORE_KEYBOARD 0x01u
 #define TIG_MOVIE_FADE_IN 0x02u

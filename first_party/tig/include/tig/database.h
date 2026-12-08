@@ -11,7 +11,7 @@ typedef struct TigDatabaseFindFileData TigDatabaseFindFileData;
 
 struct TigDatabase {
     /* 0000 */ char* path;
-    /* 0004 */ unsigned int entries_count;
+    /* 0004 */ std::uint32_t entries_count;
     /* 0008 */ TigDatabaseEntry* entries;
     /* 000C */ TigDatabaseFileHandle* open_file_handles_head;
     /* 0010 */ TigDatabase* next;
@@ -29,9 +29,9 @@ struct TigDatabase {
 
 struct TigDatabaseEntry {
     /* 0000 */ char* path;
-    /* 0004 */ unsigned int flags;
-    /* 0008 */ unsigned int size;
-    /* 000C */ unsigned int compressed_size;
+    /* 0004 */ std::uint32_t flags;
+    /* 0008 */ std::uint32_t size;
+    /* 000C */ std::uint32_t compressed_size;
     /* 0010 */ int offset;
 };
 
@@ -41,7 +41,7 @@ struct TigDatabaseFindFileData {
     /* 0008 */ int path_segments_count;
     /* 000C */ char* name;
     /* 0010 */ int index;
-    /* 0014 */ unsigned int size;
+    /* 0014 */ std::uint32_t size;
     /* 0018 */ bool is_directory;
 };
 
@@ -58,7 +58,7 @@ TigDatabaseFileHandle* tig_database_fopen(TigDatabase* database, const char* fil
 TigDatabaseFileHandle* tig_database_reopen(TigDatabase* database, const char* path, const char* mode, TigDatabaseFileHandle* stream);
 TigDatabaseFileHandle* tig_database_fopen_entry(TigDatabase* database, TigDatabaseEntry* entry, const char* mode);
 int tig_database_setbuf(TigDatabaseFileHandle* stream, char* buffer);
-int tig_database_setvbuf(TigDatabaseFileHandle* fp, char* buffer, int mode, size_t size);
+int tig_database_setvbuf(TigDatabaseFileHandle* fp, char* buffer, int mode, std::size_t size);
 int tig_database_vfprintf(TigDatabaseFileHandle* stream, const char* fmt, va_list args);
 int tig_database_fgetc(TigDatabaseFileHandle* stream);
 int tig_database_fputc(int ch, TigDatabaseFileHandle* stream);
@@ -68,8 +68,8 @@ char* tig_database_fgets(char* buffer, int max_count, TigDatabaseFileHandle* str
 int tig_database_fputc(int ch, TigDatabaseFileHandle* stream);
 int tig_database_fputs(const char* buffer, TigDatabaseFileHandle* stream);
 int tig_database_ungetc(int ch, TigDatabaseFileHandle* stream);
-size_t tig_database_fread(void* buffer, size_t size, size_t count, TigDatabaseFileHandle* stream);
-size_t tig_database_fwrite(const void* buffer, size_t size, size_t count, TigDatabaseFileHandle* stream);
+std::size_t tig_database_fread(void* buffer, std::size_t size, std::size_t count, TigDatabaseFileHandle* stream);
+std::size_t tig_database_fwrite(const void* buffer, std::size_t size, std::size_t count, TigDatabaseFileHandle* stream);
 int tig_database_fgetpos(TigDatabaseFileHandle* stream, int* off);
 int tig_database_fseek(TigDatabaseFileHandle* stream, int offset, int origin);
 int tig_database_fsetpos(TigDatabaseFileHandle* stream, int off);

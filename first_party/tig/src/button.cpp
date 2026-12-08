@@ -9,7 +9,7 @@
 // The maximum number of buttons.
 #define MAX_BUTTONS 400
 
-typedef unsigned int TigButtonUsage;
+typedef std::uint32_t TigButtonUsage;
 
 #define TIG_BUTTON_USAGE_FREE 0x01u
 #define TIG_BUTTON_USAGE_RADIO 0x02u
@@ -231,7 +231,7 @@ int tig_button_refresh_rect(tig_window_handle_t window_handle, TigRect* rect)
     int button_index;
     TigRect src_rect;
     TigRect dest_rect;
-    unsigned int art_id;
+    std::uint32_t art_id;
     TigArtBlitInfo blit_info;
 
     if (busy) {
@@ -391,7 +391,7 @@ tig_button_handle_t tig_button_get_at_position(int x, int y)
     int num_window_buttons;
     int index;
     int button_index;
-    unsigned int color;
+    std::uint32_t color;
 
     if (tig_window_get_at_position(x, y, &window_handle) != TIG_OK) {
         return TIG_BUTTON_HANDLE_INVALID;

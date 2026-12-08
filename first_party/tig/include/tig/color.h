@@ -3,25 +3,25 @@
 #include "tig/types.h"
 
 
-extern unsigned int tig_color_red_mask;
-extern unsigned int tig_color_green_mask;
-extern unsigned int tig_color_blue_mask;
-extern unsigned int tig_color_alpha_mask;
+extern std::uint32_t tig_color_red_mask;
+extern std::uint32_t tig_color_green_mask;
+extern std::uint32_t tig_color_blue_mask;
+extern std::uint32_t tig_color_alpha_mask;
 
-extern unsigned int tig_color_red_shift;
-extern unsigned int tig_color_green_shift;
-extern unsigned int tig_color_blue_shift;
-extern unsigned int tig_color_alpha_shift;
+extern std::uint32_t tig_color_red_shift;
+extern std::uint32_t tig_color_green_shift;
+extern std::uint32_t tig_color_blue_shift;
+extern std::uint32_t tig_color_alpha_shift;
 
-extern uint8_t* tig_color_mult_table;
+extern std::uint8_t* tig_color_mult_table;
 
 int tig_color_init(TigInitInfo* init_info);
 void tig_color_exit(void);
-int tig_color_set_rgba_settings(unsigned int red_mask, unsigned int green_mask, unsigned int blue_mask, unsigned int alpha_mask);
-void tig_color_get_masks(unsigned int* red_mask, unsigned int* green_mask, unsigned int* blue_mask);
-void tig_color_get_shifts(unsigned int* red_shift, unsigned int* green_shift, unsigned int* blue_shift);
+int tig_color_set_rgba_settings(std::uint32_t red_mask, std::uint32_t green_mask, std::uint32_t blue_mask, std::uint32_t alpha_mask);
+void tig_color_get_masks(std::uint32_t* red_mask, std::uint32_t* green_mask, std::uint32_t* blue_mask);
+void tig_color_get_shifts(std::uint32_t* red_shift, std::uint32_t* green_shift, std::uint32_t* blue_shift);
 tig_color_t tig_color_rgb_to_grayscale(tig_color_t color);
-unsigned int tig_color_index_of(tig_color_t color);
+std::uint32_t tig_color_index_of(tig_color_t color);
 
 // Creates platform-specific color from RGB components (0-255).
 static inline tig_color_t tig_color_make(int red, int green, int blue)
@@ -53,13 +53,13 @@ static inline int tig_color_get_blue(tig_color_t color)
 // Multiply the components of two platform-specific colors.
 static inline tig_color_t tig_color_mul(tig_color_t src, tig_color_t dst)
 {
-    unsigned int r1 = (src & tig_color_red_mask) >> tig_color_red_shift;
-    unsigned int g1 = (src & tig_color_green_mask) >> tig_color_green_shift;
-    unsigned int b1 = (src & tig_color_blue_mask) >> tig_color_blue_shift;
+    std::uint32_t r1 = (src & tig_color_red_mask) >> tig_color_red_shift;
+    std::uint32_t g1 = (src & tig_color_green_mask) >> tig_color_green_shift;
+    std::uint32_t b1 = (src & tig_color_blue_mask) >> tig_color_blue_shift;
 
-    unsigned int r2 = (dst & tig_color_red_mask) >> tig_color_red_shift;
-    unsigned int g2 = (dst & tig_color_green_mask) >> tig_color_green_shift;
-    unsigned int b2 = (dst & tig_color_blue_mask) >> tig_color_blue_shift;
+    std::uint32_t r2 = (dst & tig_color_red_mask) >> tig_color_red_shift;
+    std::uint32_t g2 = (dst & tig_color_green_mask) >> tig_color_green_shift;
+    std::uint32_t b2 = (dst & tig_color_blue_mask) >> tig_color_blue_shift;
 
     return tig_color_alpha_mask
         | (tig_color_mult_table[256 * r1 + r2] << tig_color_red_shift)
@@ -70,13 +70,13 @@ static inline tig_color_t tig_color_mul(tig_color_t src, tig_color_t dst)
 // Sum the components of two platform-specific colors.
 static inline tig_color_t tig_color_add(tig_color_t src, tig_color_t dst)
 {
-    unsigned int r1 = src & tig_color_red_mask;
-    unsigned int g1 = src & tig_color_green_mask;
-    unsigned int b1 = src & tig_color_blue_mask;
+    std::uint32_t r1 = src & tig_color_red_mask;
+    std::uint32_t g1 = src & tig_color_green_mask;
+    std::uint32_t b1 = src & tig_color_blue_mask;
 
-    unsigned int r2 = dst & tig_color_red_mask;
-    unsigned int g2 = dst & tig_color_green_mask;
-    unsigned int b2 = dst & tig_color_blue_mask;
+    std::uint32_t r2 = dst & tig_color_red_mask;
+    std::uint32_t g2 = dst & tig_color_green_mask;
+    std::uint32_t b2 = dst & tig_color_blue_mask;
 
     return tig_color_alpha_mask
         | SDL_min(r1 + r2, tig_color_red_mask)
@@ -87,13 +87,13 @@ static inline tig_color_t tig_color_add(tig_color_t src, tig_color_t dst)
 // Subtract the components of `src` color from `dst` color.
 static inline tig_color_t tig_color_sub(tig_color_t src, tig_color_t dst)
 {
-    unsigned int r1 = src & tig_color_red_mask;
-    unsigned int g1 = src & tig_color_green_mask;
-    unsigned int b1 = src & tig_color_blue_mask;
+    std::uint32_t r1 = src & tig_color_red_mask;
+    std::uint32_t g1 = src & tig_color_green_mask;
+    std::uint32_t b1 = src & tig_color_blue_mask;
 
-    unsigned int r2 = dst & tig_color_red_mask;
-    unsigned int g2 = dst & tig_color_green_mask;
-    unsigned int b2 = dst & tig_color_blue_mask;
+    std::uint32_t r2 = dst & tig_color_red_mask;
+    std::uint32_t g2 = dst & tig_color_green_mask;
+    std::uint32_t b2 = dst & tig_color_blue_mask;
 
     return tig_color_alpha_mask
         | ((r2 < r1 ? r1 : r2) - r1)
@@ -108,13 +108,13 @@ static inline tig_color_t tig_color_sub(tig_color_t src, tig_color_t dst)
 // - `255`: src is completely opaque
 static inline tig_color_t tig_color_blend_alpha(tig_color_t src, tig_color_t dst, int alpha)
 {
-    unsigned int r1 = (src & tig_color_red_mask);
-    unsigned int g1 = (src & tig_color_green_mask);
-    unsigned int b1 = (src & tig_color_blue_mask);
+    std::uint32_t r1 = (src & tig_color_red_mask);
+    std::uint32_t g1 = (src & tig_color_green_mask);
+    std::uint32_t b1 = (src & tig_color_blue_mask);
 
-    unsigned int r2 = (dst & tig_color_red_mask);
-    unsigned int g2 = (dst & tig_color_green_mask);
-    unsigned int b2 = (dst & tig_color_blue_mask);
+    std::uint32_t r2 = (dst & tig_color_red_mask);
+    std::uint32_t g2 = (dst & tig_color_green_mask);
+    std::uint32_t b2 = (dst & tig_color_blue_mask);
 
     return tig_color_alpha_mask
         | ((r2 + ((alpha * (r1 - r2)) >> 8)) & tig_color_red_mask)

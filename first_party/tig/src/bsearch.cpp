@@ -3,7 +3,7 @@
 // NOTE: Original code is slightly different.
 //
 // 0x537940
-void* tig_bsearch(void const* key, void const* base, size_t cnt, size_t size, int (*fn)(void const*, void const*), int* exists_ptr)
+void* tig_bsearch(void const* key, void const* base, std::size_t cnt, std::size_t size, int (*fn)(void const*, void const*), int* exists_ptr)
 {
     unsigned char* l = (unsigned char*)base;
     unsigned char* r = l + size * cnt;

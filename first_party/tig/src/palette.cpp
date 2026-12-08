@@ -18,7 +18,7 @@ static void tig_palette_node_clear(void);
 static bool tig_palette_initialized;
 
 // 0x630200
-static size_t tig_palette_size;
+static std::size_t tig_palette_size;
 
 // 0x630204
 static TigPaletteListNode* tig_palette_head;
@@ -83,7 +83,7 @@ void tig_palette_destroy(TigPalette* palette)
 }
 
 // 0x533E40
-void tig_palette_fill(TigPalette* palette, unsigned int color)
+void tig_palette_fill(TigPalette* palette, std::uint32_t color)
 {
     int index;
 
@@ -125,7 +125,7 @@ void tig_palette_modify(const TigPaletteModifyInfo* modify_info)
 }
 
 // 0x534290
-size_t tig_palette_system_memory_size(void)
+std::size_t tig_palette_system_memory_size(void)
 {
     return tig_palette_size + sizeof(TigPaletteListNode*);
 }

@@ -1,7 +1,7 @@
 #include "tig/video.h"
 
-#include <limits.h>
-#include <stdio.h>
+#include <climits>
+#include <cstdio>
 
 #include "tig/art.h"
 #include "tig/color.h"
@@ -20,8 +20,8 @@ struct TigVideoBuffer {
     TigRect frame;
     int texture_width;
     int texture_height;
-    unsigned int background_color;
-    unsigned int color_key;
+    std::uint32_t background_color;
+    std::uint32_t color_key;
     SDL_Surface* surface;
     int lock_count;
 };
@@ -154,7 +154,7 @@ void tig_video_display_fps(void)
     static tig_timestamp_t prev;
 
     // 0x610384
-    static unsigned int counter;
+    static std::uint32_t counter;
 
     tig_duration_t elapsed;
 
@@ -298,7 +298,7 @@ int tig_video_screenshot_make(void)
 }
 
 // 0x51FAA0
-int tig_video_get_palette(unsigned int* colors)
+int tig_video_get_palette(std::uint32_t* colors)
 {
     if (!tig_video_initialized) {
         return TIG_ERR_NOT_INITIALIZED;
@@ -813,7 +813,7 @@ int tig_video_buffer_line(TigVideoBuffer* video_buffer, TigLine* line, TigRect* 
 }
 
 // 0x520FB0
-int sub_520FB0(TigVideoBuffer* video_buffer, unsigned int flags)
+int sub_520FB0(TigVideoBuffer* video_buffer, std::uint32_t flags)
 {
     TigVideoBufferData data;
 
@@ -964,10 +964,10 @@ int tig_video_buffer_blit(TigVideoBufferBlitInfo* blit_info)
         int x;
         int y;
 
-        uint32_t* src = (uint32_t*)((uint8_t*)blit_info->src_video_buffer->surface->pixels
+        uint32_t* src = (uint32_t*)((std::uint8_t*)blit_info->src_video_buffer->surface->pixels
             + blit_info->src_video_buffer->surface->pitch * blit_src_rect.y
             + 4 * blit_src_rect.x);
-        uint32_t* dst = (uint32_t*)((uint8_t*)blit_info->dst_video_buffer->surface->pixels
+        uint32_t* dst = (uint32_t*)((std::uint8_t*)blit_info->dst_video_buffer->surface->pixels
             + blit_info->dst_video_buffer->surface->pitch * blit_dst_rect.y
             + 4 * blit_dst_rect.x);
 
@@ -983,7 +983,7 @@ int tig_video_buffer_blit(TigVideoBufferBlitInfo* blit_info)
             for (x = 0; x < blit_dst_rect.width; ++x) {
                 if ((blit_info->src_video_buffer->flags & TIG_VIDEO_BUFFER_COLOR_KEY) == 0
                     || *src != blit_info->src_video_buffer->color_key) {
-                    *dst = tig_color_mul(*src, tig_color_make((uint8_t)r, (uint8_t)g, (uint8_t)b));
+                    *dst = tig_color_mul(*src, tig_color_make((std::uint8_t)r, (std::uint8_t)g, (std::uint8_t)b));
                 }
 
                 r += hor_step_r;
@@ -1003,8 +1003,8 @@ int tig_video_buffer_blit(TigVideoBufferBlitInfo* blit_info)
             vert_start_b += vert_start_step_b;
             vert_end_b += vert_end_step_b;
 
-            src = (uint32_t*)((uint8_t*)src + blit_info->src_video_buffer->surface->pitch - 4 * blit_src_rect.width);
-            dst = (uint32_t*)((uint8_t*)dst + blit_info->dst_video_buffer->surface->pitch - 4 * blit_dst_rect.width);
+            src = (uint32_t*)((std::uint8_t*)src + blit_info->src_video_buffer->surface->pitch - 4 * blit_src_rect.width);
+            dst = (uint32_t*)((std::uint8_t*)dst + blit_info->dst_video_buffer->surface->pitch - 4 * blit_dst_rect.width);
         }
 
         return TIG_OK;
@@ -1028,7 +1028,7 @@ int tig_video_buffer_blit(TigVideoBufferBlitInfo* blit_info)
 }
 
 // 0x522F30
-int tig_video_buffer_get_pixel_color(TigVideoBuffer* video_buffer, int x, int y, unsigned int* color)
+int tig_video_buffer_get_pixel_color(TigVideoBuffer* video_buffer, int x, int y, std::uint32_t* color)
 {
     int index;
     int rc;
@@ -1048,7 +1048,7 @@ int tig_video_buffer_get_pixel_color(TigVideoBuffer* video_buffer, int x, int y,
     switch (tig_video_bpp) {
     case 32:
         index = y * video_buffer->surface->pitch + 4 * x;
-        *color = *(uint32_t*)((uint8_t*)video_buffer->surface->pixels + index);
+        *color = *(uint32_t*)((std::uint8_t*)video_buffer->surface->pixels + index);
         break;
     }
 
@@ -1152,7 +1152,7 @@ int tig_video_buffer_save_to_bmp(TigVideoBufferSaveToBmpInfo* save_info)
 }
 
 // 0x5239D0
-int tig_video_buffer_load_from_bmp(const char* filename, TigVideoBuffer** video_buffer_ptr, unsigned int flags)
+int tig_video_buffer_load_from_bmp(const char* filename, TigVideoBuffer** video_buffer_ptr, std::uint32_t flags)
 {
     SDL_IOStream* io;
     SDL_Surface* surface;

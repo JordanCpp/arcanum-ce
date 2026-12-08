@@ -1,6 +1,6 @@
 #include "tig/debug.h"
 
-#include <time.h>
+#include <ctime>
 
 #include "tig/memory.h"
 
@@ -32,7 +32,7 @@ void tig_debug_printf(const char* format, ...)
     static char buffer[1024];
 
     va_list args;
-    size_t len;
+    std::size_t len;
     char tmp[1024];
 
     va_start(args, format);

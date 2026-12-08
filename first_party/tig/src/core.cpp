@@ -73,7 +73,7 @@ tig_timestamp_t tig_ping_timestamp;
 // 0x51F130
 int tig_init(TigInitInfo* init_info)
 {
-    size_t index;
+    std::size_t index;
     int rc;
 
     if (tig_initialized) {
@@ -118,7 +118,7 @@ int tig_init(TigInitInfo* init_info)
 // 0x51F1D0
 void tig_exit(void)
 {
-    size_t index;
+    std::size_t index;
 
     if (!tig_initialized) {
         return;
