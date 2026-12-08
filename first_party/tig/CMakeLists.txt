@@ -1,67 +1,9 @@
-# Keep alphabetically sorted.
-set(HDRS
-    "include/tig/art.h"
-    "include/tig/bmp.h"
-    "include/tig/bsearch.h"
-    "include/tig/button.h"
-    "include/tig/color.h"
-    "include/tig/compat.h"
-    "include/tig/core.h"
-    "include/tig/database.h"
-    "include/tig/debug.h"
-    "include/tig/draw.h"
-    "include/tig/file_cache.h"
-    "include/tig/file.h"
-    "include/tig/find_file.h"
-    "include/tig/font.h"
-    "include/tig/guid.h"
-    "include/tig/idxtable.h"
-    "include/tig/kb.h"
-    "include/tig/memory.h"
-    "include/tig/message.h"
-    "include/tig/mouse.h"
-    "include/tig/movie.h"
-    "include/tig/palette.h"
-    "include/tig/rect.h"
-    "include/tig/sound.h"
-    "include/tig/str_parse.h"
-    "include/tig/tig.h"
-    "include/tig/timer.h"
-    "include/tig/video.h"
-    "include/tig/window.h"
-)
 
 # Keep alphabetically sorted.
-set(SRCS
-    "src/art.cpp"
-    "src/bmp.cpp"
-    "src/bsearch.cpp"
-    "src/button.cpp"
-    "src/color.cpp"
-    "src/compat.cpp"
-    "src/core.cpp"
-    "src/database.cpp"
-    "src/debug.cpp"
-    "src/draw.cpp"
-    "src/file_cache.cpp"
-    "src/file.cpp"
-    "src/find_file.cpp"
-    "src/font.cpp"
-    "src/guid.cpp"
-    "src/idxtable.cpp"
-    "src/kb.cpp"
-    "src/memory.cpp"
-    "src/message.cpp"
-    "src/mouse.cpp"
-    "src/movie.cpp"
-    "src/palette.cpp"
-    "src/rect.cpp"
-    "src/sound.cpp"
-    "src/str_parse.cpp"
-    "src/timer.cpp"
-    "src/video.cpp"
-    "src/window.cpp"
-)
+file(GLOB HDRS "include/tig/*.h")
+
+# Keep alphabetically sorted.
+file(GLOB SRCS "src/*.cpp")
 
 add_library(tig_common INTERFACE)
 
