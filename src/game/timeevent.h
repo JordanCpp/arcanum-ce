@@ -87,16 +87,16 @@ typedef union TimeEventParam {
 // Max number of params timeevent params.
 #define TIMEEVENT_PARAM_COUNT 4
 
-typedef struct TimeEvent {
+struct TimeEvent {
     DateTime datetime;
     int type;
     TimeEventParam params[TIMEEVENT_PARAM_COUNT];
-} TimeEvent;
+};
 
 typedef bool (*TimeEventProcessFunc)(TimeEvent* timeevent);
 typedef bool (*TimeEventEnumerateFunc)(TimeEvent* timeevent);
 
-typedef struct TimeEventFuncs {
+struct TimeEventFuncs {
     TimeEventProcessFunc bkg_anim_func;
     TimeEventProcessFunc worldmap_func;
     TimeEventProcessFunc ambient_lighting_func;
@@ -104,7 +104,7 @@ typedef struct TimeEventFuncs {
     TimeEventProcessFunc clock_func;
     TimeEventProcessFunc mainmenu_func;
     TimeEventProcessFunc mp_ctrl_ui_func;
-} TimeEventFuncs;
+};
 
 DateTime sub_45A7C0(void);
 DateTime sub_45A7D0(DateTime* other);

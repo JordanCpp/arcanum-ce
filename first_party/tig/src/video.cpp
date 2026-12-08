@@ -15,7 +15,7 @@
 #include "tig/timer.h"
 #include "tig/window.h"
 
-typedef struct TigVideoBuffer {
+struct TigVideoBuffer {
     TigVideoBufferFlags flags;
     TigRect frame;
     int texture_width;
@@ -24,20 +24,20 @@ typedef struct TigVideoBuffer {
     unsigned int color_key;
     SDL_Surface* surface;
     int lock_count;
-} TigVideoBuffer;
+};
 
-typedef struct TigVideoState {
+struct TigVideoState {
     SDL_Window* window;
     SDL_Renderer* renderer;
     SDL_Texture* texture;
     SDL_Surface* surface;
     int fps;
-} TigVideoState;
+};
 
-typedef struct TigFadeState {
+struct TigFadeState {
     bool enabled;
     SDL_Color color;
-} TigFadeState;
+};
 
 static bool tig_video_window_create(TigInitInfo* init_info);
 static void tig_video_window_destroy(void);

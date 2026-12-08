@@ -29,37 +29,37 @@ typedef enum TigMessageMouseEvent {
     TIG_MESSAGE_MOUSE_WHEEL,
 } TigMessageMouseEvent;
 
-typedef struct TigMouseMessageData {
+struct TigMouseMessageData {
     int x;
     int y;
     int dx;
     int dy;
     TigMessageMouseEvent event;
     bool repeat;
-} TigMouseMessageData;
+};
 
-typedef struct TigButtonMessageData {
+struct TigButtonMessageData {
     tig_button_handle_t button_handle;
     int state;
     int x;
     int y;
-} TigButtonMessageData;
+};
 
-typedef struct TigQuitMessageData {
+struct TigQuitMessageData {
     int exit_code;
-} TigQuitMessageData;
+};
 
-typedef struct TigKeyboardMessageData {
+struct TigKeyboardMessageData {
     SDL_Keycode key;
     SDL_Scancode scancode;
     bool pressed;
-} TigKeyboardMessageData;
+};
 
-typedef struct TigTextInputEvent {
+struct TigTextInputEvent {
     const char* text;
-} TigTextInputEvent;
+};
 
-typedef struct TigMessage {
+struct TigMessage {
     tig_timestamp_t timestamp;
     TigMessageType type;
     union {
@@ -69,7 +69,7 @@ typedef struct TigMessage {
         TigKeyboardMessageData keyboard;
         TigTextInputEvent text;
     } data;
-} TigMessage;
+};
 
 int tig_message_init(TigInitInfo* init_info);
 void tig_message_exit(void);

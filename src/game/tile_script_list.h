@@ -4,19 +4,19 @@
 
 #define TILE_SCRIPT_LIST_NODE_MODIFIED 0x0001
 
-typedef struct TileScriptListNode {
+struct TileScriptListNode {
     /* 0000 */ unsigned int flags;
     /* 0004 */ unsigned int id;
     /* 0008 */ Script scr;
     /* 0014 */ struct TileScriptListNode* next;
-} TileScriptListNode;
+};
 
 #define TILE_SCRIPT_LIST_MODIFIED 0x0001
 
-typedef struct TileScriptList {
+struct TileScriptList {
     /* 0000 */ unsigned int flags;
     /* 0004 */ struct TileScriptListNode* head;
-} TileScriptList;
+};
 
 void tile_script_node_init(void);
 void tile_script_node_exit(void);

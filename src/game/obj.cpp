@@ -17,7 +17,7 @@
 // CE: The type of `data` and `transient_properties` is changed to `intptr_t` to
 // handle complex fields (virtually everything besides plain integers is stored
 // as pointers).
-typedef struct Object {
+struct Object {
     /* 0000 */ int type;
     /* 0008 */ ObjectID oid;
     /* 0020 */ ObjectID prototype_oid;
@@ -29,11 +29,11 @@ typedef struct Object {
     /* 004C */ int* field_4C;
     /* 0050 */ intptr_t* data;
     /* 0054 */ intptr_t transient_properties[19];
-} Object;
+};
 
 typedef bool (*ObjectProtoEnumerateFieldsCallback)(Object* object, int fld);
 
-typedef struct ObjectFieldInfo {
+struct ObjectFieldInfo {
     /* 0000 */ int simple_array_idx;
     /* 0004 */ int complex_array_idx;
     /* 0008 */ int change_array_idx;
@@ -41,7 +41,7 @@ typedef struct ObjectFieldInfo {
     /* 0010 */ int bit;
     /* 0014 */ int cnt;
     /* 0018 */ int type;
-} ObjectFieldInfo;
+};
 
 typedef bool (*ObjectInstEnumerateFieldsCallback)(Object* object, int idx, ObjectFieldInfo* field_info);
 

@@ -6,10 +6,10 @@
 
 #define GROW 16
 
-typedef struct TigPaletteListNode {
+struct TigPaletteListNode {
     void* data;
     struct TigPaletteListNode* next;
-} TigPaletteListNode;
+};
 
 static void tig_palette_node_reserve(void);
 static void tig_palette_node_clear(void);

@@ -15,7 +15,7 @@ typedef unsigned int TigButtonUsage;
 #define TIG_BUTTON_USAGE_RADIO 0x02u
 #define TIG_BUTTON_USAGE_FORCE_HIDDEN 0x04u
 
-typedef struct TigButton {
+struct TigButton {
     /* 0000 */ TigButtonUsage usage;
     /* 0004 */ TigButtonFlags flags;
     /* 0008 */ tig_window_handle_t window_handle;
@@ -27,7 +27,7 @@ typedef struct TigButton {
     /* 002C */ int mouse_enter_snd_id;
     /* 0030 */ int mouse_exit_snd_id;
     /* 0034 */ int group;
-} TigButton;
+};
 
 static int tig_button_free_index(void);
 static int tig_button_handle_to_index(tig_button_handle_t button_handle);

@@ -77,7 +77,7 @@
  *    on it's `frequency`, the active hour window, and randomized volume/balance
  *    ranges.
  */
-typedef struct Sound {
+struct Sound {
     /* 0000 */ bool song;
     /* 0001 */ bool loop;
     /* 0002 */ bool is_transition;
@@ -90,17 +90,17 @@ typedef struct Sound {
     /* 001C */ int volume_max;
     /* 0020 */ tig_sound_handle_t sound_handle;
     /* 0024 */ char path[TIG_MAX_PATH];
-} Sound;
+};
 
 /**
  * Describes a sound scheme.
  */
-typedef struct SoundScheme {
+struct SoundScheme {
     /* 0000 */ int scheme_num;
     /* 0004 */ int scheme_idx;
     /* 0008 */ int count;
     /* 000C */ Sound sounds[GSOUND_SCHEME_MAX_SOUNDS];
-} SoundScheme;
+};
 
 static const char* gsound_build_sound_path(const char* name);
 static void gsound_scheme_reset(SoundScheme* scheme);

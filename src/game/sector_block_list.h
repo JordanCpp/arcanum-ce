@@ -2,15 +2,15 @@
 
 #include <tig/tig.h>
 
-typedef struct SectorBlockList {
+struct SectorBlockList {
     /* 0000 */ bool modified;
     /* 0004 */ uint32_t mask[128];
-} SectorBlockList;
+};
 
-typedef struct SectorBlockListNode {
+struct SectorBlockListNode {
     /* 0000 */ void* data;
     /* 0004 */ struct SectorBlockListNode* next;
-} SectorBlockListNode;
+};
 
 bool sector_block_list_init(SectorBlockList* list);
 bool sector_block_list_reset(SectorBlockList* list);

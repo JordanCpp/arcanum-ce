@@ -57,13 +57,13 @@ typedef enum WrittenUiBookButton {
     WRITTEN_UI_BOOK_BUTTON_COUNT,
 } WrittenUiBookButton;
 
-typedef struct WrittenUiElement {
+struct WrittenUiElement {
     /* 0000 */ int font_num;
     /* 0004 */ int message_num;
     /* 0008 */ int x;
     /* 000C */ int y;
     /* 0010 */ WrittenTextAlignment alignment;
-} WrittenUiElement;
+};
 
 static void written_ui_create(void);
 static void written_ui_destroy(void);

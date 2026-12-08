@@ -110,7 +110,7 @@ typedef enum AgDataType {
 
 struct AnimRunInfo;
 
-typedef struct AnimGoalSubNode {
+struct AnimGoalSubNode {
     /* 0000 */ bool (*func)(struct AnimRunInfo* run_info);
     /* 0004 */ int params[2];
     /* 000C */ int field_C;
@@ -118,9 +118,9 @@ typedef struct AnimGoalSubNode {
     /* 0014 */ int field_14;
     /* 0018 */ int field_18;
     /* 001C */ int field_1C;
-} AnimGoalSubNode;
+};
 
-typedef struct AnimGoalNode {
+struct AnimGoalNode {
     /* 0000 */ int num_subnodes;
     /* 0004 */ int priority_level;
     /* 0008 */ int field_8;
@@ -128,18 +128,18 @@ typedef struct AnimGoalNode {
     /* 0010 */ int field_10;
     /* 0014 */ int field_14[3];
     /* 0020 */ AnimGoalSubNode subnodes[15];
-} AnimGoalNode;
+};
 
-typedef struct AnimID {
+struct AnimID {
     int slot_num;
     int unique_id;
     int field_8;
-} AnimID;
+};
 
 // Serializeable.
 static_assert(sizeof(AnimID) == 0xC, "wrong size");
 
-typedef struct AGModifyData {
+struct AGModifyData {
     /* 0000 */ AnimID id;
     /* 000C */ int flags;
     /* 0010 */ int path_flags;
@@ -148,7 +148,7 @@ typedef struct AGModifyData {
     /* 0020 */ int64_t location;
     /* 0028 */ tig_art_id_t current_aid;
     /* 002C */ int path_curr;
-} AGModifyData;
+};
 
 // Serializeable.
 static_assert(sizeof(AGModifyData) == 0x30, "wrong size");
@@ -188,17 +188,17 @@ typedef enum AgData {
 #define AGDATA_NULL_OBJ 33
 #define AGDATA_FORCE_TARGET_TILE 34
 
-typedef struct AnimGoalData {
+struct AnimGoalData {
     /* 0000 */ int type;
     /* 0004 */ int padding_4;
     /* 0008 */ AnimRunInfoParam params[AGDATA_COUNT];
     /* 00B0 */ Ryan field_B0[5];
-} AnimGoalData;
+};
 
 // Serializeable.
 static_assert(sizeof(AnimGoalData) == 0x178, "wrong size");
 
-typedef struct AnimPath {
+struct AnimPath {
     /* 0000 */ unsigned int flags;
     /* 0004 */ int8_t rotations[200];
     /* 00CC */ int field_CC;
@@ -210,12 +210,12 @@ typedef struct AnimPath {
     /* 00E4 */ int absMaxPathLength; // TODO: Normalize to snake_case.
     /* 00E8 */ int64_t field_E8;
     /* 00F0 */ int64_t field_F0;
-} AnimPath;
+};
 
 // Serializeable.
 static_assert(sizeof(AnimPath) == 0xF8, "wrong size");
 
-typedef struct AnimRunInfo {
+struct AnimRunInfo {
     /* 0000 */ AnimID id;
     /* 000C */ unsigned int flags;
     /* 0010 */ int current_state;
@@ -237,7 +237,7 @@ typedef struct AnimRunInfo {
     /* 0D2C */ int field_D2C;
     /* 0D30 */ int field_D30;
     /* 0D34 */ int field_D34;
-} AnimRunInfo;
+};
 
 extern const char* off_5A164C[];
 extern int dword_5A5978;

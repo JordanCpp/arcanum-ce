@@ -18,20 +18,20 @@
  * as it reduces number of assignments in `light_scheme_parse` significanlty
  * and improves code readability.
  */
-typedef struct LightSchemeColorComponents {
+struct LightSchemeColorComponents {
     int red;
     int green;
     int blue;
-} LightSchemeColorComponents;
+};
 
 /**
  * Represents light scheme entry, which is a fancy name for a pair of ambient
  * colors for indoor and outdoor locations.
  */
-typedef struct LightSchemeData {
+struct LightSchemeData {
     LightSchemeColorComponents indoor;
     LightSchemeColorComponents outdoor;
-} LightSchemeData;
+};
 
 static void light_scheme_parse(int msg_file);
 

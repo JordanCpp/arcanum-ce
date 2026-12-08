@@ -4,7 +4,7 @@
 #include "game/obj.h"
 #include "game/object.h"
 
-typedef struct DialogState {
+struct DialogState {
     /* 0000 */ int dlg;
     /* 0008 */ int64_t pc_obj;
     /* 0010 */ Ryan field_10;
@@ -24,7 +24,7 @@ typedef struct DialogState {
     /* 182C */ char* actions[5];
     /* 1840 */ int field_1840;
     /* 1844 */ unsigned int seed;
-} DialogState;
+};
 
 bool dialog_init(GameInitInfo* init_info);
 void dialog_exit(void);

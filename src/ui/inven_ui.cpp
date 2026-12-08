@@ -50,7 +50,7 @@ typedef enum InvenUiTotalStat {
     INVEN_UI_TOTAL_DEFENSE,
 } InvenUiTotalStat;
 
-typedef struct S5754C0 {
+struct S5754C0 {
     /* 0000 */ int x;
     /* 0004 */ int y;
     /* 0008 */ int64_t field_8;
@@ -60,7 +60,7 @@ typedef struct S5754C0 {
     /* 0024 */ int field_24;
     /* 0028 */ int field_28;
     /* 002C */ int field_2C;
-} S5754C0;
+};
 
 // Serializeable.
 static_assert(sizeof(S5754C0) == 0x30, "wrong size");

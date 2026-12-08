@@ -7,25 +7,25 @@
  * Represents a target that can reference either a game object or a world
  * location. The `is_loc` flag distinguishes which union member is active.
  */
-typedef struct TargetDescriptor {
+struct TargetDescriptor {
     union {
         /* 0000 */ int64_t obj;
         /* 0000 */ int64_t loc;
     };
     /* 0008 */ int is_loc;
     /* 000C */ int padding_C;
-} TargetDescriptor;
+};
 
 // Serializeable.
 static_assert(sizeof(TargetDescriptor) == 0x10, "wrong size");
 
-typedef struct TargetParams {
+struct TargetParams {
     /* 0000 */ uint64_t tgt;
     /* 0008 */ unsigned int spell_flags;
     /* 000C */ unsigned int no_spell_flags;
     /* 0010 */ int radius;
     /* 0014 */ int count;
-} TargetParams;
+};
 
 /**
  * A single entry in a collected target list. Stores either the object handle or
@@ -36,7 +36,7 @@ typedef struct TargetParams {
  * targeting system underwent some serious refactorings back in a day, with some
  * things left behind.
  */
-typedef struct TargetListEntry {
+struct TargetListEntry {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t loc;
     /* 0010 */ int field_10;
@@ -49,17 +49,17 @@ typedef struct TargetListEntry {
     /* 002C */ int field_2C;
     /* 0030 */ int field_30;
     /* 0034 */ int field_34;
-} TargetListEntry;
+};
 
 /**
  * A list of collected targeting results. Holds up to 256 entries, although this
  * limit is never validated in the code.
  */
-typedef struct TargetList {
+struct TargetList {
     /* 0000 */ int cnt;
     /* 0004 */ int padding_4;
     /* 0008 */ TargetListEntry entries[256];
-} TargetList;
+};
 
 /**
  * The targeting evaluation context. Holds all inputs and intermediate state
@@ -82,7 +82,7 @@ typedef struct TargetList {
  * `source_spell_flags` and `target_spell_flags` are used during magictech
  * action resolution. Strictly speaking, they do not belong to targeting.
  */
-typedef struct TargetContext {
+struct TargetContext {
     /* 0000 */ TargetParams* params;
     /* 0004 */ int padding_4;
     /* 0008 */ int64_t self_obj;
@@ -100,14 +100,14 @@ typedef struct TargetContext {
     /* 005C */ ObjectSpellFlags source_spell_flags;
     /* 0060 */ ObjectSpellFlags target_spell_flags;
     /* 0064 */ int padding_64;
-} TargetContext;
+};
 
-typedef struct S4F2680 {
+struct S4F2680 {
     /* 0000 */ int64_t field_0;
     /* 0008 */ int64_t field_8;
     /* 0010 */ TargetDescriptor* td;
     /* 0014 */ int field_14;
-} S4F2680;
+};
 
 // clang-format off
 

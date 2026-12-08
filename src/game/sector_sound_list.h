@@ -2,11 +2,11 @@
 
 #include <tig/tig.h>
 
-typedef struct SectorSoundList {
+struct SectorSoundList {
     /* 0000 */ unsigned int flags;
     /* 0004 */ int music_scheme_idx;
     /* 0008 */ int ambient_scheme_idx;
-} SectorSoundList;
+};
 
 // Serializeable.
 static_assert(sizeof(SectorSoundList) == 0xC, "wrong size");

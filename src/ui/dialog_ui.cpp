@@ -24,7 +24,7 @@
 
 #define MAX_ENTRIES 8
 
-typedef struct DialogUiEntry {
+struct DialogUiEntry {
     /* 0000 */ int slot;
     /* 0004 */ int dlg;
     /* 0008 */ DialogState state;
@@ -35,7 +35,7 @@ typedef struct DialogUiEntry {
     /* 185D */ char field_185D;
     /* 185E */ char field_185E;
     /* 185F */ char field_185F;
-} DialogUiEntry;
+};
 
 static DialogUiEntry* sub_567420(int64_t obj);
 static void sub_5679C0(DialogUiEntry* entry);

@@ -18,7 +18,7 @@ typedef unsigned int PathFlags;
 #define PATH_FLAG_0x0800 0x0800u
 #define PATH_FLAG_0x1000 0x1000u
 
-typedef struct PathCreateInfo {
+struct PathCreateInfo {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t from;
     /* 0010 */ int64_t to;
@@ -26,15 +26,15 @@ typedef struct PathCreateInfo {
     /* 001C */ int8_t* rotations;
     /* 0020 */ PathFlags flags;
     /* 0024 */ int field_24;
-} PathCreateInfo;
+};
 
-typedef struct WmapPathInfo {
+struct WmapPathInfo {
     /* 0000 */ int64_t from;
     /* 0008 */ int64_t to;
     /* 0010 */ int max_rotations;
     /* 0014 */ int8_t* rotations;
     /* 0018 */ int field_18;
-} WmapPathInfo;
+};
 
 int path_make(PathCreateInfo* path_create_info);
 unsigned int path_translate_flags(PathFlags flags);

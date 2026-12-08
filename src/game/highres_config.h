@@ -2,7 +2,7 @@
 
 #include <stdbool.h>
 
-typedef struct HighResConfig {
+struct HighResConfig {
     bool loaded;
     int width;
     int height;
@@ -12,7 +12,7 @@ typedef struct HighResConfig {
     int scroll_dist;
     bool logos;
     bool intro;
-} HighResConfig;
+};
 
 void highres_config_load(void);
 const HighResConfig* highres_config_get(void);

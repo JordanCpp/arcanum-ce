@@ -17,17 +17,17 @@
 
 typedef struct TigFile TigFile;
 
-typedef struct TigFileInfo {
+struct TigFileInfo {
     char path[TIG_MAX_PATH];
     unsigned int attributes;
     size_t size;
     time_t modify_time;
-} TigFileInfo;
+};
 
-typedef struct TigFileList {
+struct TigFileList {
     unsigned int count;
     TigFileInfo* entries;
-} TigFileList;
+};
 
 bool tig_file_mkdir(const char* path);
 bool tig_file_rmdir(const char* path);

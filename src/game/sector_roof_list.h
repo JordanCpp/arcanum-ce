@@ -4,10 +4,10 @@
 
 #define SECTOR_ROOF_LIST_SIZE 256
 
-typedef struct SectorRoofList {
+struct SectorRoofList {
     int empty;
     tig_art_id_t art_ids[SECTOR_ROOF_LIST_SIZE];
-} SectorRoofList;
+};
 
 bool sector_roof_list_init(SectorRoofList* list);
 bool sector_roof_list_reset(SectorRoofList* list);

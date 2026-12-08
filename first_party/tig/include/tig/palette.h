@@ -3,21 +3,21 @@
 #include "tig/types.h"
 
 
-typedef struct TigPalette {
+struct TigPalette {
     uint32_t colors[256];
-} TigPalette;
+};
 
 typedef unsigned int TigPaletteModifyFlags;
 
 #define TIG_PALETTE_MODIFY_TINT 0x1
 #define TIG_PALETTE_MODIFY_GRAYSCALE 0x2
 
-typedef struct TigPaletteModifyInfo {
+struct TigPaletteModifyInfo {
     /* 0000 */ TigPaletteModifyFlags flags;
     /* 0004 */ unsigned int tint_color;
     /* 0008 */ TigPalette* src_palette;
     /* 000C */ TigPalette* dst_palette;
-} TigPaletteModifyInfo;
+};
 
 // Initializes PALETTE subsystem.
 int tig_palette_init(TigInitInfo* init_info);

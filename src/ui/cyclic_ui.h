@@ -10,7 +10,7 @@ typedef enum CyclicUiControlType {
 
 typedef void (*CyclicUiControlValueChanged)(int value);
 
-typedef struct CyclicUiControlInfo {
+struct CyclicUiControlInfo {
     /* 0000 */ tig_window_handle_t window_handle;
     /* 0004 */ int x;
     /* 0008 */ int y;
@@ -23,7 +23,7 @@ typedef struct CyclicUiControlInfo {
     /* 0024 */ CyclicUiControlValueChanged value_changed_callback;
     /* 0028 */ bool visible;
     /* 0029 */ bool enabled;
-} CyclicUiControlInfo;
+};
 
 bool cyclic_ui_init(GameInitInfo* init_info);
 void cyclic_ui_exit(void);

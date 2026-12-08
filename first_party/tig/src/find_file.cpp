@@ -6,12 +6,12 @@
 #include "tig/compat.h"
 #include "tig/memory.h"
 
-typedef struct TigFindFileDataPriv {
+struct TigFindFileDataPriv {
     char dir[TIG_MAX_PATH];
     char** entries;
     int count;
     int index;
-} TigFindFileDataPriv;
+};
 
 bool tig_find_first_file(const char* pattern, TigFindFileData* find_file_data)
 {

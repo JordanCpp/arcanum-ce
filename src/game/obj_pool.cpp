@@ -87,10 +87,10 @@
  * element. Together they form one pool element of `obj_pool_element_byte_size`
  * bytes.
  */
-typedef struct ObjPoolEntryHeader {
+struct ObjPoolEntryHeader {
     int status : 8;
     int seq : 24;
-} ObjPoolEntryHeader;
+};
 
 /**
  * One entry in the permanent OID lookup table.
@@ -99,10 +99,10 @@ typedef struct ObjPoolEntryHeader {
  * object it corresponds to. The table is kept sorted by oid to allow binary
  * search.
  */
-typedef struct PermOidLookupEntry {
+struct PermOidLookupEntry {
     /* 0000 */ ObjectID oid;
     /* 0018 */ int64_t obj;
-} PermOidLookupEntry;
+};
 
 static int acquire_index(void);
 static void release_index(int index);

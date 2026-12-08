@@ -24,7 +24,7 @@ typedef uint32_t TigMouseStateFlags;
 #define TIG_MOUSE_STATE_MIDDLE_MOUSE_DOWN_REPEAT 0x100u
 #define TIG_MOUSE_STATE_MIDDLE_MOUSE_UP 0x200u
 
-typedef struct TigMouseState {
+struct TigMouseState {
     TigMouseStateFlags flags;
     TigRect frame;
     int offset_x;
@@ -32,7 +32,7 @@ typedef struct TigMouseState {
     int x;
     int y;
     int z;
-} TigMouseState;
+};
 
 int tig_mouse_init(TigInitInfo* init_info);
 void tig_mouse_exit(void);

@@ -99,28 +99,28 @@ typedef enum MpChareditTrait {
     MP_CHAREDIT_TRAIT_COLLEGE,
 } MpChareditTrait;
 
-typedef struct S5C8150 {
+struct S5C8150 {
     const char* str;
     int x;
     int y;
     int value;
-} S5C8150;
+};
 
-typedef struct S5C87D0 {
+struct S5C87D0 {
     int x;
     int y;
     tig_button_handle_t button_handle;
     int art_num;
-} S5C87D0;
+};
 
-typedef struct S5C8CA8 {
+struct S5C8CA8 {
     int x;
     int y;
     int width;
     int height;
     int field_10;
     tig_button_handle_t button_handle;
-} S5C8CA8;
+};
 
 static void charedit_refresh_basic_info(void);
 static bool charedit_window_message_filter(TigMessage* msg);

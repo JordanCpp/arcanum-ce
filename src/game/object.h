@@ -57,30 +57,30 @@
 #define OBJ_TRAVERSAL_SOUND 0x20u
 
 // TODO: Better name.
-typedef struct Ryan {
+struct Ryan {
     /* 0000 */ ObjectID objid;
     /* 0018 */ int64_t location;
     /* 0020 */ int map;
     /* 0024 */ int padding_24;
-} Ryan;
+};
 
 // Serializeable.
 static_assert(sizeof(Ryan) == 0x28, "wrong size");
 
 // TODO: Better name.
-typedef struct FollowerInfo {
+struct FollowerInfo {
     /* 0000 */ int64_t obj;
     /* 0008 */ Ryan field_8;
-} FollowerInfo;
+};
 
 // Serializeable.
 static_assert(sizeof(FollowerInfo) == 0x30, "wrong size");
 
-typedef struct ObjectList {
+struct ObjectList {
     /* 0000 */ int num_sectors;
     /* 0008 */ int64_t sectors[9];
     /* 0050 */ ObjectNode* head;
-} ObjectList;
+};
 
 extern int dword_5E2E68;
 extern int dword_5E2E6C;

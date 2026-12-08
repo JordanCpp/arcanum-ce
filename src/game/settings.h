@@ -8,18 +8,18 @@ typedef unsigned int SettingsFlags;
 
 typedef void (*SettingsValueChangedFunc)(void);
 
-typedef struct SettingsEntry {
+struct SettingsEntry {
     /* 0000 */ char* key;
     /* 0004 */ char* value;
     /* 0008 */ SettingsValueChangedFunc value_changed_func;
     /* 000C */ struct SettingsEntry* next;
-} SettingsEntry;
+};
 
-typedef struct Settings {
+struct Settings {
     /* 0000 */ const char* path;
     /* 0004 */ SettingsEntry* entries;
     /* 0008 */ SettingsFlags flags;
-} Settings;
+};
 
 void settings_init(Settings* settings, const char* path);
 void settings_exit(Settings* settings);

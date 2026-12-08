@@ -15,7 +15,7 @@ typedef uint32_t TigFontFlags;
 #define TIG_FONT_NO_ALPHA_BLEND 0x0080u
 #define TIG_FONT_BLEND_ADD 0x0100u
 
-typedef struct TigFont {
+struct TigFont {
     /* 0000 */ TigFontFlags flags;
     /* 0004 */ tig_art_id_t art_id;
     /* 0008 */ tig_color_t color;
@@ -27,7 +27,7 @@ typedef struct TigFont {
     /* 0020 */ int width;
     /* 0024 */ int height;
     /* 0028 */ int field_28;
-} TigFont;
+};
 
 int tig_font_init(TigInitInfo* init_info);
 void tig_font_exit(void);

@@ -10,13 +10,13 @@ typedef void (*CombatCallbackF8)(void);
 typedef void (*CombatCallbackFC)(int a1);
 typedef void (*CombatCallbackF10)(int64_t obj);
 
-typedef struct CombatCallbacks {
+struct CombatCallbacks {
     CombatCallbackF0 field_0;
     CombatCallbackF4 field_4;
     CombatCallbackF8 field_8;
     CombatCallbackFC field_C;
     CombatCallbackF10 field_10;
-} CombatCallbacks;
+};
 
 typedef enum Loudness {
     LOUDNESS_SILENT,
@@ -70,7 +70,7 @@ typedef enum HitLocation {
 #define CDF_IGNORE_RESISTANCE   0x01000000
 // clang-format on
 
-typedef struct CombatContext {
+struct CombatContext {
     /* 0000 */ unsigned int flags;
     /* 0004 */ int padding_4;
     /* 0008 */ int64_t attacker_obj;
@@ -87,7 +87,7 @@ typedef struct CombatContext {
     /* 005C */ int total_dam;
     /* 0060 */ int game_difficulty;
     /* 0064 */ int field_64;
-} CombatContext;
+};
 
 // Serializeable.
 static_assert(sizeof(CombatContext) == 0x68, "wrong size");

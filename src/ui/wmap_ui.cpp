@@ -81,12 +81,12 @@ typedef enum WmapUiState {
     WMAP_UI_STATE_NAVIGATING,
 } WmapUiState;
 
-typedef struct WmapCoords {
+struct WmapCoords {
     int x;
     int y;
-} WmapCoords;
+};
 
-typedef struct WmapNoteTypeInfo {
+struct WmapNoteTypeInfo {
     // NOTE: Rare case - during initialization the value at offset 0 is art num,
     // which is replaced with interface art id (see `wmap_ui_init`).
     union {
@@ -98,9 +98,9 @@ typedef struct WmapNoteTypeInfo {
     /* 000C */ tig_color_t color;
     /* 0010 */ tig_font_handle_t font;
     /* 0014 */ bool enabled;
-} WmapNoteTypeInfo;
+};
 
-typedef struct WmapNote {
+struct WmapNote {
     /* 0000 */ int id;
     /* 0004 */ unsigned int flags;
     /* 0008 */ WmapCoords coords;
@@ -109,17 +109,17 @@ typedef struct WmapNote {
     /* 0028 */ WmapNoteType type;
     /* 002C */ char str[250];
     /* 0128 */ TigVideoBuffer* video_buffer;
-} WmapNote;
+};
 
-typedef struct WmapTile {
+struct WmapTile {
     /* 0000 */ unsigned int flags;
     /* 0004 */ TigVideoBuffer* video_buffer;
     /* 0008 */ TigRect rect;
     /* 0018 */ void* field_18;
     /* 001C */ int field_1C;
-} WmapTile;
+};
 
-typedef struct WmapInfo {
+struct WmapInfo {
     /* 0000 */ unsigned int flags;
     /* 0004 */ TigRect rect;
     /* 0014 */ TigRect field_14;
@@ -158,24 +158,24 @@ typedef struct WmapInfo {
     /* 02A8 */ TigRect field_2A8;
     /* 02B8 */ TigVideoBuffer* video_buffer;
     /* 02BC */ void (*field_2BC)(int x, int y, WmapCoords* coords);
-} WmapInfo;
+};
 
-typedef struct WmapRouteWaypoint {
+struct WmapRouteWaypoint {
     /* 0000 */ int field_0;
     /* 0004 */ int field_4;
     /* 0008 */ WmapCoords coords;
     /* 0010 */ int64_t loc;
     /* 0018 */ int start;
     /* 001C */ int steps;
-} WmapRouteWaypoint;
+};
 
-typedef struct WmapRoute {
+struct WmapRoute {
     /* 0000 */ WmapRouteWaypoint waypoints[30];
     /* 03C0 */ int length;
     /* 03C4 */ int field_3C4;
     /* 03C8 */ int field_3C8;
     /* 03CC */ int field_3CC;
-} WmapRoute;
+};
 
 // 0x5C9160
 static WmapNoteTypeInfo wmap_note_type_info[WMAP_NOTE_TYPE_COUNT] = {

@@ -9,13 +9,13 @@
 #define END_GUARD_BYTE 0xBB
 #define END_GUARD_SIZE ((int)sizeof(void*))
 
-typedef struct TigMemoryBlock {
+struct TigMemoryBlock {
     /* 0000 */ void* data;
     /* 0004 */ size_t size;
     /* 0008 */ const char* file;
     /* 000C */ int line;
     /* 0010 */ struct TigMemoryBlock* next;
-} TigMemoryBlock;
+};
 
 // Size of block plus a pair of guards.
 #define OVERHEAD_SIZE (sizeof(TigMemoryBlock) + START_GUARD_SIZE + END_GUARD_SIZE)

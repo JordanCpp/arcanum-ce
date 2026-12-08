@@ -2,11 +2,11 @@
 
 #include <tig/tig.h>
 
-typedef struct SectorTileList {
+struct SectorTileList {
     /* 0000 */ tig_art_id_t art_ids[4096];
     /* 4000 */ uint32_t difmask[128];
     /* 4200 */ uint8_t dif;
-} SectorTileList;
+};
 
 bool sector_tile_list_init(SectorTileList* list, tig_art_id_t* art_id_ptr);
 bool sector_tile_list_reset(SectorTileList* list);

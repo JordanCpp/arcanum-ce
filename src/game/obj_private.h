@@ -26,14 +26,14 @@ typedef enum ObjDataType {
     OD_TYPE_PTR_ARRAY = 15,
 } ObjDataType;
 
-typedef struct WriteBuffer {
+struct WriteBuffer {
     uint8_t* base;
     uint8_t* curr;
     int size;
     int remaining;
-} WriteBuffer;
+};
 
-typedef struct ObjDataDescriptor {
+struct ObjDataDescriptor {
     /* 0000 */ int type;
     /* 0004 */ void* ptr;
     /* 0008 */ int idx;
@@ -47,7 +47,7 @@ typedef struct ObjDataDescriptor {
         PcQuestState quest;
         intptr_t ptr;
     } storage;
-} ObjDataDescriptor;
+};
 
 void obj_data_init(void);
 void obj_data_exit(void);

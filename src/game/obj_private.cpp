@@ -57,15 +57,15 @@
  */
 #define POPCOUNT_MASKS_COUNT (BITS_PER_STORAGE_ITEM + 1)
 
-typedef struct BitsetDescriptor {
+struct BitsetDescriptor {
     /* 0000 */ int cnt;
     /* 0004 */ int offset;
-} BitsetDescriptor;
+};
 
-typedef struct PopCountMask {
+struct PopCountMask {
     uint16_t lo_mask;
     uint16_t hi_mask;
-} PopCountMask;
+};
 
 static void write_buffer_ensure_size(WriteBuffer* wb, int size);
 static void bitset_grow(int id, int cnt);

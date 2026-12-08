@@ -13,11 +13,11 @@
 
 #define TILE_CACHE_CAPACITY 64
 
-typedef struct TileCacheEntry {
+struct TileCacheEntry {
     unsigned int art_id;
     TigVideoBuffer* video_buffer;
     unsigned int time;
-} TileCacheEntry;
+};
 
 static void sub_4D7820(int64_t loc, tig_art_id_t art_id);
 static void sub_4D7980(void);

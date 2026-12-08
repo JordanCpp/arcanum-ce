@@ -50,13 +50,13 @@ typedef enum MainMenuUiNewCharHoverMode {
     MMUI_NEW_CHAR_HOVER_MODE_RACE,
 } MainMenuUiNewCharHoverMode;
 
-typedef struct S64B870 {
+struct S64B870 {
     /* 0000 */ tig_art_id_t art_id;
     /* 0004 */ int max_frame;
     /* 0008 */ int fps;
     /* 000C */ int x;
     /* 0010 */ int y;
-} S64B870;
+};
 
 static void sub_5412E0(bool a1);
 static TigWindowModalDialogChoice mainmenu_ui_confirm(int num);

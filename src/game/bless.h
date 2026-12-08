@@ -4,10 +4,10 @@
 #include "game/obj.h"
 #include "game/timeevent.h"
 
-typedef struct BlessLogbookEntry {
+struct BlessLogbookEntry {
     /* 0000 */ int id;
     /* 0008 */ DateTime datetime;
-} BlessLogbookEntry;
+};
 
 bool bless_mod_load(void);
 void bless_mod_unload(void);

@@ -51,12 +51,12 @@ void tig_memory_get_system_status(size_t* total, size_t* available);
 // Testing.
 #ifndef NDEBUG
 
-typedef struct TigMemoryStats {
+struct TigMemoryStats {
     size_t current_allocated;
     size_t current_blocks;
     size_t max_allocated;
     size_t max_blocks;
-} TigMemoryStats;
+};
 
 void tig_memory_stats(TigMemoryStats* stats);
 void tig_memory_reset_stats(void);

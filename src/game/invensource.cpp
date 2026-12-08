@@ -8,10 +8,10 @@
 
 #define MAX_INVEN_SOURCE_SET_NAME 70
 
-typedef struct NamedInvenSourceSet {
+struct NamedInvenSourceSet {
     /* 0000 */ char name[MAX_INVEN_SOURCE_SET_NAME];
     /* 0048 */ InvenSourceSet set;
-} NamedInvenSourceSet;
+};
 
 static bool parse_set_data(mes_file_handle_t invensource_mes_file, mes_file_handle_t invensourcebuy_mes_file);
 static bool parse_invensource_entry(MesFileEntry* mes_file_entry, char* str);

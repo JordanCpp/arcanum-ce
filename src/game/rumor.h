@@ -8,11 +8,11 @@
 
 // FIXME: Waste memory due to alignment (current size is 24 bytes, but could
 // be reduced to 16 just by rearranging `datetime`).
-typedef struct RumorLogbookEntry {
+struct RumorLogbookEntry {
     /* 0000 */ int num;
     /* 0004 */ DateTime datetime;
     /* 0010 */ bool quelled;
-} RumorLogbookEntry;
+};
 
 bool rumor_init(GameInitInfo* init_info);
 void rumor_reset(void);

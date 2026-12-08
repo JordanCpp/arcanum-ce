@@ -55,7 +55,7 @@ typedef void (*MapCloseFunc)(void);
 typedef bool (*MapNewFunc)(MapNewInfo* new_map_info);
 typedef void (*MapResizeFunc)(GameResizeInfo* resize_info);
 
-typedef struct MapModule {
+struct MapModule {
     /* 0000 */ const char* name;
     /* 0004 */ MapInitFunc init_func;
     /* 0008 */ MapResetFunc reset_func;
@@ -69,22 +69,22 @@ typedef struct MapModule {
     /* 0028 */ MapNewFunc new_func;
     /* 002C */ MapCloseFunc close_func;
     /* 0030 */ MapResizeFunc resize_func;
-} MapModule;
+};
 
-typedef struct MapListInfo {
+struct MapListInfo {
     char name[MAP_NAME_LENGTH];
     int64_t x;
     int64_t y;
     int worldmap;
     int area;
-} MapListInfo;
+};
 
-typedef struct MapProperties {
+struct MapProperties {
     /* 0000 */ int base_terrain_type;
     /* 0004 */ int padding_4;
     /* 0008 */ int64_t width;
     /* 0010 */ int64_t height;
-} MapProperties;
+};
 
 // Serializeable.
 static_assert(sizeof(MapProperties) == 0x18, "wrong size");

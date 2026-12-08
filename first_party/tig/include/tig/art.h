@@ -283,7 +283,7 @@ typedef enum TigArtAnimFlags {
     TIG_ART_0x20 = 0x20,
 } TigArtAnimFlags;
 
-typedef struct TigArtAnimData {
+struct TigArtAnimData {
     TigArtAnimFlags flags;
     int fps;
     int bpp;
@@ -292,16 +292,16 @@ typedef struct TigArtAnimData {
     unsigned int color_key;
     TigPalette* palette1;
     TigPalette* palette2;
-} TigArtAnimData;
+};
 
-typedef struct TigArtFrameData {
+struct TigArtFrameData {
     /* 0000 */ int width;
     /* 0004 */ int height;
     /* 0008 */ int hot_x;
     /* 000C */ int hot_y;
     /* 0010 */ int offset_x;
     /* 0014 */ int offset_y;
-} TigArtFrameData;
+};
 
 typedef unsigned int TigArtBlitFlags;
 
@@ -395,7 +395,7 @@ typedef unsigned int TigArtBlitFlags;
     | TIG_ART_BLT_BLEND_ALPHA_LERP_Y                                     \
     | TIG_ART_BLT_BLEND_ALPHA_LERP_BOTH)
 
-typedef struct TigArtBlitInfo {
+struct TigArtBlitInfo {
     /* 0000 */ TigArtBlitFlags flags;
     /* 0004 */ tig_art_id_t art_id;
     /* 0008 */ TigRect* src_rect;
@@ -407,7 +407,7 @@ typedef struct TigArtBlitInfo {
     /* 0020 */ TigVideoBuffer* dst_video_buffer;
     /* 0024 */ TigRect* dst_rect;
     /* 0028 */ TigVideoBuffer* scratch_video_buffer;
-} TigArtBlitInfo;
+};
 
 typedef bool (*TigArtBlitPaletteAdjustCallback)(tig_art_id_t art_id, TigPaletteModifyInfo* modify_info);
 

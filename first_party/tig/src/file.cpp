@@ -22,33 +22,33 @@
 #define TIG_FILE_PLAIN 0x02
 #define TIG_FILE_DELETE_ON_CLOSE 0x04
 
-typedef struct TigFile {
+struct TigFile {
     /* 0000 */ char* path;
     /* 0004 */ unsigned int flags;
     /* 0008 */ union {
         TigDatabaseFileHandle* database_file_stream;
         FILE* plain_file_stream;
     } impl;
-} TigFile;
+};
 
 #define TIG_FILE_REPOSITORY_DATABASE 0x1
 #define TIG_FILE_REPOSITORY_DIRECTORY 0x2
 
-typedef struct TigFileRepository {
+struct TigFileRepository {
     int type;
     char* path;
     TigDatabase* database;
     struct TigFileRepository* next;
-} TigFileRepository;
+};
 
 #define TIG_FILE_IGNORE_DATABASE 0x1
 #define TIG_FILE_IGNORE_DIRECTORY 0x2
 
-typedef struct TigFileIgnore {
+struct TigFileIgnore {
     /* 0000 */ char* path;
     /* 0004 */ unsigned int flags;
     /* 0008 */ struct TigFileIgnore* next;
-} TigFileIgnore;
+};
 
 static bool tig_file_mkdir_native(const char* path);
 static bool tig_file_rmdir_native(const char* path);

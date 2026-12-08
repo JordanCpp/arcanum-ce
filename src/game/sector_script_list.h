@@ -4,10 +4,10 @@
 
 #define SECTOR_SCRIPT_LIST_MODIFIED 0x0001
 
-typedef struct SectorScriptList {
+struct SectorScriptList {
     /* 0000 */ unsigned int flags;
     /* 0004 */ Script scr;
-} SectorScriptList;
+};
 
 bool sector_script_list_init(SectorScriptList* list);
 bool sector_script_list_reset(SectorScriptList* list);

@@ -41,17 +41,17 @@ typedef unsigned int TimeEventParamTypeFlags;
 #define P2_FLOAT 0x4000u
 #define P3_FLOAT 0x8000u
 
-typedef struct TimeEventNode {
+struct TimeEventNode {
     TimeEvent te;
     Ryan field_30[TIMEEVENT_PARAM_TYPE_COUNT];
     struct TimeEventNode* next;
     int field_D4;
-} TimeEventNode;
+};
 
 typedef void (*TimeEventExitFunc)(TimeEvent* timeevent);
 typedef bool (*TimeEventShouldSaveFunc)(TimeEvent* timeevent);
 
-typedef struct TimeEventTypeInfo {
+struct TimeEventTypeInfo {
     char name[20];
     bool saveable;
     TimeEventParamTypeFlags flags;
@@ -59,7 +59,7 @@ typedef struct TimeEventTypeInfo {
     TimeEventProcessFunc process_func;
     TimeEventExitFunc exit_func;
     TimeEventShouldSaveFunc should_save_func;
-} TimeEventTypeInfo;
+};
 
 static bool timeevent_do_nothing(TimeEvent* timeevent);
 static bool timeevent_save_node(TimeEventTypeInfo* timeevent_type_info, TimeEventNode* timeevent, TigFile* stream);

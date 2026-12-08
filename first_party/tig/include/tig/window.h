@@ -21,13 +21,13 @@ typedef unsigned int TigWindowFlags;
 
 typedef bool (*TigWindowMessageFilterFunc)(TigMessage* msg);
 
-typedef struct TigWindowData {
+struct TigWindowData {
     /* 0000 */ TigWindowFlags flags;
     /* 0004 */ TigRect rect;
     /* 0014 */ unsigned int background_color;
     /* 0018 */ unsigned int color_key;
     /* 001C */ TigWindowMessageFilterFunc message_filter;
-} TigWindowData;
+};
 
 typedef enum TigWindowBltType {
     // Blits `src_window_handle` to `dst_window_handle`.
@@ -40,7 +40,7 @@ typedef enum TigWindowBltType {
     TIG_WINDOW_BLT_WINDOW_TO_VIDEO_BUFFER = 3,
 } TigWindowBltType;
 
-typedef struct TigWindowBlitInfo {
+struct TigWindowBlitInfo {
     /* 0000 */ int type;
     /* 0004 */ unsigned int vb_blit_flags;
     /* 0008 */ tig_window_handle_t src_window_handle;
@@ -51,7 +51,7 @@ typedef struct TigWindowBlitInfo {
     /* 001C */ tig_window_handle_t dst_window_handle;
     /* 0020 */ TigVideoBuffer* dst_video_buffer;
     /* 0024 */ TigRect* dst_rect;
-} TigWindowBlitInfo;
+};
 
 typedef enum TigWindowModalDialogType {
     // The modal dialog contains a single OK-like button (green checkmark).
@@ -73,7 +73,7 @@ typedef enum TigWindowModalDialogChoice {
 typedef bool (*TigWindowDialogProcess)(TigWindowModalDialogChoice* choice_ptr);
 typedef void (*TigWindowDialogRedraw)(void);
 
-typedef struct TigWindowModalDialogInfo {
+struct TigWindowModalDialogInfo {
     /* 0000 */ int type;
     /* 0004 */ int x;
     /* 0008 */ int y;
@@ -81,7 +81,7 @@ typedef struct TigWindowModalDialogInfo {
     /* 0010 */ TigWindowDialogProcess process;
     /* 0014 */ unsigned char keys[2];
     /* 0018 */ TigWindowDialogRedraw redraw;
-} TigWindowModalDialogInfo;
+};
 
 int tig_window_init(TigInitInfo* init_info);
 void tig_window_exit(void);

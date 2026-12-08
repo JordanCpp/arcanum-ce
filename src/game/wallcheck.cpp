@@ -5,26 +5,26 @@
 #include "game/roof.h"
 #include "game/sector.h"
 
-typedef struct S5A3EA8 {
+struct S5A3EA8 {
     /* 0000 */ unsigned int flags;
     /* 0004 */ int offset_x;
     /* 0008 */ int offset_y;
-} S5A3EA8;
+};
 
-typedef struct S5E0A10 {
+struct S5E0A10 {
     /* 0000 */ int64_t field_0;
     /* 0008 */ int field_8;
     /* 000C */ int field_C;
-} S5E0A10;
+};
 
-typedef struct S5E0E20 {
+struct S5E0E20 {
     /* 0000 */ unsigned int flags;
     /* 0008 */ int64_t sector_id;
     /* 0010 */ int64_t obj;
     /* 0018 */ int64_t field_18;
-} S5E0E20;
+};
 
-typedef struct S5A3FF0 {
+struct S5A3FF0 {
     /* 0000 */ int field_0;
     /* 0004 */ int field_4;
     /* 0008 */ int field_8;
@@ -33,7 +33,7 @@ typedef struct S5A3FF0 {
     /* 0014 */ int field_14;
     /* 0018 */ int field_18[10];
     /* 0040 */ int field_40[4][5];
-} S5A3FF0;
+};
 
 static void sub_438570(int64_t obj, int64_t sector_id, int type);
 static bool sub_4386B0(int64_t obj, int* index_ptr);

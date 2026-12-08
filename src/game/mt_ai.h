@@ -16,17 +16,17 @@ typedef enum MagicTechAiAction {
     MAGICTECH_AI_ACTION_COUNT,
 } MagicTechAiAction;
 
-typedef struct MagicTechAiActionListEntry {
+struct MagicTechAiActionListEntry {
     /* 0000 */ int spell;
     /* 0008 */ int64_t item_obj;
-} MagicTechAiActionListEntry;
+};
 
-typedef struct MagicTechAiActionList {
+struct MagicTechAiActionList {
     /* 0000 */ int cnt;
     /* 0004 */ MagicTechAiActionListEntry* entries;
-} MagicTechAiActionList;
+};
 
-typedef struct MagicTechAi {
+struct MagicTechAi {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t leader_obj;
     /* 0010 */ int action;
@@ -36,7 +36,7 @@ typedef struct MagicTechAi {
     /* 0028 */ int field_28;
     /* 002C */ int field_2C;
     /* 0030 */ MagicTechAiActionList actions[MAGICTECH_AI_ACTION_COUNT];
-} MagicTechAi;
+};
 
 bool mt_ai_init(GameInitInfo* init_info);
 void mt_ai_reset(void);

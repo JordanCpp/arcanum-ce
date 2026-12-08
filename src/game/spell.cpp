@@ -17,11 +17,11 @@
  * system into magictech. Only `description` still have meaning. All other
  * fields are never set.
  */
-typedef struct SpellInfo {
+struct SpellInfo {
     /* 0000 */ char* name;
     /* 0004 */ char* description;
     /* 0008 */ uint8_t dummy[176];
-} SpellInfo;
+};
 
 /**
  * Array defining the minimum character level required for each spell level.

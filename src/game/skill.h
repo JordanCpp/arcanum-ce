@@ -76,7 +76,7 @@ typedef bool (*SkillNoRepairFunc)(int64_t source_obj, int64_t target_obj, bool s
 typedef bool (*SkillLockFunc)(int64_t source_obj, int64_t target_obj, bool success);
 typedef bool (*SkillNoLockFunc)(int64_t source_obj);
 
-typedef struct SkillCallbacks {
+struct SkillCallbacks {
     SkillCallbacksF0 field_0;
     SkillStealItemFunc steal_item_func;
     SkillPlantItemFunc plant_item_output;
@@ -86,7 +86,7 @@ typedef struct SkillCallbacks {
     SkillNoRepairFunc no_repair_func;
     SkillLockFunc lock_func;
     SkillNoLockFunc no_lock_func;
-} SkillCallbacks;
+};
 
 // clang-format off
 #define SKILL_INVOCATION_SUCCESS            0x00000001u
@@ -118,7 +118,7 @@ typedef struct SkillCallbacks {
     | SKILL_INVOCATION_BLOCKED_SHOT                                 \
     | SKILL_INVOCATION_MAGIC_TECH_PENALTY)
 
-typedef struct SkillInvocation {
+struct SkillInvocation {
     /* 0000 */ FollowerInfo source;
     /* 0030 */ FollowerInfo target;
     /* 0060 */ int64_t target_loc;
@@ -127,7 +127,7 @@ typedef struct SkillInvocation {
     /* 009C */ int skill;
     /* 00A0 */ int modifier;
     /* 00A4 */ int hit_loc;
-} SkillInvocation;
+};
 
 extern const char* basic_skill_lookup_keys_tbl[BASIC_SKILL_COUNT];
 extern const char* tech_skill_lookup_keys_tbl[TECH_SKILL_COUNT];

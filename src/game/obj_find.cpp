@@ -6,18 +6,18 @@
 #define OBJ_FIND_BUCKET_SIZE 128
 #define OBJ_FIND_SECTOR_GROW 32
 
-typedef struct FindNode {
+struct FindNode {
     /* 0000 */ unsigned int flags;
     /* 0008 */ int64_t obj;
     /* 0010 */ struct FindNode* prev;
     /* 0014 */ struct FindNode* next;
     /* 0018 */ int64_t sec;
-} FindNode;
+};
 
-typedef struct FindSector {
+struct FindSector {
     /* 0000 */ int64_t sec;
     /* 0008 */ FindNode* head;
-} FindSector;
+};
 
 static void obj_find_node_reserve(void);
 static void obj_find_node_clear(void);

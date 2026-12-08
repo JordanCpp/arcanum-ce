@@ -23,7 +23,7 @@ typedef unsigned int GeneratorFlags;
 #define GENERATOR_SPAWN_ALL 0x08u
 #define GENERATOR_IGNORE_TOTAL 0x10u
 
-typedef struct GeneratorInfo {
+struct GeneratorInfo {
     /* 0000 */ GeneratorFlags flags;
     /* 0008 */ int64_t obj;
     /* 0010 */ int id;
@@ -33,7 +33,7 @@ typedef struct GeneratorInfo {
     /* 0020 */ bool enabled;
     /* 0024 */ int cur_concurrent;
     /* 0028 */ int cur_total;
-} GeneratorInfo;
+};
 
 bool monstergen_init(GameInitInfo* init_info);
 void monstergen_reset(void);

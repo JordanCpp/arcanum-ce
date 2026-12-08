@@ -20,7 +20,7 @@ static TigVideoBuffer* tig_movie_video_buffer;
 static int tig_movie_screen_width;
 static int tig_movie_screen_height;
 
-typedef struct SdlMixerSoundData {
+struct SdlMixerSoundData {
     u8* buffer;
     u32 min_buffer_size;
     SDL_AudioStream* stream;
@@ -28,7 +28,7 @@ typedef struct SdlMixerSoundData {
     s32 paused;
     float volume;
     MIX_StereoGains pan;
-} SdlMixerSoundData;
+};
 
 static BINKSNDOPEN BINKCALL SdlMixerSystemOpen(void* param);
 static s32 BINKCALL SdlMixerOpen(struct BINKSND* snd, u32 freq, s32 bits, s32 chans, u32 flags, HBINK bnk);

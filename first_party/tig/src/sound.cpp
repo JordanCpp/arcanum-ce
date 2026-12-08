@@ -27,7 +27,7 @@ typedef unsigned int TigSoundFlags;
 #define TIG_SOUND_MUSIC 0x100u
 #define TIG_SOUND_VOICE 0x200u
 
-typedef struct TigSound {
+struct TigSound {
     /* 0000 */ unsigned char active; // boolean
     /* 0004 */ TigSoundFlags flags;
     /* 0008 */ int fade_duration;
@@ -45,7 +45,7 @@ typedef struct TigSound {
     /* 0138 */ int64_t positional_x;
     /* 0140 */ int64_t positional_y;
     /* 0148 */ TigSoundPositionalSize positional_size;
-} TigSound;
+};
 
 static void tig_sound_update(void);
 static void tig_sound_stop_from_destroy(tig_sound_handle_t sound_handle, int fade_duration);

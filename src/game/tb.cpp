@@ -50,7 +50,7 @@ typedef enum TbPosition {
 /**
  * Represents a text bubble associated with a game object.
  */
-typedef struct TextBubble {
+struct TextBubble {
     /* 0000 */ TextBubbleFlags flags;
     /* 0008 */ int64_t obj;
     /* 0010 */ tig_timestamp_t timestamp;
@@ -58,7 +58,7 @@ typedef struct TextBubble {
     /* 0018 */ TigVideoBuffer* video_buffer;
     /* 001C */ TigRect rect;
     /* 002C */ TbPosition pos;
-} TextBubble;
+};
 
 static void tb_remove_internal(TextBubble* tb);
 static void tb_get_rect(TextBubble* tb, TigRect* rect);

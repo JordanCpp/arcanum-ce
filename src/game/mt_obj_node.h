@@ -3,7 +3,7 @@
 #include "game/context.h"
 #include "game/object.h"
 
-typedef struct MagicTechObjectNode {
+struct MagicTechObjectNode {
     /* 0000 */ int64_t obj;
     /* 0008 */ Ryan field_8;
     /* 0030 */ int field_30;
@@ -13,7 +13,7 @@ typedef struct MagicTechObjectNode {
         /* 0040 */ struct MagicTechObjectNode* next;
         /* 0040 */ int64_t loc;
     };
-} MagicTechObjectNode;
+};
 
 bool mt_obj_node_init(GameInitInfo* init_info);
 void mt_obj_node_exit(void);

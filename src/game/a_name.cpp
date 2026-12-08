@@ -18,7 +18,7 @@ typedef uint32_t WallStructureFlags;
 #define WS_NODOORS 0x02
 #define WS_FENCE 0x04
 
-typedef struct WallStructure {
+struct WallStructure {
     /* 0000 */ WallStructureFlags flags;
     /* 0004 */ int interior;
     /* 0008 */ int interior_param;
@@ -27,7 +27,7 @@ typedef struct WallStructure {
     /* 0014 */ tig_art_id_t tile_art_id;
     /* 0018 */ tig_art_id_t roof_art_id;
     /* 001C */ int wall_proto;
-} WallStructure;
+};
 
 static bool build_tile_file_name(const char* name1, const char* name2, int a3, int a4, char* fname, size_t maxlen);
 static bool sub_4EB0C0(int num, int type, int flippable, char** name_ptr);

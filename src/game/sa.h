@@ -2,11 +2,11 @@
 
 #include <tig/tig.h>
 
-typedef struct SizeableArray {
+struct SizeableArray {
     int size;
     int count;
     int bitset_id;
-} SizeableArray;
+};
 
 typedef bool (*SizeableArrayEnumerateCallback)(void* entry, int index);
 

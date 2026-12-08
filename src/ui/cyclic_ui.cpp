@@ -8,7 +8,7 @@
  */
 #define MAX_CONTROLS 32
 
-typedef struct CyclicUiControl {
+struct CyclicUiControl {
     /* 0000 */ CyclicUiControlInfo info;
     /* 002C */ tig_button_handle_t left_button_handle;
     /* 0030 */ tig_button_handle_t right_button_handle;
@@ -16,7 +16,7 @@ typedef struct CyclicUiControl {
     /* 0038 */ int value;
     /* 003C */ int max_value;
     /* 0040 */ bool in_use;
-} CyclicUiControl;
+};
 
 static bool get_control(CyclicUiControl** ctrl_ptr, int id, const char* function_name);
 static bool show_control(CyclicUiControl* ctrl);

@@ -9,14 +9,14 @@
 #include "game/townmap.h"
 #include "game/trap.h"
 
-typedef struct StraightPathState {
+struct StraightPathState {
     /* 0000 */ int sample_counter;
     /* 0004 */ int sample_interval;
     /* 0008 */ int cnt;
     /* 0010 */ int64_t last_x;
     /* 0018 */ int64_t last_y;
     /* 0020 */ int8_t* rotations;
-} StraightPathState;
+};
 
 static int sub_41F6C0(PathCreateInfo* path_create_info);
 static int sub_41F840(PathCreateInfo* path_create_info);

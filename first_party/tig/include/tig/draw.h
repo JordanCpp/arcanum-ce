@@ -12,13 +12,13 @@ typedef enum TigDrawLineMode {
     TIG_DRAW_LINE_MODE_THICK = 1,
 } TigDrawLineMode;
 
-typedef struct TigDrawLineModeInfo {
+struct TigDrawLineModeInfo {
     TigDrawLineMode mode;
 
     // NOTE: Do not use. See `TIG_DRAW_LINE_MODE_THICK` for bug in the original
     // code (as well as this implementation).
     int thickness;
-} TigDrawLineModeInfo;
+};
 
 typedef enum TigDrawLineStyle {
     TIG_LINE_STYLE_SOLID = 0,
@@ -28,9 +28,9 @@ typedef enum TigDrawLineStyle {
     TIG_LINE_STYLE_DASHED = 2,
 } TigDrawLineStyle;
 
-typedef struct TigDrawLineStyleInfo {
+struct TigDrawLineStyleInfo {
     TigDrawLineStyle style;
-} TigDrawLineStyleInfo;
+};
 
 int tig_draw_init(TigInitInfo* init_info);
 void tig_draw_exit(void);

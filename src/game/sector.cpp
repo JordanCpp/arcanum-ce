@@ -30,18 +30,18 @@ typedef uint32_t DifferenceFileFlags;
 typedef bool (*SectorSaveFunc)(Sector* sector);
 typedef bool (*SectorLoadFunc)(int64_t id, Sector* sector);
 
-typedef struct SectorCacheEntry {
+struct SectorCacheEntry {
     /* 0000 */ bool used;
     /* 0004 */ int refcount;
     /* 0008 */ unsigned int timestamp;
     /* 000C */ int field_C;
     /* 0010 */ Sector sector;
-} SectorCacheEntry;
+};
 
-typedef struct SectorHistoryEntry {
+struct SectorHistoryEntry {
     int64_t id;
     DateTime datetime;
-} SectorHistoryEntry;
+};
 
 // Serializeable.
 static_assert(sizeof(SectorHistoryEntry) == 0x10, "wrong size");

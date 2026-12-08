@@ -2,10 +2,10 @@
 
 #include "game/context.h"
 
-typedef struct Broadcast {
+struct Broadcast {
     int64_t loc;
     char str[128];
-} Broadcast;
+};
 
 // Serializeable.
 static_assert(sizeof(Broadcast) == 0x88, "wrong size");

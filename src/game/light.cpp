@@ -7,7 +7,7 @@
 #include "game/sector_block_list.h"
 #include "game/tile.h"
 
-typedef struct LightCreateInfo {
+struct LightCreateInfo {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t loc;
     /* 0010 */ int offset_x;
@@ -17,7 +17,7 @@ typedef struct LightCreateInfo {
     /* 0020 */ uint8_t r;
     /* 0021 */ uint8_t g;
     /* 0022 */ uint8_t b;
-} LightCreateInfo;
+};
 
 typedef void (*LightCreateFunc)(LightCreateInfo* create_info, Light** light_ptr);
 
@@ -27,7 +27,7 @@ typedef void (*LightCreateFunc)(LightCreateInfo* create_info, Light** light_ptr)
 // pointer, which breaks the memory layout on x64 platforms. This value is
 // always `0`, regardless of the pointer value. The engine always nullifies it
 // when it's read back.
-typedef struct LightSerializedData {
+struct LightSerializedData {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t loc;
     /* 0010 */ int offset_x;
@@ -40,7 +40,7 @@ typedef struct LightSerializedData {
     /* 0024 */ tig_color_t tint_color;
     /* 0028 */ int palette;
     /* 002C */ int padding_2C;
-} LightSerializedData;
+};
 
 // Serializeable.
 static_assert(sizeof(LightSerializedData) == 0x30, "wrong size");

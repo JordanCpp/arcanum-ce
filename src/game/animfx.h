@@ -14,20 +14,20 @@ typedef enum AnimFxListEntryFlags {
     ANIMFX_LIST_ENTRY_ANY_OVERLAY = ANIMFX_LIST_ENTRY_FOREGROUND_OVERLAY | ANIMFX_LIST_ENTRY_BACKGROUND_OVERLAY,
 } AnimFxListEntryFlags;
 
-typedef struct AnimFxListEntry {
+struct AnimFxListEntry {
     /* 0000 */ tig_art_id_t eye_candy_art_id;
     /* 0004 */ unsigned int flags;
     /* 0008 */ int sound;
     /* 000C */ tig_art_id_t light_art_id;
     /* 0010 */ unsigned int light_color;
     /* 0014 */ int projectile_speed;
-} AnimFxListEntry;
+};
 
 typedef enum AnimFxListFlags {
     ANIMFX_LIST_LOADED = 0x1,
 } AnimFxListFlags;
 
-typedef struct AnimFxList {
+struct AnimFxList {
     /* 0000 */ const char* path;
     /* 0004 */ unsigned int flags;
     /* 0008 */ int initial;
@@ -39,7 +39,7 @@ typedef struct AnimFxList {
     /* 0020 */ int num_sound_effects;
     /* 0024 */ int* sound_effects;
     /* 0028 */ AnimFxListEntry* entries;
-} AnimFxList;
+};
 
 typedef uint32_t AnimFxNodeFlags;
 
@@ -56,7 +56,7 @@ typedef uint32_t AnimFxNodeFlags;
 #define ANIMFX_PLAY_NO_ID 0x0100u
 #define ANIMFX_PLAY_ICE_DMG 0x0240u
 
-typedef struct AnimFxNode {
+struct AnimFxNode {
     /* 0000 */ AnimFxList* list;
     /* 0008 */ int64_t obj;
     /* 0010 */ int64_t parent_obj;
@@ -74,7 +74,7 @@ typedef struct AnimFxNode {
     /* 0044 */ int sound_id;
     /* 0048 */ int rotation;
     /* 004C */ int scale;
-} AnimFxNode;
+};
 
 extern const char* animfx_play_flags_lookup_tbl_keys[ANIMFX_PLAY_COUNT];
 extern unsigned int animfx_play_flags_lookup_tbl_values[ANIMFX_PLAY_COUNT];

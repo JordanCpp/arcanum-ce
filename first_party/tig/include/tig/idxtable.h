@@ -11,19 +11,19 @@ typedef struct TigIdxTableEntry TigIdxTableEntry;
 // A key/value pair representing entry in a `TigIdxTable`.
 //
 // This type is private (visible for testing).
-typedef struct TigIdxTableEntry {
+struct TigIdxTableEntry {
     /* 0000 */ void* value;
     /* 0004 */ TigIdxTableEntry* next;
     /* 0008 */ int key;
-} TigIdxTableEntry;
+};
 
 // A collection whose elements are key/value pairs.
-typedef struct TigIdxTable {
+struct TigIdxTable {
     /* 0000 */ int buckets_count;
     /* 0004 */ TigIdxTableEntry** buckets;
     /* 0008 */ int value_size;
     /* 000C */ int count;
-} TigIdxTable;
+};
 
 // Signature of a callback used by `tig_idxtable_enumerate`.
 //

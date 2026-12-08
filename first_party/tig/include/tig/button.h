@@ -21,7 +21,7 @@ typedef unsigned int TigButtonFlags;
 #define TIG_BUTTON_HIDDEN 0x08u
 #define TIG_BUTTON_ON 0x10u
 
-typedef struct TigButtonData {
+struct TigButtonData {
     /* 0000 */ TigButtonFlags flags;
     /* 0004 */ tig_window_handle_t window_handle;
     /* 0008 */ int x; // In window coordinate system
@@ -33,7 +33,7 @@ typedef struct TigButtonData {
     /* 0020 */ int mouse_up_snd_id;
     /* 0024 */ int mouse_enter_snd_id;
     /* 0028 */ int mouse_exit_snd_id;
-} TigButtonData;
+};
 
 int tig_button_init(TigInitInfo* init_info);
 void tig_button_exit(void);

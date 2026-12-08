@@ -37,12 +37,12 @@
 #define BEGIN_SENTINEL 0x4ACEBABE
 #define END_SENTINEL 0xBABE01CE
 
-typedef struct S5F0DEC {
+struct S5F0DEC {
     /* 0000 */ ObjectID oid;
     /* 0018 */ struct S5F0DEC* next;
-} S5F0DEC;
+};
 
-typedef struct S5E8AD0 {
+struct S5E8AD0 {
     /* 0000 */ unsigned int flags;
     /* 0004 */ int field_4;
     /* 0008 */ ObjectID field_8;
@@ -53,12 +53,12 @@ typedef struct S5E8AD0 {
     /* 0030 */ int field_30;
     /* 0034 */ int field_34;
     /* 0038 */ ObjectID field_38;
-} S5E8AD0;
+};
 
 // Serializeable.
 static_assert(sizeof(S5E8AD0) == 0x50, "wrong size");
 
-typedef struct S5F0DFC {
+struct S5F0DFC {
     /* 0000 */ int field_0;
     /* 0004 */ int field_4;
     /* 0008 */ int field_8;
@@ -167,35 +167,35 @@ typedef struct S5F0DFC {
     /* 01A4 */ int field_1A4;
     /* 01A8 */ struct S5F0DFC* next;
     /* 01AC */ int field_1AC;
-} S5F0DFC;
+};
 
-typedef struct S5F0E1C {
+struct S5F0E1C {
     /* 0000 */ ObjectID field_0;
     /* 0018 */ ObjectID field_18;
     /* 0030 */ int field_30;
     /* 0034 */ int field_34;
     /* 0038 */ struct S5F0E1C* next;
     /* 003C */ int field_3C;
-} S5F0E1C;
+};
 
-typedef struct MultiplayerLevelSchemeInfo {
+struct MultiplayerLevelSchemeInfo {
     /* 0000 */ ObjectID oid;
     /* 0018 */ char rule[MAX_STRING];
     /* 07E8 */ char name[MAX_STRING];
-} MultiplayerLevelSchemeInfo;
+};
 
-typedef struct S5F0BC8 {
+struct S5F0BC8 {
     /* 0000 */ ObjectID oid;
     /* 0018 */ int level;
     /* 001C */ int size;
-} S5F0BC8;
+};
 
-typedef struct S5E8940 {
+struct S5E8940 {
     /* 0000 */ bool (*success_func)(void*);
     /* 0004 */ void* success_info;
     /* 0008 */ bool (*failure_func)(void*);
     /* 000C */ void* failure_info;
-} S5E8940;
+};
 
 static void sub_49CB80(S5E8AD0* a1);
 static void multiplayer_start_play(PlayerCreateInfo* player_create_info);

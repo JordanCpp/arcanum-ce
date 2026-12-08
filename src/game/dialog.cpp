@@ -147,7 +147,7 @@ typedef enum DialogHealingOfferType {
     DIALOG_HEALING_OFFER_MAGICKAL_POISON_HEALING,
 } DialogHealingOfferType;
 
-typedef struct DialogFileEntry {
+struct DialogFileEntry {
     /* 0000 */ int num;
     /* 0004 */ char* str;
     union {
@@ -158,16 +158,16 @@ typedef struct DialogFileEntry {
     /* 0010 */ char* conditions;
     /* 0014 */ int response_val;
     /* 0018 */ char* actions;
-} DialogFileEntry;
+};
 
-typedef struct DialogFile {
+struct DialogFile {
     /* 0000 */ char path[TIG_MAX_PATH];
     /* 0104 */ int refcount;
     /* 0108 */ DateTime timestamp;
     /* 0110 */ int entries_length;
     /* 0114 */ int entries_capacity;
     /* 0118 */ DialogFileEntry* entries;
-} DialogFile;
+};
 
 static void dialog_state_init(int64_t npc_obj, int64_t pc_obj, DialogState* state);
 static void sub_414810(int a1, int a2, int a3, int a4, DialogState* a5);

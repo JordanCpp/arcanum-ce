@@ -39,21 +39,21 @@ typedef enum WmapTerrainType {
  * whose meaning depends on which chart the entry belongs to (frequency
  * percentage, power tier, or encounter table index).
  */
-typedef struct WmapRndEncounterChartEntry {
+struct WmapRndEncounterChartEntry {
     /* 0000 */ int64_t loc;
     /* 0008 */ int64_t radius;
     /* 0010 */ int value;
-} WmapRndEncounterChartEntry;
+};
 
 /**
  * A collection of encounter chart entries, sorted by ascending radius so
  * that the smallest (most specific) region matching a location is found
  * first by `wmap_rnd_encounter_chart_lookup`.
  */
-typedef struct WmapRndEncounterChart {
+struct WmapRndEncounterChart {
     /* 0000 */ WmapRndEncounterChartEntry* entries;
     /* 0004 */ int num_entries;
-} WmapRndEncounterChart;
+};
 
 /**
  * A single row in an encounter table, describing one type of monster group
@@ -62,7 +62,7 @@ typedef struct WmapRndEncounterChart {
  * [min_level, max_level], the optional global flag is set, and the optional
  * trigger cap has not yet been reached.
  */
-typedef struct WmapRndEncounterTableEntry {
+struct WmapRndEncounterTableEntry {
     /* 0000 */ int frequency;
     /* 0004 */ int16_t critter_min_cnt[5];
     /* 000E */ int16_t critter_max_cnt[5];
@@ -73,17 +73,17 @@ typedef struct WmapRndEncounterTableEntry {
     /* 0034 */ int max_trigger_cnt;
     /* 0038 */ int trigger_cnt;
     /* 003C */ int message_num;
-} WmapRndEncounterTableEntry;
+};
 
 /**
  * A collection of encounter table entries for one specific combination of
  * terrain type, power tier, and time of day. The active table is indexed
  * by the formula in `wmap_rnd_encounter_check`.
  */
-typedef struct WmapRndEncounterTable {
+struct WmapRndEncounterTable {
     /* 0000 */ int num_entries;
     /* 0004 */ WmapRndEncounterTableEntry* entries;
-} WmapRndEncounterTable;
+};
 
 /**
  * Minimal per-entry data written to and read from save files. Entries are
@@ -92,10 +92,10 @@ typedef struct WmapRndEncounterTable {
  * NOTE: Changing this struct will invalidate existing save games and break
  * interoperability with the original game.
  */
-typedef struct WmapRndSaveInfo {
+struct WmapRndSaveInfo {
     /* 0000 */ int trigger_cnt;
     /* 0004 */ int message_num;
-} WmapRndSaveInfo;
+};
 
 // Serializeable.
 static_assert(sizeof(WmapRndSaveInfo) == 0x8, "wrong size");

@@ -20,7 +20,7 @@ typedef uint32_t SectorFlags;
 
 #define SECTOR_CHANGED_MASK (SECTOR_TOWNMAP_CHANGED | SECTOR_APTITUDE_ADJ_CHANGED | SECTOR_LIGHT_SCHEME_CHANGED)
 
-typedef struct Sector {
+struct Sector {
     /* 0000 */ SectorFlags flags;
     /* 0008 */ int64_t id;
     /* 0010 */ DateTime datetime;
@@ -35,7 +35,7 @@ typedef struct Sector {
     /* 464C */ SectorSoundList sounds;
     /* 4658 */ SectorBlockList blocks;
     /* 485C */ SectorObjectList objects;
-} Sector;
+};
 
 typedef bool (*SectorEnumerateFunc)(Sector* sector);
 typedef bool (*SectorLockFunc)(const char* path);

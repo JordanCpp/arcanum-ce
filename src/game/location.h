@@ -4,12 +4,12 @@
 
 typedef void (*LocationOriginSignificantChangeCallback)(int64_t loc);
 
-typedef struct LocRect {
+struct LocRect {
     int64_t x1;
     int64_t y1;
     int64_t x2;
     int64_t y2;
-} LocRect;
+};
 
 bool location_init(GameInitInfo* init_info);
 void location_exit(void);

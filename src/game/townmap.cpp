@@ -5,10 +5,10 @@
 #include "game/mes.h"
 #include "game/sector.h"
 
-typedef struct TownMapIndexEntry {
+struct TownMapIndexEntry {
     int map;
     bool w;
-} TownMapIndexEntry;
+};
 
 static void townmap_kstate_reset(void);
 static void townmap_set_known_internal(int map, bool known);

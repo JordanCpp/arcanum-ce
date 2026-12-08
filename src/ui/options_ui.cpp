@@ -17,7 +17,7 @@
 typedef void (*OptionsUiControlValueGetter)(int* value_ptr, bool* enabled_ptr);
 typedef void (*OptionsUiControlValueSetter)(int value);
 
-typedef struct OptionsUiControlInfo {
+struct OptionsUiControlInfo {
     /* 0000 */ bool active;
     /* 0004 */ CyclicUiControlType type;
     /* 0008 */ int max_value;
@@ -25,12 +25,12 @@ typedef struct OptionsUiControlInfo {
     /* 0010 */ const char* mes;
     /* 0014 */ OptionsUiControlValueGetter getter;
     /* 0018 */ OptionsUiControlValueSetter setter;
-} OptionsUiControlInfo;
+};
 
-typedef struct OptionsUiControlData {
+struct OptionsUiControlData {
     /* 0000 */ int id;
     /* 0004 */ bool initialized;
-} OptionsUiControlData;
+};
 
 static void options_ui_module_get(int* value_ptr, bool* enabled_ptr);
 static void options_ui_difficulty_get(int* value_ptr, bool* enabled_ptr);

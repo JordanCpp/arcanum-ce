@@ -19,7 +19,7 @@ typedef struct CompactUiComponent CompactUiComponent;
 typedef bool (*CompactUiComponentInit)(CompactUiComponent* comp);
 typedef void (*CompactUiComponentDraw)(int a1);
 
-typedef struct CompactUiComponent {
+struct CompactUiComponent {
     /* 0000 */ const char* name;
     /* 0004 */ tig_window_handle_t window_handle;
     /* 0008 */ CompactUiComponentInit init;
@@ -32,7 +32,7 @@ typedef struct CompactUiComponent {
     /* 002C */ int g;
     /* 0030 */ int b;
     /* 0034 */ int field_34;
-} CompactUiComponent;
+};
 
 static bool compact_ui_health_bar_init(CompactUiComponent* comp);
 static void sub_569050(void);

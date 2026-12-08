@@ -21,7 +21,7 @@
 #define LF_OVERLAY_3    0x80000000
 // clang-format on
 
-typedef struct Light {
+struct Light {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t loc;
     /* 0010 */ int offset_x;
@@ -33,14 +33,14 @@ typedef struct Light {
     /* 0022 */ uint8_t g;
     /* 0024 */ tig_color_t tint_color;
     /* 0028 */ TigPalette* palette;
-} Light;
+};
 
-typedef struct Shadow {
+struct Shadow {
     /* 0000 */ tig_art_id_t art_id;
     /* 0004 */ TigPalette* palette;
     /* 0008 */ tig_color_t color;
     /* 000C */ struct Shadow* next;
-} Shadow;
+};
 
 bool light_init(GameInitInfo* init_info);
 void light_exit(void);

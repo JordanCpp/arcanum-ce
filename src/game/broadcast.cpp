@@ -28,10 +28,10 @@ typedef enum BroadcastCommandType {
     BROADCAST_CMD_TYPE_COUNT,
 } BroadcastCommandType;
 
-typedef struct BroadcastCommand {
+struct BroadcastCommand {
     char* str;
     int type;
-} BroadcastCommand;
+};
 
 static int broadcast_match_str_to_base_type(const char* str);
 static BroadcastCommandType broadcast_match_str_to_cmd_type(const char* str);

@@ -2,10 +2,10 @@
 
 #include "game/context.h"
 
-typedef struct ObjectNode {
+struct ObjectNode {
     /* 0000 */ int64_t obj;
     /* 0004 */ struct ObjectNode* next;
-} ObjectNode;
+};
 
 bool object_node_init(GameInitInfo* init_info);
 void object_node_exit(void);

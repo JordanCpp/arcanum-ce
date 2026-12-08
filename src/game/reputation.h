@@ -3,10 +3,10 @@
 #include "game/context.h"
 #include "game/timeevent.h"
 
-typedef struct ReputationLogbookEntry {
+struct ReputationLogbookEntry {
     /* 0000 */ int reputation;
     /* 0008 */ DateTime datetime;
-} ReputationLogbookEntry;
+};
 
 bool reputation_init(GameInitInfo* init_info);
 void reputation_exit(void);

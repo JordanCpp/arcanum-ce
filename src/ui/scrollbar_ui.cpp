@@ -22,7 +22,7 @@ typedef uint32_t ScrollbarUiControlFlags;
 /**
  * Internal state for a scrollbar control.
  */
-typedef struct ScrollbarUiControl {
+struct ScrollbarUiControl {
     /* 0000 */ ScrollbarId id;
     /* 0008 */ ScrollbarUiControlFlags flags;
     /* 000C */ ScrollbarUiControlInfo info;
@@ -30,7 +30,7 @@ typedef struct ScrollbarUiControl {
     /* 0054 */ TigWindowData window_data;
     /* 0074 */ tig_button_handle_t button_up;
     /* 0078 */ tig_button_handle_t button_down;
-} ScrollbarUiControl;
+};
 
 static void scrollbar_ui_control_draw(int index, int drag_offset);
 static void scrollbar_ui_control_reset(ScrollbarUiControl* ctrl);

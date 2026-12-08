@@ -11,14 +11,14 @@
 
 #define TERRAIN_TYPE_MAX 32
 
-typedef struct TerrainHeader {
+struct TerrainHeader {
     /* 0000 */ float version;
     /* 0004 */ unsigned int flags;
     /* 0008 */ int64_t width;
     /* 0010 */ int64_t height;
     /* 0018 */ int base_terrain_type;
     /* 001C */ int padding_1C;
-} TerrainHeader;
+};
 
 // Serializeable.
 static_assert(sizeof(TerrainHeader) == 0x20, "wrong size");

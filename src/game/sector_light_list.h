@@ -6,10 +6,10 @@
 #include "game/sector_block_list.h"
 #include "game/sector_tile_list.h"
 
-typedef struct SectorLightList {
+struct SectorLightList {
     SectorBlockListNode* head;
     bool modified;
-} SectorLightList;
+};
 
 bool sector_light_list_init(SectorLightList* list);
 bool sector_light_list_reset(SectorLightList* list);

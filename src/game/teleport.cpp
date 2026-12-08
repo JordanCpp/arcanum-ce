@@ -27,11 +27,11 @@
  */
 #define TELEPORT_IS_LOCAL_PC 0x80000000u
 
-typedef struct TeleportObjectNode {
+struct TeleportObjectNode {
     int64_t loc;
     int64_t obj;
     struct TeleportObjectNode* next;
-} TeleportObjectNode;
+};
 
 static bool teleport_process(TeleportData* teleport_data);
 static bool schedule_teleport_obj_recursively(int64_t obj, int64_t loc);

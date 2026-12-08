@@ -5,10 +5,10 @@
 /**
  * Two-part handle used to identify a scrollbar control.
  */
-typedef struct ScrollbarId {
+struct ScrollbarId {
     /* 0000 */ int index;
     /* 0004 */ int global_index;
-} ScrollbarId;
+};
 
 /**
  * Callback invoked whenever the scrollbar value changes.
@@ -44,7 +44,7 @@ typedef uint32_t ScrollbarUiControlInfoFlags;
  * Each meaningful field is paired with a flag bit in `flags`. If the
  * corresponding flag is not set the module applies a built-in default.
  */
-typedef struct ScrollbarUiControlInfo {
+struct ScrollbarUiControlInfo {
     /* 0000 */ ScrollbarUiControlInfoFlags flags;
     /* 0004 */ TigRect scrollbar_rect;
     /* 0014 */ TigRect content_rect;
@@ -56,7 +56,7 @@ typedef struct ScrollbarUiControlInfo {
     /* 0038 */ int value;
     /* 003C */ ScrollbarUiControlValueChanged on_value_changed;
     /* 0040 */ ScrollbarUiControlRefresh on_refresh;
-} ScrollbarUiControlInfo;
+};
 
 #define SCROLLBAR_MIN_VALUE 0
 #define SCROLLBAR_MAX_VALUE 1

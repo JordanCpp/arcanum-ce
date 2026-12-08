@@ -95,7 +95,7 @@ typedef bool (*GameSaveFunc)(TigFile* stream);
 typedef bool (*GameLoadFunc)(GameLoadInfo* load_info);
 typedef void (*GameResizeFunc)(GameResizeInfo* resize_info);
 
-typedef struct GameLibModule {
+struct GameLibModule {
     const char* name;
     GameInitFunc init_func;
     GameResetFunc reset_func;
@@ -107,12 +107,12 @@ typedef struct GameLibModule {
     GameSaveFunc save_func;
     GameLoadFunc load_func;
     GameResizeFunc resize_func;
-} GameLibModule;
+};
 
-typedef struct GameSaveEntry {
+struct GameSaveEntry {
     time_t modify_time;
     char* path;
-} GameSaveEntry;
+};
 
 static int game_save_entry_compare_by_date(const void* va, const void* vb);
 static int game_save_entry_compare_by_name(const void* va, const void* vb);

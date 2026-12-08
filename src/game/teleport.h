@@ -14,7 +14,7 @@ typedef unsigned int TeleportFlags;
 #define TELEPORT_MOVIE2 0x0040u
 #define TELEPORT_SKIP_FOLLOWERS 0x0100u
 
-typedef struct TeleportData {
+struct TeleportData {
     /* 0000 */ TeleportFlags flags;
     /* 0008 */ int64_t obj;
     /* 0010 */ int64_t loc;
@@ -27,7 +27,7 @@ typedef struct TeleportData {
     /* 0040 */ FadeData fade_in;
     /* 0054 */ int sound_id;
     /* 0058 */ int time;
-} TeleportData;
+};
 
 bool teleport_init(GameInitInfo* init_info);
 void teleport_reset(void);

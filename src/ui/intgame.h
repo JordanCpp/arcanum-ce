@@ -13,11 +13,11 @@ typedef enum PcLensMode {
     PC_LENS_MODE_BLACKOUT,
 } PcLensMode;
 
-typedef struct PcLens {
+struct PcLens {
     tig_window_handle_t window_handle;
     TigRect* rect;
     tig_art_id_t art_id;
-} PcLens;
+};
 
 typedef enum IntgameBar {
     INTGAME_BAR_HEALTH,

@@ -9,7 +9,7 @@ typedef struct TigDatabaseEntry TigDatabaseEntry;
 typedef struct TigDatabaseFileHandle TigDatabaseFileHandle;
 typedef struct TigDatabaseFindFileData TigDatabaseFindFileData;
 
-typedef struct TigDatabase {
+struct TigDatabase {
     /* 0000 */ char* path;
     /* 0004 */ unsigned int entries_count;
     /* 0008 */ TigDatabaseEntry* entries;
@@ -18,7 +18,7 @@ typedef struct TigDatabase {
     /* 0014 */ TigGuid guid;
     /* 0024 */ int field_24;
     /* 0028 */ char* name_table;
-} TigDatabase;
+};
 
 #define TIG_DATABASE_ENTRY_PLAIN 0x01
 #define TIG_DATABASE_ENTRY_COMPRESSED 0x02
@@ -27,15 +27,15 @@ typedef struct TigDatabase {
 #define TIG_DATABASE_ENTRY_DIRECTORY 0x400
 #define TIG_DATABASE_ENTRY_IGNORED 0x800
 
-typedef struct TigDatabaseEntry {
+struct TigDatabaseEntry {
     /* 0000 */ char* path;
     /* 0004 */ unsigned int flags;
     /* 0008 */ unsigned int size;
     /* 000C */ unsigned int compressed_size;
     /* 0010 */ int offset;
-} TigDatabaseEntry;
+};
 
-typedef struct TigDatabaseFindFileData {
+struct TigDatabaseFindFileData {
     /* 0000 */ TigDatabase* database;
     /* 0004 */ char* pattern;
     /* 0008 */ int path_segments_count;
@@ -43,7 +43,7 @@ typedef struct TigDatabaseFindFileData {
     /* 0010 */ int index;
     /* 0014 */ unsigned int size;
     /* 0018 */ bool is_directory;
-} TigDatabaseFindFileData;
+};
 
 TigDatabase* tig_database_open(const char* path);
 bool tig_database_close(TigDatabase* database);

@@ -116,7 +116,7 @@
 // zero denotes we've used too much memory and should evict something.
 typedef int art_size_t;
 
-typedef struct TigArtFileFrameData {
+struct TigArtFileFrameData {
     /* 0000 */ int width;
     /* 0004 */ int height;
     /* 0008 */ int data_size;
@@ -124,12 +124,12 @@ typedef struct TigArtFileFrameData {
     /* 0010 */ int hot_y;
     /* 0014 */ int offset_x;
     /* 0018 */ int offset_y;
-} TigArtFileFrameData;
+};
 
 // Serializeable.
 static_assert(sizeof(TigArtFileFrameData) == 0x1C, "wrong size");
 
-typedef struct TigArtHeader {
+struct TigArtHeader {
     /* 0000 */ unsigned int flags;
     /* 0004 */ int fps;
     /* 0008 */ int bpp;
@@ -139,11 +139,11 @@ typedef struct TigArtHeader {
     /* 0024 */ TigArtFileFrameData* frames_tbl[MAX_ROTATIONS];
     /* 0044 */ int data_size[MAX_ROTATIONS];
     /* 0064 */ uint8_t* pixels_tbl[MAX_ROTATIONS];
-} TigArtHeader;
+};
 
 #define TIG_ART_CACHE_ENTRY_MODIFIED 0x02
 
-typedef struct TigArtCacheEntry {
+struct TigArtCacheEntry {
     /* 0000 */ unsigned int flags;
     /* 0004 */ char path[TIG_MAX_PATH];
     /* 0108 */ tig_timestamp_t time;
@@ -155,7 +155,7 @@ typedef struct TigArtCacheEntry {
     /* 0254 */ TigPalette* palette_tbl[MAX_PALETTES];
     /* 0264 */ art_size_t system_memory_usage;
     /* 0268 */ art_size_t video_memory_usage;
-} TigArtCacheEntry;
+};
 
 static int art_get_video_buffer(int cache_entry_index, tig_art_id_t art_id, TigVideoBuffer** video_buffer_ptr);
 static int sub_505940(unsigned int art_blt_flags, unsigned int* vb_blt_flags_ptr);

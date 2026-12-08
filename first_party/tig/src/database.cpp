@@ -14,17 +14,17 @@
 #define FOURCC_DAT1 SDL_FOURCC('1', 'T', 'A', 'D')
 #define DECOMPRESSION_BUFFER_SIZE 0x4000
 
-typedef struct DecompressionContext {
+struct DecompressionContext {
     /* 0000 */ z_stream zstrm;
     /* 0038 */ unsigned char buffer[DECOMPRESSION_BUFFER_SIZE];
-} DecompressionContext;
+};
 
 #define TIG_DATABASE_FILE_UNGOTTEN 0x01
 #define TIG_DATABASE_FILE_EOF 0x02
 #define TIG_DATABASE_FILE_ERROR 0x04
 #define TIG_DATABASE_FILE_TEXT_MODE 0x08
 
-typedef struct TigDatabaseFileHandle {
+struct TigDatabaseFileHandle {
     unsigned int flags;
     TigDatabase* database;
     TigDatabaseEntry* entry;
@@ -34,7 +34,7 @@ typedef struct TigDatabaseFileHandle {
     int ungotten;
     DecompressionContext* decompression_context;
     TigDatabaseFileHandle* next;
-} TigDatabaseFileHandle;
+};
 
 static void tig_database_find_prepare(TigDatabaseFindFileData* ffd);
 static void tig_database_load_ignored(TigDatabase* database);

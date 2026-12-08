@@ -119,10 +119,10 @@ typedef enum IntgamePenalty {
 
 #define INTGAME_PENALTY_SLOTS 6
 
-typedef struct IntgameIsoWindowTypeInfo {
+struct IntgameIsoWindowTypeInfo {
     /* 0000 */ TigRect rect;
     /* 0010 */ tig_window_handle_t window_handle;
-} IntgameIsoWindowTypeInfo;
+};
 
 #define MSG_TEXT_HALIGN_LEFT 0x01u
 #define MSG_TEXT_HALIGN_RIGHT 0x02u

@@ -5,25 +5,25 @@
 
 // A 2D axis-aligned rectangle whose coordinates are specified using origin and
 // size.
-typedef struct TigRect {
+struct TigRect {
     /* 0000 */ int x;
     /* 0004 */ int y;
     /* 0008 */ int width;
     /* 000C */ int height;
-} TigRect;
+};
 
-typedef struct TigRectListNode {
+struct TigRectListNode {
     /* 0000 */ TigRect rect;
     /* 0010 */ struct TigRectListNode* next;
-} TigRectListNode;
+};
 
 // A 2D line whose coordinates are specified using points.
-typedef struct TigLine {
+struct TigLine {
     /* 0000 */ int x1;
     /* 0004 */ int y1;
     /* 0008 */ int x2;
     /* 000C */ int y2;
-} TigLine;
+};
 
 // Initializes RECT subsystem.
 int tig_rect_init(TigInitInfo* init_info);

@@ -5,14 +5,14 @@
 #include "game/obj.h"
 #include "game/object.h"
 
-typedef struct UiButtonInfo {
+struct UiButtonInfo {
     int x;
     int y;
     int art_num;
     tig_button_handle_t button_handle;
-} UiButtonInfo;
+};
 
-typedef struct MainMenuButtonInfo {
+struct MainMenuButtonInfo {
     /* 0000 */ int x;
     /* 0004 */ int y;
     /* 0008 */ int art_num;
@@ -22,15 +22,15 @@ typedef struct MainMenuButtonInfo {
     /* 0018 */ int flags;
     /* 001C */ TigRect rect;
     /* 002C */ int field_2C;
-} MainMenuButtonInfo;
+};
 
-typedef struct MainMenuWindowInfoF3C {
+struct MainMenuWindowInfoF3C {
     int field_0;
     int x;
     int y;
-} MainMenuWindowInfoF3C;
+};
 
-typedef struct MainMenuWindowInfo {
+struct MainMenuWindowInfo {
     /* 0000 */ int background_art_num;
     /* 0004 */ void (*init_func)(void);
     /* 0008 */ void (*exit_func)(void);
@@ -58,7 +58,7 @@ typedef struct MainMenuWindowInfo {
     /* 008C */ int cnt;
     /* 0090 */ int selected_index;
     /* 0094 */ int field_94;
-} MainMenuWindowInfo;
+};
 
 typedef uint32_t HotkeyFlags;
 
@@ -72,7 +72,7 @@ typedef enum HotkeyType {
     HOTKEY_ITEM_SPELL,
 } HotkeyType;
 
-typedef struct Hotkey {
+struct Hotkey {
     /* 0000 */ int slot;
     /* 0004 */ HotkeyFlags flags;
     /* 0008 */ HotkeyType type;
@@ -81,5 +81,5 @@ typedef struct Hotkey {
     /* 0040 */ int count;
     /* 0044 */ tig_art_id_t art_id;
     /* 0048 */ UiButtonInfo info;
-} Hotkey;
+};
 

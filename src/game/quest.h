@@ -15,17 +15,17 @@ typedef enum QuestState {
     QUEST_STATE_COUNT,
 } QuestState;
 
-typedef struct QuestLogbookEntry {
+struct QuestLogbookEntry {
     /* 0000 */ int num;
     /* 0004 */ DateTime datetime;
     /* 0010 */ int state;
-} QuestLogbookEntry;
+};
 
-typedef struct PcQuestState {
+struct PcQuestState {
     /* 0000 */ DateTime datetime;
     /* 0008 */ int state;
     /* 000C */ int padding_C;
-} PcQuestState;
+};
 
 // Serializeable.
 static_assert(sizeof(PcQuestState) == 0x10, "wrong size");

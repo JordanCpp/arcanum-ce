@@ -34,17 +34,17 @@ typedef enum ReputationType {
     GAME_RP_COUNT,
 } ReputationType;
 
-typedef struct ReputationEffectInfo {
+struct ReputationEffectInfo {
     /* 0000 */ int adj;
     /* 0004 */ int origin;
     /* 0008 */ int faction;
-} ReputationEffectInfo;
+};
 
-typedef struct ReputationInfo {
+struct ReputationInfo {
     /* 0000 */ int num_effects;
     /* 0004 */ int factions[3];
     /* 0010 */ ReputationEffectInfo effects[5];
-} ReputationInfo;
+};
 
 static bool reputation_parse(const char* path, int start, int end);
 

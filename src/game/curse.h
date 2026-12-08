@@ -4,10 +4,10 @@
 #include "game/obj.h"
 #include "game/timeevent.h"
 
-typedef struct CurseLogbookEntry {
+struct CurseLogbookEntry {
     /* 0000 */ int id;
     /* 0008 */ DateTime datetime;
-} CurseLogbookEntry;
+};
 
 bool curse_mod_load(void);
 void curse_mod_unload(void);

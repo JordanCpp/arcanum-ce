@@ -4,7 +4,7 @@
 
 #define TOWNMAP_NONE 0
 
-typedef struct TownMapInfo {
+struct TownMapInfo {
     /* 0000 */ int version;
     /* 0004 */ int field_4;
     /* 0008 */ int map;
@@ -16,7 +16,7 @@ typedef struct TownMapInfo {
     /* 0020 */ int64_t loc;
     /* 0028 */ float scale;
     /* 002C */ int padding_2C;
-} TownMapInfo;
+};
 
 // Serializeable.
 static_assert(sizeof(TownMapInfo) == 0x30, "wrong size");

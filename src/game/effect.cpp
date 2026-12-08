@@ -70,12 +70,12 @@ typedef enum EffectOperator {
  *  - `effect_tech_effects`
  *  - `effect_special_effects`
  */
-typedef struct Effect {
+struct Effect {
     int count;
     int ids[MAX_CHANGE_COUNT];
     int params[MAX_CHANGE_COUNT];
     int operators[MAX_CHANGE_COUNT];
-} Effect;
+};
 
 static void effect_parse(int num, char* text);
 static void effect_remove_internal(int64_t obj, int index);

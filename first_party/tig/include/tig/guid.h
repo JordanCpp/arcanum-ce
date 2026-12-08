@@ -3,9 +3,9 @@
 #include "tig/types.h"
 
 
-typedef struct TigGuid {
+struct TigGuid {
     uint8_t data[16];
-} TigGuid;
+};
 
 // Serializeable.
 static_assert(sizeof(TigGuid) == 16, "wrong size");

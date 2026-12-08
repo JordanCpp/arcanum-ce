@@ -5,12 +5,12 @@
 // difference from `TileScriptListNode` is the type of the `next` member.
 // Originally, it is a pointer, which breaks the memory layout on x64 platforms.
 // This value is always `0`.
-typedef struct TileScriptListNodeSerializedData {
+struct TileScriptListNodeSerializedData {
     /* 0000 */ unsigned int flags;
     /* 0004 */ unsigned int id;
     /* 0008 */ Script scr;
     /* 0014 */ int next;
-} TileScriptListNodeSerializedData;
+};
 
 // Serializeable.
 static_assert(sizeof(TileScriptListNodeSerializedData) == 0x18, "wrong size");

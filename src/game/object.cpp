@@ -41,30 +41,30 @@
 #include "game/wall.h"
 #include "game/wallcheck.h"
 
-typedef struct ObjectBlitInfo {
+struct ObjectBlitInfo {
     /* 0000 */ TigArtBlitInfo blit_info;
     /* 002C */ int order;
     /* 0030 */ int rect_index;
-} ObjectBlitInfo;
+};
 
-typedef struct ObjectBlitRectInfo {
+struct ObjectBlitRectInfo {
     /* 0000 */ TigRect src_rect;
     /* 0010 */ TigRect dst_rect;
-} ObjectBlitRectInfo;
+};
 
-typedef struct ObjectRenderColors {
+struct ObjectRenderColors {
     int colors[160];
-} ObjectRenderColors;
+};
 
-typedef struct IndexedObjectRenderColors {
+struct IndexedObjectRenderColors {
     /* 0000 */ void* ptr;
     /* 0004 */ ObjectRenderColors colors;
-} IndexedObjectRenderColors;
+};
 
-typedef struct ObjectRenderColorsNode {
+struct ObjectRenderColorsNode {
     IndexedObjectRenderColors* data;
     struct ObjectRenderColorsNode* next;
-} ObjectRenderColorsNode;
+};
 
 static void sub_43C5C0(GameDrawInfo* draw_info);
 static void sub_43CEA0(int64_t obj, unsigned int flags, const char* path);

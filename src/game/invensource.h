@@ -4,7 +4,7 @@
 
 #define INVEN_SOURCE_SET_SIZE 300
 
-typedef struct InvenSourceSet {
+struct InvenSourceSet {
     /* 0000 */ int buy_all;
     /* 0004 */ int cnt;
     /* 0008 */ int buy_cnt;
@@ -13,7 +13,7 @@ typedef struct InvenSourceSet {
     /* 0014 */ int rate[INVEN_SOURCE_SET_SIZE];
     /* 04C4 */ int basic_prototype[INVEN_SOURCE_SET_SIZE];
     /* 0974 */ int buy_basic_prototype[INVEN_SOURCE_SET_SIZE];
-} InvenSourceSet;
+};
 
 bool invensource_init(GameInitInfo* init_info);
 void invensource_exit(void);

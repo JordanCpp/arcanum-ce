@@ -5,12 +5,12 @@
 
 #define FADE_IN 0x0001
 
-typedef struct FadeData {
+struct FadeData {
     /* 0000 */ unsigned int flags;
     /* 0004 */ tig_color_t color;
     /* 0008 */ int steps;
     /* 000C */ float duration;
-} FadeData;
+};
 
 bool gfade_init(GameInitInfo* init_info);
 void gfade_exit(void);

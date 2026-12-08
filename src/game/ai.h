@@ -94,12 +94,12 @@ typedef enum AiAttemptOpenContainer {
     AI_ATTEMPT_OPEN_CONTAINER_NOT_ALLOWED,
 } AiAttemptOpenContainer;
 
-typedef struct AiRedirect {
+struct AiRedirect {
     /* 0000 */ int64_t source_obj;
     /* 0008 */ int64_t target_obj;
     /* 0010 */ int min_iq;
     /* 0014 */ unsigned int critter_flags;
-} AiRedirect;
+};
 
 typedef enum AiNpcWitnessPcCritical {
     AI_NPC_WITNESS_PC_CRITICAL_HIT,

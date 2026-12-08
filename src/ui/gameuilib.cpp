@@ -60,7 +60,7 @@ typedef bool (*GameUiSaveFunc)(TigFile* stream);
 typedef bool (*GameUiLoadFunc)(GameLoadInfo* load_info);
 typedef void (*GameUiResizeFunc)(GameResizeInfo* resize_info);
 
-typedef struct GameUiLibModule {
+struct GameUiLibModule {
     const char* name;
     GameUiInitFunc init_func;
     GameUiResetFunc reset_func;
@@ -70,7 +70,7 @@ typedef struct GameUiLibModule {
     GameUiSaveFunc save_func;
     GameUiLoadFunc load_func;
     GameUiResizeFunc resize_func;
-} GameUiLibModule;
+};
 
 /**
  * 0x5C2AE0

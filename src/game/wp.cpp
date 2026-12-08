@@ -4,11 +4,11 @@
 #include "game/obj.h"
 #include "game/obj_private.h"
 
-typedef struct S5FC668 {
+struct S5FC668 {
     /* 0000 */ int64_t obj;
     /* 0008 */ tig_color_t field_8;
     /* 000C */ int field_C;
-} S5FC668;
+};
 
 static void sub_4C0090(void);
 static void sub_4C00D0(int64_t obj);

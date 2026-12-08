@@ -295,59 +295,59 @@ typedef enum ScriptActionType {
 typedef void (*ScriptStartDialogFunc)(int64_t pc_obj, int64_t npc_obj, int script_num, int script_line, int num);
 typedef void (*ScriptFloatLineFunc)(int64_t npc_obj, int64_t pc_obj, const char* str, int speech_id);
 
-typedef struct ScriptAction {
+struct ScriptAction {
     int type;
     uint8_t op_type[8];
     int op_value[8];
-} ScriptAction;
+};
 
 // Serializeable.
 static_assert(sizeof(ScriptAction) == 0x2C, "wrong size");
 
-typedef struct ScriptCondition {
+struct ScriptCondition {
     int type;
     uint8_t op_type[8];
     int op_value[8];
     ScriptAction action;
     ScriptAction els;
-} ScriptCondition;
+};
 
 // Serializeable.
 static_assert(sizeof(ScriptCondition) == 0x84, "wrong size");
 
-typedef struct ScriptFile {
+struct ScriptFile {
     /* 0000 */ char description[40];
     /* 0028 */ ScriptFlags flags;
     /* 002C */ int num_entries;
     /* 0030 */ int max_entries;
     /* 0034 */ ScriptCondition* entries;
-} ScriptFile;
+};
 
-typedef struct ScriptHeader {
+struct ScriptHeader {
     unsigned int flags;
     // TODO: Refactor to uint8_t[4].
     unsigned int counters;
-} ScriptHeader;
+};
 
 // Serializeable.
 static_assert(sizeof(ScriptHeader) == 0x8, "wrong size");
 
-typedef struct Script {
+struct Script {
     ScriptHeader hdr;
     int num;
-} Script;
+};
 
 // Serializeable.
 static_assert(sizeof(Script) == 0xC, "wrong size");
 
-typedef struct ScriptInvocation {
+struct ScriptInvocation {
     /* 0000 */ Script* script;
     /* 0004 */ int line;
     /* 0008 */ int64_t triggerer_obj;
     /* 0010 */ int64_t attachee_obj;
     /* 0018 */ int64_t extra_obj;
     /* 0020 */ int attachment_point;
-} ScriptInvocation;
+};
 
 extern int dword_5A5700[3];
 

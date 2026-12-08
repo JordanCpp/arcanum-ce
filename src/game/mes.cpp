@@ -6,7 +6,7 @@
 
 #include <tig/tig.h>
 
-typedef struct MesFile {
+struct MesFile {
     /* 0000 */ char path[TIG_MAX_PATH];
     /* 0104 */ int refcount;
     /* 0108 */ int num_entries;
@@ -14,7 +14,7 @@ typedef struct MesFile {
     /* 0110 */ MesFileEntry* entries;
     /* 0114 */ char* data;
     /* 0118 */ size_t size;
-} MesFile;
+};
 
 static bool find_mes_file(const char* path, int* index_ptr);
 static void mes_load_internal(MesFile* mes_file);

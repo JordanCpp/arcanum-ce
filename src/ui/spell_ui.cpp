@@ -17,10 +17,10 @@
 
 #define FIVE 5
 
-typedef struct S5CB3A8 {
+struct S5CB3A8 {
     int mt_id;
     int field_4;
-} S5CB3A8;
+};
 
 static void sub_57C470(void);
 

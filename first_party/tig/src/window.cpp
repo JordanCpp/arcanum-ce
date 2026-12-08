@@ -49,7 +49,7 @@ typedef enum TigWindowUsage {
     TIG_WINDOW_USAGE_FREE = 1 << 0,
 } TigWindowUsafe;
 
-typedef struct TigWindow {
+struct TigWindow {
     /* 0000 */ unsigned int usage;
     /* 0004 */ unsigned int flags;
     /* 0008 */ TigRect frame;
@@ -61,7 +61,7 @@ typedef struct TigWindow {
     /* 0038 */ int num_buttons;
     /* 003C */ tig_button_handle_t buttons[TIG_WINDOW_BUTTON_MAX];
     /* 035C */ TigWindowMessageFilterFunc message_filter;
-} TigWindow;
+};
 
 static int tig_window_free_index(void);
 static int tig_window_handle_to_index(tig_window_handle_t window_handle);

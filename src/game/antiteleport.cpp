@@ -8,24 +8,24 @@
 #include "game/mes.h"
 #include "game/obj.h"
 
-typedef struct MapEntry {
+struct MapEntry {
     int map;
-} MapEntry;
+};
 
-typedef struct AntiTeleportMapList {
+struct AntiTeleportMapList {
     MapEntry* entries;
     int cnt;
-} AntiTeleportMapList;
+};
 
-typedef struct RegionEntry {
+struct RegionEntry {
     int64_t location;
     int64_t radius;
-} RegionEntry;
+};
 
-typedef struct AntiteleportRegionList {
+struct AntiteleportRegionList {
     RegionEntry* entries;
     int cnt;
-} AntiteleportRegionList;
+};
 
 static void antiteleport_clear(void);
 static void antiteleport_region_list_init(AntiteleportRegionList* region_list);

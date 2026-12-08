@@ -16,7 +16,7 @@
 
 #define quest_num_to_idx(num) ((num) - 1000)
 
-typedef struct Quest {
+struct Quest {
     int experience_level;
     int alignment_adjustment;
     int normal_dialog[QUEST_STATE_COUNT];
@@ -24,7 +24,7 @@ typedef struct Quest {
     int dumb_dialog[QUEST_STATE_COUNT];
     char* normal_description;
     char* dumb_description;
-} Quest;
+};
 
 static bool quest_parse(const char* path, int start, int end);
 static int quest_state_set_internal(int64_t pc_obj, int num, int state, int64_t npc_obj);

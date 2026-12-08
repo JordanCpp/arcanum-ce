@@ -23,13 +23,13 @@ typedef enum UiMessageType {
     UI_MSG_TYPE_COUNT,
 } UiMessageType;
 
-typedef struct UiMessage {
+struct UiMessage {
     int type;
     char* str;
     int field_8;
     int field_C;
     int64_t field_10;
-} UiMessage;
+};
 
 typedef enum UiPrimaryButton {
     UI_PRIMARY_BUTTON_CHAR,
@@ -131,7 +131,7 @@ typedef void (*UI_CALLBACKS_FUNC_158)(const char* a1, const char* a2);
 typedef void (*UI_CALLBACKS_FUNC_15C)(void);
 typedef void (*UiShowInvenNpcIdentify)(int64_t pc_obj, int64_t target_obj);
 
-typedef struct UiCallbacks {
+struct UiCallbacks {
     /* 0000 */ UI_CALLBACKS_FUNC_0 field_0;
     /* 0004 */ UI_CALLBACKS_FUNC_4 field_4;
     /* 0008 */ UiUpdateInven update_inven;
@@ -218,7 +218,7 @@ typedef struct UiCallbacks {
     /* 0158 */ UI_CALLBACKS_FUNC_158 field_158;
     /* 015C */ UI_CALLBACKS_FUNC_15C field_15C;
     /* 0160 */ UiShowInvenNpcIdentify show_inven_npc_identify;
-} UiCallbacks;
+};
 
 void ui_init(UiCallbacks* callbacks);
 void ui_exit(void);

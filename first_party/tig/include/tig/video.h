@@ -51,15 +51,15 @@ typedef unsigned int TigVideoBufferBlitFlags;
 // Opaque handle.
 typedef struct TigVideoBuffer TigVideoBuffer;
 
-typedef struct TigVideoBufferCreateInfo {
+struct TigVideoBufferCreateInfo {
     /* 0000 */ TigVideoBufferCreateFlags flags;
     /* 0004 */ int width;
     /* 0008 */ int height;
     /* 000C */ unsigned int background_color;
     /* 0010 */ unsigned int color_key;
-} TigVideoBufferCreateInfo;
+};
 
-typedef struct TigVideoBufferData {
+struct TigVideoBufferData {
     /* 0000 */ TigVideoBufferFlags flags;
     /* 0004 */ int width;
     /* 0008 */ int height;
@@ -68,9 +68,9 @@ typedef struct TigVideoBufferData {
     /* 0014 */ int color_key;
     /* 0018 */ int bpp;
     /* 001C */ void* pixels;
-} TigVideoBufferData;
+};
 
-typedef struct TigVideoBufferBlitInfo {
+struct TigVideoBufferBlitInfo {
     /* 0000 */ TigVideoBufferBlitFlags flags;
     /* 0004 */ TigVideoBuffer* src_video_buffer;
     /* 0008 */ TigRect* src_rect;
@@ -79,12 +79,12 @@ typedef struct TigVideoBufferBlitInfo {
     /* 0020 */ TigRect* lerp_rect;
     /* 0024 */ TigVideoBuffer* dst_video_buffer;
     /* 0028 */ TigRect* dst_rect;
-} TigVideoBufferBlitInfo;
+};
 
-typedef struct TigVideoScreenshotSettings {
+struct TigVideoScreenshotSettings {
     /* 0000 */ int key;
     /* 0004 */ int field_4;
-} TigVideoScreenshotSettings;
+};
 
 typedef enum TigVideoBufferTintMode {
     TIG_VIDEO_BUFFER_TINT_MODE_ADD,
@@ -94,12 +94,12 @@ typedef enum TigVideoBufferTintMode {
     TIG_VIDEO_BUFFER_TINT_MODE_COUNT,
 } TigVideoBufferTintMode;
 
-typedef struct TigVideoBufferSaveToBmpInfo {
+struct TigVideoBufferSaveToBmpInfo {
     /* 0000 */ unsigned int flags;
     /* 0004 */ TigVideoBuffer* video_buffer;
     /* 0008 */ char path[TIG_MAX_PATH];
     /* 010C */ TigRect* rect;
-} TigVideoBufferSaveToBmpInfo;
+};
 
 int tig_video_init(TigInitInfo* init_info);
 void tig_video_exit(void);

@@ -6,29 +6,29 @@
 
 
 // Represents cached file.
-typedef struct TigFileCacheEntry {
+struct TigFileCacheEntry {
     void* data;
     int size;
     int index;
     char* path;
-} TigFileCacheEntry;
+};
 
 // An item in file cache.
-typedef struct TigFileCacheItem {
+struct TigFileCacheItem {
     TigFileCacheEntry entry;
     int refcount;
     time_t timestamp;
-} TigFileCacheItem;
+};
 
 // A collection of cached files.
-typedef struct TigFileCache {
+struct TigFileCache {
     int signature;
     int capacity;
     int max_size;
     int bytes;
     int items_count;
     TigFileCacheItem* items;
-} TigFileCache;
+};
 
 // Initializes file cache system.
 int tig_file_cache_init(TigInitInfo* init_info);

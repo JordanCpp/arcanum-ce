@@ -13,15 +13,15 @@
 // Maximum number of key handler.
 #define MAX_KEY_HANDLERS 16
 
-typedef struct TigMessageListNode {
+struct TigMessageListNode {
     /* 0000 */ TigMessage message;
     /* 001C */ struct TigMessageListNode* next;
-} TigMessageListNode;
+};
 
-typedef struct TigMessageKeyboardHandler {
+struct TigMessageKeyboardHandler {
     /* 0000 */ int key;
     /* 0004 */ TigMessageKeyboardCallback callback;
-} TigMessageKeyboardHandler;
+};
 
 static TigMessageListNode* tig_message_node_acquire(void);
 static void tig_message_node_reserve(void);

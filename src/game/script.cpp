@@ -49,14 +49,14 @@
 #define RETURN_AND_SKIP_DEFAULT -2
 #define RETURN_AND_RUN_DEFAULT -3
 
-typedef struct ScriptCacheEntry {
+struct ScriptCacheEntry {
     /* 0000 */ int script_id;
     /* 0008 */ DateTime datetime;
     /* 0010 */ int ref_count;
     /* 0014 */ ScriptFile* file;
-} ScriptCacheEntry;
+};
 
-typedef struct ScriptState {
+struct ScriptState {
     /* 0000 */ ScriptInvocation* invocation;
     /* 0004 */ int field_4;
     /* 0008 */ int loop_cnt;
@@ -70,7 +70,7 @@ typedef struct ScriptState {
     /* 039C */ int lc_vars[10];
     /* 03C4 */ int field_3C4;
     /* 03C8 */ int64_t lc_objs[10];
-} ScriptState;
+};
 
 static int script_execute_condition(ScriptCondition* condition, int line, ScriptState* state);
 static int script_execute_action(ScriptAction* action, int line, ScriptState* state);

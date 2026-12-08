@@ -4,11 +4,11 @@
 
 #define OID_STR_LEN 40
 
-typedef struct ObjectID_P {
+struct ObjectID_P {
     int64_t location;
     int temp_id;
     int map;
-} ObjectID_P;
+};
 
 #define OID_TYPE_HANDLE ((int16_t)(-2))
 #define OID_TYPE_BLOCKED ((int16_t)(-1))
@@ -17,7 +17,7 @@ typedef struct ObjectID_P {
 #define OID_TYPE_GUID ((int16_t)2)
 #define OID_TYPE_P ((int16_t)3)
 
-typedef struct ObjectID {
+struct ObjectID {
     /* 0000 */ int16_t type;
     /* 0002 */ int16_t padding_2;
     /* 0004 */ int padding_4;
@@ -27,7 +27,7 @@ typedef struct ObjectID {
         TigGuid g;
         ObjectID_P p;
     } d;
-} ObjectID;
+};
 
 // Serializeable.
 static_assert(sizeof(ObjectID) == 0x18, "wrong size");

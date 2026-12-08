@@ -7,10 +7,10 @@
 typedef int mes_file_handle_t;
 #define MES_FILE_HANDLE_INVALID ((mes_file_handle_t)(-1))
 
-typedef struct MesFileEntry {
+struct MesFileEntry {
     /* 0000 */ int num;
     /* 0004 */ char* str;
-} MesFileEntry;
+};
 
 bool mes_load(const char* path, mes_file_handle_t* mes_file_handle_ptr);
 void mes_get_msg(mes_file_handle_t mes_file_handle, MesFileEntry* mes_file_entry);

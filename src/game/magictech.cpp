@@ -43,16 +43,16 @@
 
 typedef void (*MagicTechProc)(void);
 
-typedef struct MagicTechSummonTableEntry {
+struct MagicTechSummonTableEntry {
     /* 0000 */ int value;
     /* 0004 */ int basic_prototype;
-} MagicTechSummonTableEntry;
+};
 
-typedef struct MagicTechSummonTable {
+struct MagicTechSummonTable {
     /* 0000 */ int cnt;
     /* 0004 */ MagicTechSummonTableEntry* entries;
     /* 0008 */ int type;
-} MagicTechSummonTable;
+};
 
 static bool magictech_run_info_save(MagicTechRunInfo* run_info, TigFile* stream);
 static bool magictech_run_info_load(MagicTechRunInfo* run_info, TigFile* stream);

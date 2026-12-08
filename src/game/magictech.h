@@ -64,16 +64,16 @@ typedef enum MagicTechComponent {
     MTC_USE,
 } MagicTechComponent;
 
-typedef struct MagicTechComponentTrait {
+struct MagicTechComponentTrait {
     /* 0004 */ int fld;
     /* 0004 */ int field_4;
     /* 0008 */ int field_8;
     /* 000C */ int field_C;
     /* 0010 */ int value;
     /* 0014 */ int palette;
-} MagicTechComponentTrait;
+};
 
-typedef struct MagicTechComponentInfo {
+struct MagicTechComponentInfo {
     /* 0000 */ int type;
     /* 0008 */ TargetParams aoe;
     /* 0020 */ TargetParams apply_aoe;
@@ -168,12 +168,12 @@ typedef struct MagicTechComponentInfo {
             /* 0044 */ int field_44;
         } trait64;
     } data;
-} MagicTechComponentInfo;
+};
 
-typedef struct MagicTechComponentList {
+struct MagicTechComponentList {
     int cnt;
     MagicTechComponentInfo* entries;
-} MagicTechComponentList;
+};
 
 // NOTE: Usage in 0x4CC310 implies array-like access.
 typedef union MagicTechInfoAI {
@@ -192,27 +192,27 @@ typedef union MagicTechInfoAI {
     int values[10];
 } MagicTechInfoAI;
 
-typedef struct MagicTechResistance {
+struct MagicTechResistance {
     int stat;
     int value;
-} MagicTechResistance;
+};
 
-typedef struct MagicTechMaintenanceInfo {
+struct MagicTechMaintenanceInfo {
     /* 0000 */ int cost;
     /* 0004 */ int period;
-} MagicTechMaintenanceInfo;
+};
 
-typedef struct MagicTechDurationInfo {
+struct MagicTechDurationInfo {
     /* 0000 */ int period;
     /* 0004 */ int stat;
     /* 0008 */ int level;
     /* 000C */ int modifier;
-} MagicTechDurationInfo;
+};
 
-typedef struct MagicTechCasterTargetPair {
+struct MagicTechCasterTargetPair {
     int caster;
     int target;
-} MagicTechCasterTargetPair;
+};
 
 typedef uint32_t MagicTechFlags;
 
@@ -224,7 +224,7 @@ typedef uint32_t MagicTechFlags;
 #define MAGICTECH_NO_RESIST 0x0200u
 #define MAGICTECH_NO_REFLECT 0x0400u
 
-typedef struct MagicTechInfo {
+struct MagicTechInfo {
     /* 0000 */ const char* name;
     /* 0004 */ int iq;
     /* 0008 */ int cost;
@@ -250,7 +250,7 @@ typedef struct MagicTechInfo {
     /* 0128 */ unsigned int cancels_envsf;
     /* 012C */ MagicTechInfoAI ai;
     /* 0154 */ int defensive2;
-} MagicTechInfo;
+};
 
 typedef unsigned int MagicTechRunFlags;
 
@@ -263,7 +263,7 @@ typedef unsigned int MagicTechRunFlags;
 #define MAGICTECH_RUN_0x40 0x0040u
 #define MAGICTECH_RUN_DISPELLED 0x80000000u
 
-typedef struct MagicTechRunInfo {
+struct MagicTechRunInfo {
     /* 0000 */ int id;
     /* 0004 */ int spell;
     /* 0008 */ MagicTechAction action;
@@ -281,7 +281,7 @@ typedef struct MagicTechRunInfo {
     /* 0148 */ DateTime field_148;
     /* 0150 */ int field_150;
     /* 0154 */ int field_154;
-} MagicTechRunInfo;
+};
 
 typedef unsigned int MagicTechInvocationFlags;
 
@@ -289,7 +289,7 @@ typedef unsigned int MagicTechInvocationFlags;
 #define MAGICTECH_INVOCATION_FREE 0x02u
 #define MAGICTECH_INVOCATION_UNRESISTABLE 0x04u
 
-typedef struct MagicTechInvocation {
+struct MagicTechInvocation {
     /* 0000 */ int spell;
     /* 0004 */ int padding_4;
     /* 0008 */ FollowerInfo source_obj;
@@ -300,12 +300,12 @@ typedef struct MagicTechInvocation {
     /* 00D0 */ int64_t target_loc;
     /* 00D8 */ unsigned int trigger;
     /* 00DC */ MagicTechInvocationFlags flags;
-} MagicTechInvocation;
+};
 
 // Serializeable.
 static_assert(sizeof(MagicTechInvocation) == 0xE0, "wrong size");
 
-typedef struct MagicTechSummonInfo {
+struct MagicTechSummonInfo {
     /* 0000 */ FollowerInfo field_0;
     /* 0030 */ FollowerInfo field_30;
     /* 0060 */ ObjectID field_60;
@@ -319,7 +319,7 @@ typedef struct MagicTechSummonInfo {
     /* 00C4 */ int field_C4;
     /* 00C8 */ int field_C8;
     /* 00CC */ int field_CC;
-} MagicTechSummonInfo;
+};
 
 // TODO: Wrong size on x64 (network only).
 #if defined(_WIN32) && !defined(_WIN64)

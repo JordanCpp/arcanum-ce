@@ -106,7 +106,7 @@ typedef int (*TigArtFilePathResolver)(tig_art_id_t art_id, char* path, size_t ma
 typedef tig_art_id_t (*TigArtIdResetFunc)(tig_art_id_t art_id);
 typedef int (*TigSoundFilePathResolver)(int sound_id, char* path, size_t maxlen);
 
-typedef struct TigInitInfo {
+struct TigInitInfo {
     TigInitFlags flags;
     int x;
     int y;
@@ -120,6 +120,6 @@ typedef struct TigInitInfo {
     unsigned int texture_width;
     unsigned int texture_height;
     const char* window_name;
-} TigInitInfo;
+};
 
 

@@ -16,22 +16,22 @@
 /**
  * Represents a single text floater entry (line).
  */
-typedef struct TextFloaterEntry {
+struct TextFloaterEntry {
     /* 0000 */ int offset;
     /* 0004 */ TigVideoBuffer* video_buffer;
     /* 0008 */ TigRect rect;
     /* 0018 */ uint8_t opacity;
     /* 001C */ struct TextFloaterEntry* next;
-} TextFloaterEntry;
+};
 
 /**
  * Represents a text floater "box" associated with a game object.
  */
-typedef struct TextFloaterList {
+struct TextFloaterList {
     /* 0000 */ int64_t obj;
     /* 0008 */ TextFloaterEntry* head;
     /* 000C */ struct TextFloaterList* next;
-} TextFloaterList;
+};
 
 static void tf_clear(void);
 static TextFloaterList* tf_list_create(void);

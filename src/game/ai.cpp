@@ -58,7 +58,7 @@ typedef union AiParams {
     int values[AI_PARAMS_MAX];
 } AiParams;
 
-typedef struct Ai {
+struct Ai {
     /* 0000 */ int64_t obj;
     /* 0008 */ int64_t danger_source;
     /* 0010 */ int danger_type;
@@ -68,14 +68,14 @@ typedef struct Ai {
     /* 0020 */ int64_t item_obj;
     /* 0028 */ int64_t leader_obj;
     /* 0030 */ int sound_id;
-} Ai;
+};
 
-typedef struct S4ABF10 {
+struct S4ABF10 {
     /* 0000 */ unsigned int flags;
     /* 0004 */ MagicTechAiActionListEntry* entries;
     /* 0008 */ int cnt;
     /* 0010 */ int64_t obj;
-} S4ABF10;
+};
 
 static bool sub_4A8570(Ai* ai);
 static void sub_4A88D0(Ai* ai, int64_t obj);

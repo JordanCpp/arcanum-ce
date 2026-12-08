@@ -37,24 +37,24 @@ typedef enum GameDifficulty {
     GAME_DIFFICULTY_HARD,
 } GameDifficulty;
 
-typedef struct GameModuleList {
+struct GameModuleList {
     unsigned int count;
     unsigned int selected;
     char** paths;
-} GameModuleList;
+};
 
-typedef struct GameSaveList {
+struct GameSaveList {
     char* module;
     unsigned int count;
     char** names;
-} GameSaveList;
+};
 
 typedef enum GameSaveListOrder {
     GAME_SAVE_LIST_ORDER_DATE,
     GAME_SAVE_LIST_ORDER_NAME,
 } GameSaveListOrder;
 
-typedef struct GameSaveInfo {
+struct GameSaveInfo {
     /* 0000 */ int version;
     /* 0004 */ char name[256];
     /* 0104 */ char module_name[256];
@@ -75,7 +75,7 @@ typedef struct GameSaveInfo {
     /* 0354 */ int field_354;
     /* 0358 */ int field_358;
     /* 035C */ int story_state;
-} GameSaveInfo;
+};
 
 extern unsigned int gamelib_ping_time;
 extern Settings settings;

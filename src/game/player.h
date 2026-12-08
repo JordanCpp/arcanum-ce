@@ -7,13 +7,13 @@
 #define PLAYER_CREATE_INFO_LOC 0x0002
 #define PLAYER_CREATE_INFO_NETWORK 0x0004
 
-typedef struct PlayerCreateInfo {
+struct PlayerCreateInfo {
     int64_t obj;
     ObjectID oid;
     int64_t loc;
     unsigned int flags;
     int basic_prototype;
-} PlayerCreateInfo;
+};
 
 bool player_init(GameInitInfo* init_info);
 void player_reset(void);
