@@ -1,5 +1,4 @@
-#ifndef GAME_HIGHRES_CONFIG_H_
-#define GAME_HIGHRES_CONFIG_H_
+#pragma once
 
 #include <stdbool.h>
 
@@ -18,4 +17,3 @@ typedef struct HighResConfig {
 void highres_config_load(void);
 const HighResConfig* highres_config_get(void);
 
-#endif /* GAME_HIGHRES_CONFIG_H_ */

@@ -1,5 +1,4 @@
-#ifndef TIG_MOVIE_H_
-#define TIG_MOVIE_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -24,4 +23,3 @@ int tig_movie_play(const char* path, TigMovieFlags movie_flags, int sound_track)
 bool tig_movie_is_playing(void);
 
 
-#endif /* TIG_MOVIE_H_ */

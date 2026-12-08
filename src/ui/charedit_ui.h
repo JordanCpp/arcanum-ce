@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_CHAREDIT_UI_H_
-#define ARCANUM_UI_CHAREDIT_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -26,4 +25,3 @@ void charedit_error_not_enough_stat(int stat);
 void charedit_error_skill_is_zero(void);
 void charedit_error_skill_at_min(void);
 
-#endif /* ARCANUM_UI_CHAREDIT_UI_H_ */

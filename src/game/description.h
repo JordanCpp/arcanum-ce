@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_DESCRIPTION_H_
-#define ARCANUM_GAME_DESCRIPTION_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -10,4 +9,3 @@ void description_mod_unload(void);
 const char* description_get(int num);
 const char* key_description_get(int num);
 
-#endif /* ARCANUM_GAME_DESCRIPTION_H_ */

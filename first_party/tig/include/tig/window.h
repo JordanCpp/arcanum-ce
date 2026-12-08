@@ -1,5 +1,4 @@
-#ifndef TIG_WINDOW_H_
-#define TIG_WINDOW_H_
+#pragma once
 
 #include "tig/rect.h"
 #include "tig/types.h"
@@ -121,4 +120,3 @@ int tig_window_modal_dialog(TigWindowModalDialogInfo* modal_info, TigWindowModal
 int tig_window_move(tig_window_handle_t window_handle, int x, int y);
 
 
-#endif /* TIG_WINDOW_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_WP_H_
-#define ARCANUM_GAME_WP_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -11,4 +10,3 @@ bool wp_is_enabled(void);
 void wp_toggle(void);
 void wp_draw(GameDrawInfo* draw_info);
 
-#endif /* ARCANUM_GAME_WP_H_ */

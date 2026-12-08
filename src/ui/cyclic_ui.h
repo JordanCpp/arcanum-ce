@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_CYCLIC_UI_H_
-#define ARCANUM_UI_CYCLIC_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -37,4 +36,3 @@ void cyclic_ui_control_enable(int id, bool enabled);
 void cyclic_ui_control_set(int id, int value);
 int cyclic_ui_control_get(int id);
 
-#endif /* ARCANUM_UI_CYCLIC_UI_H_ */

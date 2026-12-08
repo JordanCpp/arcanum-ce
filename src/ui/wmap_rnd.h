@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_WMAP_RND_H_
-#define ARCANUM_UI_WMAP_RND_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -15,4 +14,3 @@ void wmap_rnd_disable(void);
 bool wmap_rnd_timeevent_process(TimeEvent* timeevent);
 void wmap_rnd_schedule(void);
 
-#endif /* ARCANUM_UI_WMAP_RND_H_ */

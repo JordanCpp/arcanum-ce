@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_COMBAT_H_
-#define ARCANUM_GAME_COMBAT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/damage_type.h"
@@ -150,4 +149,3 @@ void combat_taunts_set(bool value);
 bool combat_auto_switch_weapons_get(int64_t obj);
 void combat_auto_switch_weapons_set(bool value);
 
-#endif /* ARCANUM_GAME_COMBAT_H_ */

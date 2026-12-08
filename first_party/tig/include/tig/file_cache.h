@@ -1,5 +1,4 @@
-#ifndef TIG_FILE_CACHE_H_
-#define TIG_FILE_CACHE_H_
+#pragma once
 
 #include <time.h>
 
@@ -60,4 +59,3 @@ TigFileCacheEntry* tig_file_cache_acquire(TigFileCache* cache, const char* path)
 void tig_file_cache_release(TigFileCache* cache, TigFileCacheEntry* entry);
 
 
-#endif /* TIG_FILE_CACHE_H_ */

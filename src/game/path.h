@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_PATH_H_
-#define ARCANUM_GAME_PATH_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -44,4 +43,3 @@ int wmap_path_make(WmapPathInfo* path_info);
 bool path_set_limit(int value);
 bool path_set_time_limit(int value);
 
-#endif /* ARCANUM_GAME_PATH_H_ */

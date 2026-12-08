@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TRAP_H_
-#define ARCANUM_GAME_TRAP_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/object.h"
@@ -32,4 +31,3 @@ int64_t get_trap_at_location(int64_t loc);
 void trap_invoke(int64_t triggerer_obj, int64_t attachee_obj);
 bool trap_script_execute(ScriptInvocation* invocation);
 
-#endif /* ARCANUM_GAME_TRAP_H_ */

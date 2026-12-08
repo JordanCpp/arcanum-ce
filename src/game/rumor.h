@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_RUMOR_H_
-#define ARCANUM_GAME_RUMOR_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -33,4 +32,3 @@ void rumor_copy_logbook_dumb_str(int rumor, char* buffer, size_t maxlen);
 int rumor_get_logbook_data(int64_t obj, RumorLogbookEntry* logbook_entries);
 bool rumor_copy_known(int64_t src_obj, int64_t dst_obj);
 
-#endif /* ARCANUM_GAME_RUMOR_H_ */

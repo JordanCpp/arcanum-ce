@@ -1,5 +1,4 @@
-#ifndef TIG_BMP_H_
-#define TIG_BMP_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -18,4 +17,3 @@ int tig_bmp_create(TigBmp* bmp);
 int tig_bmp_destroy(TigBmp* bmp);
 
 
-#endif /* TIG_BMP_H_ */

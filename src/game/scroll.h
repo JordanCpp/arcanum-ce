@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SCROLL_H_
-#define ARCANUM_GAME_SCROLL_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/location.h"
@@ -39,4 +38,3 @@ int scroll_distance_get(void);
 void scroll_set_center(int64_t location);
 void scroll_set_scroll_func(ScrollFunc func);
 
-#endif /* ARCANUM_GAME_SCROLL_H_ */

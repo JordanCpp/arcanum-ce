@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SPELL_H_
-#define ARCANUM_GAME_SPELL_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -143,4 +142,3 @@ void spell_mastery_set(int64_t obj, int college);
 #define COLLEGE_FROM_SPELL(spell) ((spell) / MAX_SPELL_LEVEL)
 #define LEVEL_FROM_SPELL(spell) ((spell) % MAX_SPELL_LEVEL)
 
-#endif /* ARCANUM_GAME_SPELL_H_ */

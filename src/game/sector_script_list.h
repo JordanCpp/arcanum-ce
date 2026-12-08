@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_SCRIPT_LIST_H_
-#define ARCANUM_GAME_SECTOR_SCRIPT_LIST_H_
+#pragma once
 
 #include "game/script.h"
 
@@ -22,4 +21,3 @@ bool sector_script_list_is_modified(SectorScriptList* list);
 bool sector_script_list_load_with_dif(SectorScriptList* list, TigFile* stream);
 bool sector_script_list_save_with_dif(SectorScriptList* list, TigFile* stream);
 
-#endif /* ARCANUM_GAME_SECTOR_SCRIPT_LIST_H_ */

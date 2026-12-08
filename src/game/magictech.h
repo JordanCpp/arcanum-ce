@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MAGICTECH_H_
-#define ARCANUM_GAME_MAGICTECH_H_
+#pragma once
 
 #include "game/combat.h"
 #include "game/context.h"
@@ -420,4 +419,3 @@ void magictech_error_unressurectable(int64_t obj);
 bool sub_45A580(int64_t a1, int64_t a2);
 void magictech_debug_lists(void);
 
-#endif /* ARCANUM_GAME_MAGICTECH_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_REPUTATION_H_
-#define ARCANUM_GAME_REPUTATION_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -23,4 +22,3 @@ int reputation_pick(int64_t pc_obj, int64_t npc_obj);
 void reputation_copy_greeting(int64_t pc_obj, int64_t npc_obj, int reputation, char* buffer);
 bool reputation_check_faction(int64_t pc_obj, int faction);
 
-#endif /* ARCANUM_GAME_REPUTATION_H_ */

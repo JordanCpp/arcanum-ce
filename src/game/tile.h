@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TILE_H_
-#define ARCANUM_GAME_TILE_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -23,4 +22,3 @@ void sub_4D7590(tig_art_id_t art_id, TigVideoBuffer* video_buffer);
 #define TILE_Y(tile) (((tile) >> 6) & 0x3F)
 #define TILE_MAKE(x, y) ((x) | ((y) << 6))
 
-#endif /* ARCANUM_GAME_TILE_H_ */

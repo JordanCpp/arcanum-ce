@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_WALLCHECK_H_
-#define ARCANUM_GAME_WALLCHECK_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -13,4 +12,3 @@ void wallcheck_set_enabled(bool enabled);
 bool wallcheck_is_enabled(void);
 void sub_438530(int64_t obj);
 
-#endif /* ARCANUM_GAME_WALLCHECK_H_ */

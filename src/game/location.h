@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_LOCATION_H_
-#define ARCANUM_GAME_LOCATION_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -54,4 +53,3 @@ static inline int64_t location_make(int64_t x, int64_t y)
     return x | (y << 32);
 }
 
-#endif /* ARCANUM_GAME_LOCATION_H_ */

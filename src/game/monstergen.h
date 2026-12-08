@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MONSTERGEN_H_
-#define ARCANUM_GAME_MONSTERGEN_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -51,4 +50,3 @@ bool monstergen_is_disabled(int id);
 void monstergen_enable(int id);
 void monstergen_disable(int id);
 
-#endif /* ARCANUM_GAME_MONSTERGEN_H_ */

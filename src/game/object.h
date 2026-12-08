@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJECT_H_
-#define ARCANUM_GAME_OBJECT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/location.h"
@@ -201,4 +200,3 @@ void sub_4445A0(int64_t a1, int64_t a2);
 
 void object_highlight_mode_set(bool enabled);
 
-#endif /* ARCANUM_GAME_OBJECT_H_ */

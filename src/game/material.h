@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MATERIAL_H_
-#define ARCANUM_GAME_MATERIAL_H_
+#pragma once
 
 typedef enum Material {
     MATERIAL_STONE,
@@ -19,4 +18,3 @@ typedef enum Material {
     MATERIAL_COUNT,
 } Material;
 
-#endif /* ARCANUM_GAME_MATERIAL_H_ */

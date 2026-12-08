@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_CONTEXT_H_
-#define ARCANUM_GAME_CONTEXT_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -79,4 +78,3 @@ typedef struct MapNewInfo {
     /* 0018 */ int64_t height;
 } MapNewInfo;
 
-#endif /* ARCANUM_GAME_CONTEXT_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TC_H_
-#define ARCANUM_GAME_TC_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -15,4 +14,3 @@ void tc_set_option(int index, const char* str);
 int tc_handle_message(TigMessage* msg);
 int tc_check_size(const char* str);
 
-#endif /* ARCANUM_GAME_TC_H_ */

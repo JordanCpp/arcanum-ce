@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJ_FLAGS_H_
-#define ARCANUM_GAME_OBJ_FLAGS_H_
+#pragma once
 
 #include <stdint.h>
 
@@ -462,4 +461,3 @@ extern const char* obj_flags_opcf[OPCF_COUNT];
 extern const char* obj_flags_onf[ONF_COUNT];
 extern const char* obj_flags_otf[OTF_COUNT];
 
-#endif /* ARCANUM_GAME_OBJ_FLAGS_H_ */

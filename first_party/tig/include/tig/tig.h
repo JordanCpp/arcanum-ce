@@ -1,5 +1,4 @@
-#ifndef TIG_TIG_H_
-#define TIG_TIG_H_
+#pragma once
 
 #include <zlib.h>
 
@@ -31,4 +30,3 @@
 #include "tig/video.h"
 #include "tig/window.h"
 
-#endif /* TIG_TIG_H_ */

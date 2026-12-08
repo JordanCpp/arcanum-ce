@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_NEWSPAPER_H_
-#define ARCANUM_GAME_NEWSPAPER_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -16,4 +15,3 @@ int newspaper_get(int index);
 int64_t newspaper_create(int num, int64_t loc);
 bool newspaper_timeevent_process(TimeEvent* timeevent);
 
-#endif /* ARCANUM_GAME_NEWSPAPER_H_ */

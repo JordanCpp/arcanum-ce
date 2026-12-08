@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TILE_SCRIPT_LIST_H_
-#define ARCANUM_GAME_TILE_SCRIPT_LIST_H_
+#pragma once
 
 #include "game/script.h"
 
@@ -35,4 +34,3 @@ bool tile_script_list_is_modified(TileScriptList* list);
 bool tile_script_list_load_with_dif(TileScriptList* list, TigFile* stream);
 bool tile_script_list_save_with_dif(TileScriptList* list, TigFile* stream);
 
-#endif /* ARCANUM_GAME_TILE_SCRIPT_LIST_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_GAMEUILIB_H_
-#define ARCANUM_UI_GAMEUILIB_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -15,4 +14,3 @@ bool gameuilib_wants_mainmenu(void);
 void gameuilib_wants_mainmenu_set(void);
 void gameuilib_wants_mainmenu_unset(void);
 
-#endif /* ARCANUM_UI_GAMEUILIB_H_ */

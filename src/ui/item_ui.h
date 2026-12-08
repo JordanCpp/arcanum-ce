@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_ITEM_UI_H_
-#define ARCANUM_UI_ITEM_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/target.h"
@@ -10,4 +9,3 @@ void item_ui_activate(int64_t owner_obj, int64_t item_obj);
 void item_ui_deactivate(void);
 void item_ui_apply(TargetDescriptor* td);
 
-#endif /* ARCANUM_UI_ITEM_UI_H_ */

@@ -1,5 +1,4 @@
-#ifndef TIG_KB_H_
-#define TIG_KB_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -11,4 +10,3 @@ bool tig_kb_get_modifier(SDL_Keymod keymod);
 void tig_kb_set_key(SDL_Keycode key, SDL_Scancode scancode, bool down);
 
 
-#endif /* TIG_KB_H_ */

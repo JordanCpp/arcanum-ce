@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SKILL_H_
-#define ARCANUM_GAME_SKILL_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -187,4 +186,3 @@ void set_follower_skills(bool enabled);
 void skill_pick_best_follower(SkillInvocation* skill_invocation);
 int64_t skill_supplementary_item(int64_t obj, int skill);
 
-#endif /* ARCANUM_GAME_SKILL_H_ */

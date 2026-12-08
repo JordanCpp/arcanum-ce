@@ -1,5 +1,4 @@
-#ifndef TIG_STR_PARSE_H_
-#define TIG_STR_PARSE_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -30,4 +29,3 @@ bool tig_str_parse_named_flag_list_direct(char** str, const char* name, const ch
 void tig_str_parse_flag_list_direct(char** str, const char** keys, int length, unsigned int* value);
 
 
-#endif /* TIG_STR_PARSE_H_ */

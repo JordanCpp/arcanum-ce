@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_ITEM_H_
-#define ARCANUM_GAME_ITEM_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -157,4 +156,3 @@ int item_decay_process_is_enabled(void);
 void item_flags_set(int64_t item_obj, ObjectItemFlags flags_to_add);
 void item_flags_unset(int64_t item_obj, ObjectItemFlags flags_to_remove);
 
-#endif /* ARCANUM_GAME_ITEM_H_ */

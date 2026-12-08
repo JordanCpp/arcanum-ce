@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_QUEST_H_
-#define ARCANUM_GAME_QUEST_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -49,4 +48,3 @@ int quest_get_logbook_data(int64_t obj, QuestLogbookEntry* logbook_entries);
 int quest_get_xp(int xp_level);
 bool quest_copy_accepted(int64_t src_obj, int64_t dst_obj);
 
-#endif /* ARCANUM_GAME_QUEST_H_ */

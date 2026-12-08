@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_REACTION_H_
-#define ARCANUM_GAME_REACTION_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -30,4 +29,3 @@ int64_t sub_4C1110(int64_t npc);
 int sub_4C1150(int64_t a1, int64_t a2, int a3);
 void sub_4C11D0(int64_t a1, int64_t a2, int a3);
 
-#endif /* ARCANUM_GAME_REACTION_H_ */

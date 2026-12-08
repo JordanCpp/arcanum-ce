@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_SLIDE_UI_H_
-#define ARCANUM_UI_SLIDE_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -15,4 +14,3 @@ bool slide_ui_is_active(void);
 void slide_ui_start(int type);
 void slide_ui_enqueue(int slide);
 
-#endif /* ARCANUM_UI_SLIDE_UI_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_WMAP_UI_H_
-#define ARCANUM_UI_WMAP_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -23,4 +22,3 @@ bool wmap_ui_bkg_process_callback(TimeEvent* timeevent);
 void wmap_ui_notify_sector_changed(int64_t pc_obj, int64_t sec);
 void wmap_ui_get_current_location(int64_t* loc_ptr);
 
-#endif /* ARCANUM_UI_WMAP_UI_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJ_POOL_H_
-#define ARCANUM_GAME_OBJ_POOL_H_
+#pragma once
 
 #include "game/obj_id.h"
 
@@ -21,4 +20,3 @@ bool obj_pool_walk_next(int64_t* obj_ptr, int* iter_ptr);
 bool obj_handle_is_valid(int64_t obj);
 bool obj_handle_request(int64_t obj);
 
-#endif /* ARCANUM_GAME_OBJ_POOL_H_ */

@@ -1,5 +1,4 @@
-#ifndef TIG_MESSAGE_H_
-#define TIG_MESSAGE_H_
+#pragma once
 
 #include "tig/timer.h"
 #include "tig/types.h"
@@ -88,4 +87,3 @@ int tig_message_dequeue(TigMessage* message);
 int tig_message_post_quit(int exit_code);
 
 
-#endif /* TIG_MESSAGE_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SETTINGS_H_
-#define ARCANUM_GAME_SETTINGS_H_
+#pragma once
 
 #include "game/obj.h"
 
@@ -34,4 +33,3 @@ ObjectID settings_get_obj_value(Settings* settings, const char* key);
 void settings_set_str_value(Settings* settings, const char* key, const char* value);
 const char* settings_get_str_value(Settings* settings, const char* key);
 
-#endif /* ARCANUM_GAME_SETTINGS_H_ */

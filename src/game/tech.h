@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TECH_H_
-#define ARCANUM_GAME_TECH_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -44,4 +43,3 @@ void tech_learn_schematic(int64_t pc_obj, int64_t written_obj);
 bool tech_check_intelligence(int64_t obj, int intelligence);
 int tech_schematic_get(int tech, int schematic);
 
-#endif /* ARCANUM_GAME_TECH_H_ */

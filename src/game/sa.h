@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SA_H_
-#define ARCANUM_GAME_SA_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -28,4 +27,3 @@ void sa_write_mem(SizeableArray** src, SizeableArray* dst);
 void sa_read_mem(SizeableArray** sa_ptr, uint8_t** data);
 bool sa_read_no_dealloc(SizeableArray** sa_ptr, TigFile* stream);
 
-#endif /* ARCANUM_GAME_SA_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_A_NAME_H_
-#define ARCANUM_GAME_A_NAME_H_
+#pragma once
 
 #include "game/obj.h"
 
@@ -50,4 +49,3 @@ void a_name_roof_exit(void);
 bool a_name_roof_aid_to_fname(tig_art_id_t aid, char* fname, size_t maxlen);
 bool a_name_roof_fname_to_aid(const char* fname, tig_art_id_t* aid_ptr);
 
-#endif /* ARCANUM_GAME_A_NAME_H_ */

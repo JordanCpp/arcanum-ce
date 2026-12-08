@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TILE_SCRIPT_H_
-#define ARCANUM_GAME_TILE_SCRIPT_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -14,4 +13,3 @@ void tile_script_draw(GameDrawInfo* draw_info);
 void tile_script_move(int64_t old_loc, int64_t new_loc);
 void tile_script_exec(int64_t loc, int64_t triggerer_obj);
 
-#endif /* ARCANUM_GAME_TILE_SCRIPT_H_ */

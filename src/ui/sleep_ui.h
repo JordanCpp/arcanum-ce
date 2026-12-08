@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_SLEEP_UI_H_
-#define ARCANUM_UI_SLEEP_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -12,4 +11,3 @@ void sleep_ui_close(void);
 bool sleep_ui_is_active(void);
 bool sleep_ui_process_callback(TimeEvent* timeevent);
 
-#endif /* ARCANUM_UI_SLEEP_UI_H_ */

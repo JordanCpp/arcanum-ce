@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJ_ID_H_
-#define ARCANUM_GAME_OBJ_ID_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -42,4 +41,3 @@ ObjectID sub_4E6540(int a1);
 void objid_id_to_str(char* buffer, ObjectID oid);
 bool objid_id_from_str(ObjectID* oid, const char* str);
 
-#endif /* ARCANUM_GAME_OBJ_ID_H_ */

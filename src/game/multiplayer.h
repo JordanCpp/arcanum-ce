@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MULTIPLAYER_H_
-#define ARCANUM_GAME_MULTIPLAYER_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -68,4 +67,3 @@ void sub_4A5610(void);
 bool sub_4A6190(int64_t a1, int64_t a2, int64_t a3, int64_t a4);
 bool sub_4A6470(int64_t pc_obj);
 
-#endif /* ARCANUM_GAME_MULTIPLAYER_H_ */

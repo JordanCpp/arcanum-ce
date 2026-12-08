@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_LIST_LIST_H_
-#define ARCANUM_GAME_SECTOR_LIST_LIST_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -25,4 +24,3 @@ bool sector_light_list_is_modified(SectorLightList* list);
 bool sector_light_list_save_with_dif(SectorLightList* list, TigFile* stream);
 void sector_light_list_fold(SectorLightList* list, int64_t sector_id, SectorTileList* tiles);
 
-#endif /* ARCANUM_GAME_SECTOR_LIST_LIST_H_ */

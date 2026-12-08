@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TARGET_H_
-#define ARCANUM_GAME_TARGET_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/mt_obj_node.h"
@@ -199,4 +198,3 @@ bool target_context_evaluate(TargetContext* ctx);
 void target_context_build_list(TargetContext* ctx);
 bool target_find_displacement_loc(int64_t obj, int distance, int64_t* loc_ptr);
 
-#endif /* ARCANUM_GAME_TARGET_H_ */

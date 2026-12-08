@@ -1,5 +1,4 @@
-#ifndef TIG_COLOR_H_
-#define TIG_COLOR_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -129,4 +128,3 @@ static inline int tig_color_alpha(tig_color_t color)
 }
 
 
-#endif /* TIG_COLOR_H_ */

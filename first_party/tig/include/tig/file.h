@@ -1,5 +1,4 @@
-#ifndef TIG_FILE_H_
-#define TIG_FILE_H_
+#pragma once
 
 #include <stdlib.h>
 
@@ -85,4 +84,3 @@ bool tig_file_copy(const char* src, const char* dst);
 SDL_IOStream* tig_file_io_open(const char* path, const char* mode);
 
 
-#endif /* TIG_FILE_H_ */

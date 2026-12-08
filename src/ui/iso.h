@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_ISO_H_
-#define ARCANUM_UI_ISO_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -12,4 +11,3 @@ bool iso_redraw(void);
 void sub_558130(TigRect* rect);
 void iso_invalidate_rect(TigRect* rect);
 
-#endif /* ARCANUM_UI_ISO_H_ */

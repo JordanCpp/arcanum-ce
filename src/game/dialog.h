@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_DIALOG_H_
-#define ARCANUM_GAME_DIALOG_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -70,4 +69,3 @@ void dialog_check(void);
 void dialog_enable_numbers(void);
 void sub_418A00(int a1, int* a2, int* a3);
 
-#endif /* ARCANUM_GAME_DIALOG_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_LEVEL_H_
-#define ARCANUM_GAME_LEVEL_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -14,4 +13,3 @@ const char* auto_level_scheme_name(int scheme);
 const char* auto_level_scheme_rule(int scheme);
 void level_set(int64_t obj, int level);
 
-#endif /* ARCANUM_GAME_LEVEL_H_ */

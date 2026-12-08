@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_ROOF_LIST_H_
-#define ARCANUM_GAME_SECTOR_ROOF_LIST_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -20,4 +19,3 @@ bool sector_roof_list_load_with_dif(SectorRoofList* list, TigFile* stream);
 bool sector_roof_list_save_with_dif(SectorRoofList* list, TigFile* stream);
 void sector_roof_list_precache_art(SectorRoofList* list);
 
-#endif /* ARCANUM_GAME_SECTOR_ROOF_LIST_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_PARTY_H_
-#define ARCANUM_GAME_PARTY_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -15,4 +14,3 @@ bool party_add(int64_t leader_obj, int64_t target_obj, int* id_ptr);
 bool party_remove(int64_t obj);
 bool sub_4BA2E0(int* party, int cnt);
 
-#endif /* ARCANUM_GAME_PARTY_H_ */

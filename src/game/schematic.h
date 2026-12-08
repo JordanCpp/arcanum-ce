@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SCHEMATIC_H_
-#define ARCANUM_GAME_SCHEMATIC_H_
+#pragma once
 
 typedef struct SchematicInfo {
     int name;
@@ -11,4 +10,3 @@ typedef struct SchematicInfo {
     int qty;
 } SchematicInfo;
 
-#endif /* ARCANUM_GAME_SCHEMATIC_H_ */

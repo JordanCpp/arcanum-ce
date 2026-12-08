@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_AREA_H_
-#define ARCANUM_GAME_AREA_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -25,4 +24,3 @@ int area_get_nearest_known_area(int64_t loc, int64_t pc_obj, int64_t range);
 int area_get_nearest_area_in_range(int64_t loc, bool safe);
 int area_of_object(int64_t obj);
 
-#endif /* ARCANUM_GAME_AREA_H_ */

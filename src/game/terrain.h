@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TERRAIN_H_
-#define ARCANUM_GAME_TERRAIN_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/sector.h"
@@ -45,4 +44,3 @@ void terrain_fill(Sector* sector);
 bool terrain_flush(void);
 uint16_t sub_4E87F0(int64_t sec);
 
-#endif /* ARCANUM_GAME_TERRAIN_H_ */

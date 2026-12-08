@@ -1,5 +1,4 @@
-#ifndef TIG_CORE_H_
-#define TIG_CORE_H_
+#pragma once
 
 #include "tig/timer.h"
 #include "tig/types.h"
@@ -14,4 +13,3 @@ void tig_set_active(bool is_active);
 bool tig_get_active(void);
 
 
-#endif /* TIG_CORE_H_ */

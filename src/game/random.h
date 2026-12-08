@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_RANDOM_H_
-#define ARCANUM_GAME_RANDOM_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -10,4 +9,3 @@ unsigned int random_seed_generate(void);
 int random_between(int lower, int upper);
 int random_rand(void);
 
-#endif /* ARCANUM_GAME_RANDOM_H_ */

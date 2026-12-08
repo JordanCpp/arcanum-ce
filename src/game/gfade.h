@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_GFADE_H_
-#define ARCANUM_GAME_GFADE_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -19,4 +18,3 @@ void gfade_resize(GameResizeInfo* resize_info);
 void gfade_run(FadeData* fade_data);
 bool gfade_timeevent_process(TimeEvent* timeevent);
 
-#endif /* ARCANUM_GAME_GFADE_H_ */

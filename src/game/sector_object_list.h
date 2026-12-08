@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_OBJECT_LIST_H_
-#define ARCANUM_GAME_SECTOR_OBJECT_LIST_H_
+#pragma once
 
 #include "game/object_node.h"
 
@@ -26,4 +25,3 @@ void objlist_fold(SectorObjectList* list, int64_t location, int a4);
 void sub_4F2230(int64_t obj, int* a2, int* a3);
 void objlist_notify_sector_changed(int64_t sec, int64_t pc_obj);
 
-#endif /* ARCANUM_GAME_SECTOR_OBJECT_LIST_H_ */

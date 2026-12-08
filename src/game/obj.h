@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJ_H_
-#define ARCANUM_GAME_OBJ_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj_flags.h"
@@ -465,4 +464,3 @@ static inline bool inventory_fields_from_obj_type(int type, int* inventory_num_f
     return false;
 }
 
-#endif /* ARCANUM_GAME_OBJ_H_ */

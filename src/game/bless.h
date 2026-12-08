@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_BLESS_H_
-#define ARCANUM_GAME_BLESS_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -20,4 +19,3 @@ void bless_add(int64_t obj, int bless);
 int bless_get_effect(int bless);
 void bless_remove(int64_t obj, int bless);
 
-#endif /* ARCANUM_GAME_BLESS_H_ */

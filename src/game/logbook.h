@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_LOGBOOK_H_
-#define ARCANUM_GAME_LOGBOOK_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -33,4 +32,3 @@ void logbook_add_injury(int64_t pc_obj, int64_t inflicted_by_obj, int injury);
 int logbook_find_first_injury(int64_t obj, int* desc_ptr, int* injury_ptr);
 int logbook_find_next_injury(int64_t obj, int idx, int* desc_ptr, int* injury_ptr);
 
-#endif /* ARCANUM_GAME_LOGBOOK_H_ */

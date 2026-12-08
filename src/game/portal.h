@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_PORTAL_H_
-#define ARCANUM_GAME_PORTAL_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -10,4 +9,3 @@ void portal_toggle(int64_t portal_obj);
 bool portal_open(int64_t portal_obj);
 bool portal_close(int64_t portal_obj);
 
-#endif /* ARCANUM_GAME_PORTAL_H_ */

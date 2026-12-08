@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_ANIM_H_
-#define ARCANUM_GAME_ANIM_H_
+#pragma once
 
 #include "game/anim_private.h"
 #include "game/combat.h"
@@ -149,4 +148,3 @@ bool anim_play_weapon_fx(CombatContext* combat, int64_t source_obj, int64_t targ
 void sub_437980(void);
 bool sub_437CF0(int a1, int a2, int a3);
 
-#endif /* ARCANUM_GAME_ANIM_H_ */

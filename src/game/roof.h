@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_ROOF_H_
-#define ARCANUM_GAME_ROOF_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -22,4 +21,3 @@ bool roof_is_covered_loc(int64_t loc, bool check_faded);
 void roof_blit_flags_set(unsigned int flags);
 unsigned int roof_blit_flags_get(void);
 
-#endif /* ARCANUM_GAME_ROOF_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_INVEN_UI_H_
-#define ARCANUM_UI_INVEN_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/mp_utils.h"
@@ -41,4 +40,3 @@ void sub_578B80(int a1);
 bool sub_578EA0(Packet81* pkt);
 int64_t sub_579760(void);
 
-#endif /* ARCANUM_UI_INVEN_UI_H_ */

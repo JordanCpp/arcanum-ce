@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_CI_H_
-#define ARCANUM_GAME_CI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -11,4 +10,3 @@ int sub_4BB900(void);
 void sub_4BB910(void);
 void ci_redraw(void);
 
-#endif /* ARCANUM_GAME_CI_H_ */

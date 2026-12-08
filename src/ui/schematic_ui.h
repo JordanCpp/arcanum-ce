@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_SCHEMATIC_UI_H_
-#define ARCANUM_UI_SCHEMATIC_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/schematic.h"
@@ -16,4 +15,3 @@ char* schematic_ui_product_name(int schematic);
 char* schematic_ui_learned_schematic_product_name(int tech, int degree);
 void schematic_ui_learned_schematic_component_names(int tech, int degree, char* item1, char* item2);
 
-#endif /* ARCANUM_UI_SCHEMATIC_UI_H_ */

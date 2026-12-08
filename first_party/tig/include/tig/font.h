@@ -1,5 +1,4 @@
-#ifndef TIG_FONT_H_
-#define TIG_FONT_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -40,4 +39,3 @@ void tig_font_measure(TigFont* font);
 int tig_font_write(TigVideoBuffer* video_buffer, const char* str, const TigRect* rect, TigRect* dirty_rect);
 
 
-#endif /* TIG_FONT_H_ */

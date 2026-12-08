@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MP_UTILS_H_
-#define ARCANUM_GAME_MP_UTILS_H_
+#pragma once
 
 #include "game/anim_private.h"
 #include "game/broadcast.h"
@@ -695,4 +694,3 @@ void mp_gsound_play_scheme(int music_scheme_idx, int ambient_scheme_idx);
 void sub_4F0640(int64_t obj, ObjectID* oid_ptr);
 void sub_4F0690(ObjectID oid, int64_t* obj_ptr);
 
-#endif /* ARCANUM_GAME_MP_UTILS_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_LIGHT_H_
-#define ARCANUM_GAME_LIGHT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -92,4 +91,3 @@ bool light_read(TigFile* stream, Light** light_ptr);
 bool light_write(TigFile* stream, Light* light);
 void light_invalidate_rect(TigRect* rect, bool invalidate_objects);
 
-#endif /* ARCANUM_GAME_LIGHT_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_DIALOG_UI_H_
-#define ARCANUM_UI_DIALOG_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/dialog.h"
@@ -17,4 +16,3 @@ void sub_5681C0(int64_t pc_obj, int64_t npc_obj);
 void dialog_ui_float_line(int64_t npc_obj, int64_t pc_obj, const char* str, int speech_id);
 void dialog_ui_notify_object_destroyed(int64_t obj);
 
-#endif /* ARCANUM_UI_DIALOG_UI_H_ */

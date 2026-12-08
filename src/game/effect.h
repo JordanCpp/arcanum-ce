@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_EFFECT_H_
-#define ARCANUM_GAME_EFFECT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -54,4 +53,3 @@ int effect_adjust_crit_fail_effect(int64_t obj, int value);
 int effect_adjust_xp_gain(int64_t obj, int value);
 void effect_debug_obj(int64_t obj);
 
-#endif /* ARCANUM_GAME_EFFECT_H_ */

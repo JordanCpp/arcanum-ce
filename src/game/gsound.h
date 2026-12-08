@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_GSOUND_H_
-#define ARCANUM_GAME_GSOUND_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -31,4 +30,3 @@ void gsound_unlock(void);
 void gsound_listener_set(int64_t location);
 void gsound_move(tig_sound_handle_t sound_handle, int64_t location);
 
-#endif /* ARCANUM_GAME_GSOUND_H_ */

@@ -1,5 +1,4 @@
-#ifndef TIG_FIND_FILE_H_
-#define TIG_FIND_FILE_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -15,4 +14,3 @@ bool tig_find_next_file(TigFindFileData* find_file_data);
 bool tig_find_close(TigFindFileData* find_file_data);
 
 
-#endif /* TIG_FIND_FILE_H_ */

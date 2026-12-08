@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_FATE_UI_H_
-#define ARCANUM_UI_FATE_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -9,4 +8,3 @@ void fate_ui_exit(void);
 void fate_ui_toggle(int64_t obj);
 void fate_ui_close(void);
 
-#endif /* ARCANUM_UI_FATE_UI_H_ */

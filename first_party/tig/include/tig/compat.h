@@ -1,5 +1,4 @@
-#ifndef TIG_COMPAT_H_
-#define TIG_COMPAT_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -26,4 +25,3 @@ void compat_splitpath(const char* path, char* drive, char* dir, char* fname, cha
 void compat_makepath(char* path, const char* drive, const char* dir, const char* fname, const char* ext);
 
 
-#endif /* TIG_COMPAT_H_ */

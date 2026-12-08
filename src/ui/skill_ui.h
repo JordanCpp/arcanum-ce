@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_SKILL_UI_H_
-#define ARCANUM_UI_SKILL_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/target.h"
@@ -23,4 +22,3 @@ void skill_ui_set_training(int64_t obj, int skill, int training);
 void skill_ui_inc_skill(int64_t obj, int skill);
 void skill_ui_dec_skill(int64_t obj, int skill);
 
-#endif /* ARCANUM_UI_SKILL_UI_H_ */

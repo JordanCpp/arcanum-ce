@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MES_H_
-#define ARCANUM_GAME_MES_H_
+#pragma once
 
 #include <stdbool.h>
 
@@ -26,4 +25,3 @@ int mes_num_entries(mes_file_handle_t mes_file_handle);
 void mes_merge(mes_file_handle_t dst, mes_file_handle_t src);
 void mes_stats(void);
 
-#endif /* ARCANUM_GAME_MES_H_ */

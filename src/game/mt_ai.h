@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MT_AI_H_
-#define ARCANUM_GAME_MT_AI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -48,4 +47,3 @@ void mt_ai_destroy(MagicTechAi* magictech_ai);
 void mt_ai_notify_inventory_changed(int64_t obj);
 void mt_ai_notify_item_exhausted(int64_t obj, int64_t item_obj);
 
-#endif /* ARCANUM_GAME_MT_AI_H_ */

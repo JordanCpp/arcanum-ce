@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_TEXTEDIT_UI_H_
-#define ARCANUM_UI_TEXTEDIT_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -33,4 +32,3 @@ void textedit_ui_restore(void);
 void textedit_ui_submit(void);
 int textedit_ui_pos_get(void);
 
-#endif /* ARCANUM_UI_TEXTEDIT_UI_H_ */

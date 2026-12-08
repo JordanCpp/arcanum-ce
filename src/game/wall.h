@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_WALL_H_
-#define ARCANUM_GAME_WALL_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -12,4 +11,3 @@ void wall_draw(GameDrawInfo* draw_info);
 void sub_4E1490(int64_t a1, int64_t a2);
 void wall_delete(int64_t obj, bool a2);
 
-#endif /* ARCANUM_GAME_WALL_H_ */

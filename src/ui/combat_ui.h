@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_COMBAT_UI_H_
-#define ARCANUM_UI_COMBAT_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -9,4 +8,3 @@ void combat_ui_reset(void);
 void combat_ui_resize(GameResizeInfo* resize_info);
 void combat_ui_refresh(void);
 
-#endif /* ARCANUM_UI_COMBAT_UI_H_ */

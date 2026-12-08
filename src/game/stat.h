@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_STAT_H_
-#define ARCANUM_GAME_STAT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -78,4 +77,3 @@ int stat_level_max(int64_t obj, int stat);
 bool stat_level_set(int64_t obj, int stat, int value);
 bool stat_poison_timeevent_process(TimeEvent* timeevent);
 
-#endif /* ARCANUM_GAME_STAT_H_ */

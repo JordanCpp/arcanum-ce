@@ -1,5 +1,4 @@
-#ifndef TIG_MEMORY_H_
-#define TIG_MEMORY_H_
+#pragma once
 
 #include <stdlib.h>
 
@@ -66,4 +65,3 @@ bool tig_memory_validate_memory_leaks(void);
 #endif
 
 
-#endif /* TIG_MEMORY_H_ */

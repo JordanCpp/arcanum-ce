@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SFX_H_
-#define ARCANUM_GAME_SFX_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -48,4 +47,3 @@ int sfx_container_sound(int64_t obj, ContainerSoundType type);
 int sfx_portal_sound(int64_t obj, PortalSoundType type);
 int sfx_misc_sound(int64_t obj, MiscSoundType type);
 
-#endif /* ARCANUM_GAME_SFX_H_ */

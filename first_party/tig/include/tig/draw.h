@@ -1,5 +1,4 @@
-#ifndef TIG_DRAW_H_
-#define TIG_DRAW_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -41,4 +40,3 @@ void tig_draw_set_line_style(TigDrawLineStyleInfo* style_info);
 void tig_draw_get_line_style(TigDrawLineStyleInfo* style_info);
 
 
-#endif /* TIG_DRAW_H_ */

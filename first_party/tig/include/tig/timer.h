@@ -1,5 +1,4 @@
-#ifndef TIG_TIMER_H_
-#define TIG_TIMER_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -41,4 +40,3 @@ tig_duration_t tig_timer_elapsed(tig_timestamp_t start);
 tig_duration_t tig_timer_between(tig_timestamp_t start, tig_timestamp_t end);
 
 
-#endif /* TIG_TIMER_H_ */

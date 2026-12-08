@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SCRIPT_NAME_H_
-#define ARCANUM_GAME_SCRIPT_NAME_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -10,4 +9,3 @@ void script_name_mod_unload(void);
 bool script_name_build_scr_name(int num, char* buffer, size_t maxlen);
 bool script_name_build_dlg_name(int num, char* buffer, size_t maxlen);
 
-#endif /* ARCANUM_GAME_SCRIPT_NAME_H_ */

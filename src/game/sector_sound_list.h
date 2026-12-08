@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SOUND_LIST_H_
-#define ARCANUM_GAME_SOUND_LIST_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -21,4 +20,3 @@ bool sector_sound_list_is_modified(SectorSoundList* list);
 bool sector_sound_list_load_with_dif(SectorSoundList* list, TigFile* stream);
 bool sector_sound_list_save_with_dif(SectorSoundList* list, TigFile* stream);
 
-#endif /* ARCANUM_GAME_SOUND_LIST_H_ */

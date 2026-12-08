@@ -1,5 +1,4 @@
-#ifndef TIG_VIDEO_H_
-#define TIG_VIDEO_H_
+#pragma once
 
 #include "tig/color.h"
 #include "tig/rect.h"
@@ -137,4 +136,3 @@ int tig_video_buffer_save_to_bmp(TigVideoBufferSaveToBmpInfo* save_info);
 int tig_video_buffer_load_from_bmp(const char* filename, TigVideoBuffer** video_buffer_ptr, unsigned int flags);
 
 
-#endif /* TIG_VIDEO_H_ */

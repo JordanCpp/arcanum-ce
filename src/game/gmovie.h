@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_GMOVIE_H_
-#define ARCANUM_GAME_GMOVIE_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -16,4 +15,3 @@ void gmovie_mod_unload(void);
 void gmovie_play(int movie, GameMovieFlags flags, int sound_track);
 void gmovie_play_path(const char* path, GameMovieFlags flags, int sound_track);
 
-#endif /* ARCANUM_GAME_GMOVIE_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_GAMEINIT_H_
-#define ARCANUM_GAME_GAMEINIT_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -9,4 +8,3 @@ void gameinit_exit(void);
 bool gameinit_mod_load(void);
 void gameinit_mod_unload(void);
 
-#endif /* ARCANUM_GAME_GAMEINIT_H_ */

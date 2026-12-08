@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJECT_NODE_H_
-#define ARCANUM_GAME_OBJECT_NODE_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -13,4 +12,3 @@ void object_node_exit(void);
 ObjectNode* object_node_create(void);
 void object_node_destroy(ObjectNode* node);
 
-#endif /* ARCANUM_GAME_OBJECT_NODE_H_ */

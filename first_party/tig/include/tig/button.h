@@ -1,5 +1,4 @@
-#ifndef TIG_BUTTON_H_
-#define TIG_BUTTON_H_
+#pragma once
 
 #include "tig/message.h"
 #include "tig/types.h"
@@ -56,4 +55,3 @@ int tig_button_hide_force(tig_button_handle_t button_handle);
 void tig_button_set_art(tig_button_handle_t button_handle, tig_art_id_t art_id);
 
 
-#endif /* TIG_BUTTON_H_ */

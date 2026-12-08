@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_OBJ_PRIVATE_H_
-#define ARCANUM_GAME_OBJ_PRIVATE_H_
+#pragma once
 
 #include "game/obj.h"
 #include "game/obj_id.h"
@@ -82,4 +81,3 @@ void bitset_write_mem(int id, uint8_t* data);
 void bitset_read_mem(int* id, uint8_t** data);
 int bitset_count_bits(int value, int n);
 
-#endif /* ARCANUM_GAME_OBJ_PRIVATE_H_ */

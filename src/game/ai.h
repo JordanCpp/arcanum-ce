@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_AI_H_
-#define ARCANUM_GAME_AI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/object.h"
@@ -172,4 +171,3 @@ int ai_max_dialog_distance(int64_t obj);
 void ai_target_lock(int64_t obj, int64_t tgt);
 void ai_target_unlock(int64_t obj);
 
-#endif /* ARCANUM_GAME_AI_H_ */

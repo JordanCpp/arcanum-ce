@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_FATE_H_
-#define ARCANUM_GAME_FATE_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -27,4 +26,3 @@ bool fate_deactivate(int64_t obj, int fate);
 bool fate_resolve(int64_t obj, int fate);
 void fate_set_callback(FateCallback cb);
 
-#endif /* ARCANUM_GAME_FATE_H_ */

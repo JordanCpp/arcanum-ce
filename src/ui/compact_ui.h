@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_COMPACT_UI_H_
-#define ARCANUM_UI_COMPACT_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -14,4 +13,3 @@ void compact_ui_message_window_box(void);
 void compact_ui_message_window_hide(void);
 void compact_ui_message_window_release(void);
 
-#endif /* ARCANUM_UI_COMPACT_UI_H_ */

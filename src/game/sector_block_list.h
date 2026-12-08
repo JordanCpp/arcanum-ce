@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_BLOCK_LIST_H_
-#define ARCANUM_GAME_SECTOR_BLOCK_LIST_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -25,4 +24,3 @@ void sub_4F8340(void);
 SectorBlockListNode* sector_block_list_node_create(void);
 void sector_block_list_node_destroy(SectorBlockListNode* node);
 
-#endif /* ARCANUM_GAME_SECTOR_BLOCK_LIST_H_ */

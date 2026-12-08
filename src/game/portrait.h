@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_PORTRAIT_H_
-#define ARCANUM_GAME_PORTRAIT_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -15,4 +14,3 @@ bool portrait_find_last(int64_t obj, int* portrait_ptr);
 bool portrait_find_prev(int64_t obj, int* portrait_ptr);
 int portrait_get(int64_t obj);
 
-#endif /* ARCANUM_GAME_PORTRAIT_H_ */

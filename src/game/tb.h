@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TB_H_
-#define ARCANUM_GAME_TB_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -29,4 +28,3 @@ void tb_notify_moved(int64_t obj, int64_t loc, int offset_x, int offset_y);
 void tb_remove(int64_t obj);
 void tb_clear(void);
 
-#endif /* ARCANUM_GAME_TB_H_ */

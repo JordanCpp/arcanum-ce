@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TOWNMAP_H_
-#define ARCANUM_GAME_TOWNMAP_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -38,4 +37,3 @@ bool townmap_set_known(int map, bool known);
 bool townmap_tile_blit_info(int map, int index, TigVideoBufferBlitInfo* vb_blit_info);
 bool townmap_is_waitable(int map);
 
-#endif /* ARCANUM_GAME_TOWNMAP_H_ */

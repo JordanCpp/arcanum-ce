@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_TILE_LIST_H_
-#define ARCANUM_GAME_SECTOR_TILE_LIST_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -18,4 +17,3 @@ bool sector_tile_list_load_with_dif(SectorTileList* list, TigFile* stream);
 bool sector_tile_list_save_with_dif(SectorTileList* list, TigFile* stream);
 void sector_list_tile_precache_art(SectorTileList* list);
 
-#endif /* ARCANUM_GAME_SECTOR_TILE_LIST_H_ */

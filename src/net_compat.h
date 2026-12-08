@@ -1,5 +1,4 @@
-#ifndef ARCANUM_NET_COMPAT_H_
-#define ARCANUM_NET_COMPAT_H_
+#pragma once
 
 // NOTE: This is a temporary compatibility layer. It's needed for the codebase
 // to remain compilable without requiring too much time to hunt for remnants of
@@ -43,5 +42,3 @@
 #define sub_52A530() 0
 #define sub_52A900() 0
 #define tig_net_client_info_get_name(a) 0
-
-#endif /* ARCANUM_NET_COMPAT_H_ */

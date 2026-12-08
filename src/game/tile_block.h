@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TILE_BLOCK_H_
-#define ARCANUM_GAME_TILE_BLOCK_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -14,4 +13,3 @@ bool tileblock_is_tile_blocked(int64_t loc);
 void tileblock_set_tile_blocked(int64_t loc, bool blocked);
 void tileblock_get_rect(int64_t loc, TigRect* rect);
 
-#endif /* ARCANUM_GAME_TILE_BLOCK_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_SPELL_UI_H_
-#define ARCANUM_UI_SPELL_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/target.h"
@@ -31,4 +30,3 @@ bool spell_ui_maintain_has(int slot);
 void spell_ui_add(int64_t obj, int spell);
 void spell_ui_remove(int64_t obj, int spell);
 
-#endif /* ARCANUM_UI_SPELL_UI_H_ */

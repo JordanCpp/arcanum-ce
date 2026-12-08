@@ -1,5 +1,4 @@
-#ifndef TIG_IDXTABLE_H_
-#define TIG_IDXTABLE_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -45,4 +44,3 @@ void tig_idxtable_remove(TigIdxTable* idxtable, int key);
 int tig_idxtable_count(TigIdxTable* idxtable);
 
 
-#endif /* TIG_IDXTABLE_H_ */

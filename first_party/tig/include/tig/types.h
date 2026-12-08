@@ -1,5 +1,4 @@
-#ifndef TIG_TYPES_H_
-#define TIG_TYPES_H_
+#pragma once
 
 #include <assert.h>
 #include <stdbool.h>
@@ -124,4 +123,3 @@ typedef struct TigInitInfo {
 } TigInitInfo;
 
 
-#endif /* TIG_TYPES_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_ANIM_PRIVATE_H_
-#define ARCANUM_GAME_ANIM_PRIVATE_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/object.h"
@@ -292,4 +291,3 @@ void sub_44EBF0(AnimRunInfo* run_info);
 void anim_run_index_debug(int index);
 void anim_stats(void);
 
-#endif /* ARCANUM_GAME_ANIM_PRIVATE_H_ */

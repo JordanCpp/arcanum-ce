@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_WRITTEN_UI_H_
-#define ARCANUM_UI_WRITTEN_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/written.h"
@@ -11,4 +10,3 @@ void written_ui_start_type(WrittenType written_type, int num);
 void written_ui_close(void);
 void written_ui_newspaper_headline(int num, char* str);
 
-#endif /* ARCANUM_UI_WRITTEN_UI_H_ */

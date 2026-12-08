@@ -1,5 +1,4 @@
-#ifndef TIG_PALETTE_H_
-#define TIG_PALETTE_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -64,4 +63,3 @@ void tig_palette_modify(const TigPaletteModifyInfo* modify_info);
 size_t tig_palette_system_memory_size(void);
 
 
-#endif /* TIG_PALETTE_H_ */

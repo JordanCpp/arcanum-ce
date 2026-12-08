@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_ANIMFX_H_
-#define ARCANUM_GAME_ANIMFX_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -95,4 +94,3 @@ AnimFxList* animfx_list_get(int index);
 void animfx_list_exit(AnimFxList* list);
 bool animfx_id_get(AnimFxList* list, int index, AnimFxListEntry** entry);
 
-#endif /* ARCANUM_GAME_ANIMFX_H_ */

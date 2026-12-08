@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_INVENSOURCE_H_
-#define ARCANUM_GAME_INVENSOURCE_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -20,4 +19,3 @@ bool invensource_init(GameInitInfo* init_info);
 void invensource_exit(void);
 void invensource_get_id_list(int id, InvenSourceSet* set);
 
-#endif /* ARCANUM_GAME_INVENSOURCE_H_ */

@@ -1,5 +1,4 @@
-#ifndef TIG_GUID_H_
-#define TIG_GUID_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -17,4 +16,3 @@ void tig_guid_create(TigGuid* guid);
 bool tig_guid_is_equal(const TigGuid* a, const TigGuid* b);
 
 
-#endif /* TIG_GUID_H_ */

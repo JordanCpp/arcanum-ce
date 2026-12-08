@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MT_ITEM_H_
-#define ARCANUM_GAME_MT_ITEM_H_
+#pragma once
 
 #include "game/combat.h"
 #include "game/context.h"
@@ -68,4 +67,3 @@ void mt_item_notify_unwear(int64_t item_obj, int64_t parent_obj);
 void mt_item_notify_drop(int64_t item_obj, int64_t parent_obj);
 bool mt_item_valid_ai_action(int64_t item_obj);
 
-#endif /* ARCANUM_GAME_MT_ITEM_H_ */

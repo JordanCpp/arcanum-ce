@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SECTOR_H_
-#define ARCANUM_GAME_SECTOR_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/sector_block_list.h"
@@ -85,4 +84,3 @@ bool sector_history_load(GameLoadInfo* load_info);
 #define SECTOR_Y(a) (((a) >> 26) & 0x3FFFFFF)
 #define SECTOR_MAKE(a, b) ((a) | ((b) << 26))
 
-#endif /* ARCANUM_GAME_SECTOR_H_ */

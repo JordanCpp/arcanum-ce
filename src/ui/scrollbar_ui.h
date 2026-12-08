@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_SCROLLBAR_UI_H_
-#define ARCANUM_UI_SCROLLBAR_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -76,4 +75,3 @@ void scrollbar_ui_control_set(ScrollbarId id, int type, int value);
 void scrollbar_ui_begin_ignore_events(void);
 void scrollbar_ui_end_ignore_events(void);
 
-#endif /* ARCANUM_UI_SCROLLBAR_UI_H_ */

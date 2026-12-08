@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TIMEEVENT_H_
-#define ARCANUM_GAME_TIMEEVENT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/location.h"
@@ -169,4 +168,3 @@ void sub_45C580(void);
 void timeevent_notify_pc_teleported(int map);
 void timeevent_debug_lists(void);
 
-#endif /* ARCANUM_GAME_TIMEEVENT_H_ */

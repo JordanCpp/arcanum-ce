@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_TYPES_H_
-#define ARCANUM_UI_TYPES_H_
+#pragma once
 
 #include <tig/tig.h>
 
@@ -84,4 +83,3 @@ typedef struct Hotkey {
     /* 0048 */ UiButtonInfo info;
 } Hotkey;
 
-#endif /* ARCANUM_UI_TYPES_H_ */

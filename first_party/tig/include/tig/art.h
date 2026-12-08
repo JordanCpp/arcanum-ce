@@ -1,5 +1,4 @@
-#ifndef TIG_ART_H_
-#define TIG_ART_H_
+#pragma once
 
 #include "tig/color.h"
 #include "tig/types.h"
@@ -527,4 +526,3 @@ void tig_art_cache_set_video_memory_fullness(int fullness);
 tig_art_id_t tig_art_id_reset(tig_art_id_t art_id);
 
 
-#endif /* TIG_ART_H_ */

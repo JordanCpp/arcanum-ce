@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MAP_H_
-#define ARCANUM_GAME_MAP_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -48,4 +47,3 @@ bool map_list_info_set(int index, const char* name, int64_t x, int64_t y, bool i
 bool map_list_info_add(const char* name, int64_t x, int64_t y, bool is_start_map);
 bool map_list_info_add_internal(const char* name, int64_t x, int64_t y, bool is_start_map);
 
-#endif /* ARCANUM_GAME_MAP_H_ */

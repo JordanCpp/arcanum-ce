@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_PROTO_H_
-#define ARCANUM_GAME_PROTO_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -11,4 +10,3 @@ int64_t sub_4685A0(int a1);
 bool proto_is_valid(int description);
 int sub_49B290(int64_t obj);
 
-#endif /* ARCANUM_GAME_PROTO_H_ */

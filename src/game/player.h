@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_PLAYER_H_
-#define ARCANUM_GAME_PLAYER_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -31,4 +30,3 @@ bool sub_40DAF0(int64_t obj);
 void player_create_info_init(PlayerCreateInfo* player_create_info);
 bool player_obj_create_player(PlayerCreateInfo* player_create_info);
 
-#endif /* ARCANUM_GAME_PLAYER_H_ */

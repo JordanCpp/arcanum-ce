@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_MAINMENU_UI_H_
-#define ARCANUM_UI_MAINMENU_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/mes.h"
@@ -103,4 +102,3 @@ void sub_549A50(void);
 int sub_549A60(void);
 void sub_549A70(void);
 
-#endif /* ARCANUM_UI_MAINMENU_UI_H_ */

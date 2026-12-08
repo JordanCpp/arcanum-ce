@@ -1,5 +1,4 @@
-#ifndef TIG_DATABASE_H_
-#define TIG_DATABASE_H_
+#pragma once
 
 #include "tig/guid.h"
 #include "tig/types.h"
@@ -81,4 +80,3 @@ int tig_database_feof(TigDatabaseFileHandle* stream);
 int tig_database_ferror(TigDatabaseFileHandle* stream);
 
 
-#endif /* TIG_DATABASE_H_ */

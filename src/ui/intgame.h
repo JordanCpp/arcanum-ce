@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_INTGAME_H_
-#define ARCANUM_UI_INTGAME_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/mes.h"
@@ -164,4 +163,3 @@ int sub_557CF0(void);
 void intgame_hide(void);
 void intgame_show(void);
 
-#endif /* ARCANUM_UI_INTGAME_H_ */

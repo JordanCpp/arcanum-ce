@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_UI_H_
-#define ARCANUM_GAME_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/schematic.h"
@@ -312,4 +311,3 @@ void ui_mp_charedit_cache_traits(int player);
 void ui_mp_charedit_trait_inc(int player, int trait, int param);
 void ui_mp_charedit_trait_dec(int player, int trait, int param);
 
-#endif /* ARCANUM_GAME_UI_H_ */

@@ -1,5 +1,4 @@
-#ifndef TIG_RECT_H_
-#define TIG_RECT_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -102,4 +101,3 @@ int tig_line_intersection(const TigRect* rect, TigLine* line);
 int tig_line_bounding_box(const TigLine* line, TigRect* rect);
 
 
-#endif /* TIG_RECT_H_ */

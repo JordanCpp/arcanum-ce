@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_SCRIPT_H_
-#define ARCANUM_GAME_SCRIPT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -394,4 +393,3 @@ static inline bool sfo_is_any(uint8_t type)
         || type == SFO_ANY_ITEM_IN_VICINITY;
 }
 
-#endif /* ARCANUM_GAME_SCRIPT_H_ */

@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_TELEPORT_H_
-#define ARCANUM_GAME_TELEPORT_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/gfade.h"
@@ -38,4 +37,3 @@ bool teleport_do(TeleportData* teleport_data);
 bool teleport_is_teleporting(void);
 bool teleport_is_teleporting_obj(int64_t obj);
 
-#endif /* ARCANUM_GAME_TELEPORT_H_ */

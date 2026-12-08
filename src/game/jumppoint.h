@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_JUMPPOINT_H_
-#define ARCANUM_GAME_JUMPPOINT_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -33,4 +32,3 @@ bool jumppoint_remove(int64_t loc);
 bool jumppoint_move(int64_t from, int64_t to);
 bool jumppoint_is_empty(void);
 
-#endif /* ARCANUM_GAME_JUMPPOINT_H_ */

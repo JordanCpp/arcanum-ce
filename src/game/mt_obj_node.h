@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_MT_OBJ_NODE_H_
-#define ARCANUM_GAME_MT_OBJ_NODE_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/object.h"
@@ -25,4 +24,3 @@ bool mt_obj_node_load_list(MagicTechObjectNode** head_ptr, TigFile* stream);
 bool mt_obj_node_save_detached(MagicTechObjectNode* node, TigFile* stream);
 bool mt_obj_node_load_detached(MagicTechObjectNode* node, TigFile* stream);
 
-#endif /* ARCANUM_GAME_MT_OBJ_NODE_H_ */

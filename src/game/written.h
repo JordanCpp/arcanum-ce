@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_WRITTEN_H_
-#define ARCANUM_GAME_WRITTEN_H_
+#pragma once
 
 // NOTE: Originally `Written_Type` in `Item.h` (as noted in
 // `oemes/written.mes`).
@@ -14,4 +13,3 @@ typedef enum WrittenType {
     WRITTEN_TYPE_COUNT,
 } WrittenType;
 
-#endif /* ARCANUM_GAME_WRITTEN_H_ */

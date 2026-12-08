@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_CRITICALS_H_
-#define ARCANUM_GAME_CRITICALS_H_
+#pragma once
 
 /**
  * Defines the types of critical hits for weapons.
@@ -54,4 +53,3 @@ typedef enum CritBodyType {
     CRIT_BODY_TYPE_COUNT,
 } CritBodyType;
 
-#endif /* ARCANUM_GAME_CRITICALS_H_ */

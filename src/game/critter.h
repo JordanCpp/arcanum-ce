@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_CRITTER_H_
-#define ARCANUM_GAME_CRITTER_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/timeevent.h"
@@ -110,4 +109,3 @@ bool critter_has_dark_sight(int64_t obj);
 bool critter_is_dumb(int64_t obj);
 void critter_debug_obj(int64_t obj);
 
-#endif /* ARCANUM_GAME_CRITTER_H_ */

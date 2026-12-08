@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_CURSE_H_
-#define ARCANUM_GAME_CURSE_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -20,4 +19,3 @@ void curse_add(int64_t obj, int curse);
 int curse_get_effect(int curse);
 void curse_remove(int64_t obj, int curse);
 
-#endif /* ARCANUM_GAME_CURSE_H_ */

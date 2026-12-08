@@ -1,5 +1,4 @@
-#ifndef TIG_DEBUG_H_
-#define TIG_DEBUG_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -10,4 +9,3 @@ void tig_debug_printf(const char* format, ...);
 void tig_debug_println(const char* string);
 
 
-#endif /* TIG_DEBUG_H_ */

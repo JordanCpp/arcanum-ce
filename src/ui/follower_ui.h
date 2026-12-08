@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_FOLLOWER_UI_H_
-#define ARCANUM_UI_FOLLOWER_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/target.h"
@@ -18,4 +17,3 @@ void follower_ui_refresh(void);
 void follower_ui_hide(void);
 void follower_ui_show(void);
 
-#endif /* ARCANUM_UI_FOLLOWER_UI_H_ */

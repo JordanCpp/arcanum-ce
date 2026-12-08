@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_LIGHT_SCHEME_H_
-#define ARCANUM_GAME_LIGHT_SCHEME_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -25,4 +24,3 @@ bool light_scheme_set_hour(int hour);
 int light_scheme_get_hour(void);
 int light_scheme_is_changing(void);
 
-#endif /* ARCANUM_GAME_LIGHT_SCHEME_H_ */

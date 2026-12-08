@@ -1,5 +1,4 @@
-#ifndef TIG_SOUND_H_
-#define TIG_SOUND_H_
+#pragma once
 
 #include "tig/types.h"
 
@@ -177,4 +176,3 @@ void tig_sound_quick_play(int id);
 void tig_sound_set_active(bool is_active);
 
 
-#endif /* TIG_SOUND_H_ */

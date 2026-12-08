@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_LOGBOOK_UI_H_
-#define ARCANUM_UI_LOGBOOK_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -11,4 +10,3 @@ void logbook_ui_close(void);
 bool logbook_ui_is_created(void);
 void logbook_ui_check(void);
 
-#endif /* ARCANUM_UI_LOGBOOK_UI_H_ */

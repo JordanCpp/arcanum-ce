@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_BACKGROUND_H_
-#define ARCANUM_GAME_BACKGROUND_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -37,4 +36,3 @@ void background_educate_followers(int64_t obj);
 int background_adjust_money(int amount, int background);
 bool background_get_items(char* dest, size_t size, int background);
 
-#endif /* ARCANUM_GAME_BACKGROUND_H_ */

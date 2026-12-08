@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_BROADCAST_UI_H_
-#define ARCANUM_UI_BROADCAST_UI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -9,4 +8,3 @@ void broadcast_ui_reset(void);
 void broadcast_ui_open(void);
 void broadcast_ui_close(void);
 
-#endif /* ARCANUM_UI_BROADCAST_UI_H_ */

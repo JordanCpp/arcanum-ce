@@ -1,5 +1,4 @@
-#ifndef ARCANUM_UI_HOTKEY_UI_H_
-#define ARCANUM_UI_HOTKEY_UI_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/obj.h"
@@ -37,4 +36,3 @@ bool sub_57F260(void);
 void hotkey_ui_notify_spell_removed(int spell);
 void intgame_hotkeys_recover(void);
 
-#endif /* ARCANUM_UI_HOTKEY_UI_H_ */

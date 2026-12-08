@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_LI_H_
-#define ARCANUM_GAME_LI_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -12,4 +11,3 @@ int sub_4BBC20(void);
 void li_update(void);
 void li_redraw(void);
 
-#endif /* ARCANUM_GAME_LI_H_ */

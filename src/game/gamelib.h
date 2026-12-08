@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_GAMELIB_H_
-#define ARCANUM_GAME_GAMELIB_H_
+#pragma once
 
 #include "game/context.h"
 #include "game/settings.h"
@@ -127,4 +126,3 @@ bool gamelib_copy_version(char* long_version, char* short_version, char* locale)
 void gamelib_patch_lvl_set(const char* patch_lvl);
 const char* gamelib_get_locale(void);
 
-#endif /* ARCANUM_GAME_GAMELIB_H_ */

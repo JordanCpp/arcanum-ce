@@ -1,5 +1,4 @@
-#ifndef ARCANUM_GAME_HRP_H_
-#define ARCANUM_GAME_HRP_H_
+#pragma once
 
 #include "game/context.h"
 
@@ -19,4 +18,3 @@ void hrp_center(int* x, int* y);
 int hrp_iso_window_width_get(void);
 int hrp_iso_window_height_get(void);
 
-#endif /* ARCANUM_GAME_HRP_H_ */

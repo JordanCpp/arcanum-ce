@@ -1,5 +1,4 @@
-#ifndef TIG_MOUSE_H_
-#define TIG_MOUSE_H_
+#pragma once
 
 #include "tig/rect.h"
 #include "tig/types.h"
@@ -91,4 +90,3 @@ int tig_mouse_cursor_overlay(tig_art_id_t art_id, int x, int y);
 void tig_mouse_wheel(int dx, int dy);
 
 
-#endif /* TIG_MOUSE_H_ */
