@@ -3,7 +3,7 @@
 #include "game/context.h"
 #include "game/sector.h"
 
-typedef enum TerrainType {
+enum TerrainType {
     TERRAIN_TYPE_GREEN_GRASSLANDS,
     TERRAIN_TYPE_SWAMPS,
     TERRAIN_TYPE_WATER,
@@ -24,7 +24,7 @@ typedef enum TerrainType {
     TERRAIN_TYPE_SNOWY_MOUNTAINS,
     TERRAIN_TYPE_TROPICAL_MOUNTAINS,
     TERRAIN_TYPE_COUNT,
-} TerrainType;
+};
 
 #define TERRAIN_TYPE_IS_VALID(t) ((t) >= 0 && (t) < TERRAIN_TYPE_COUNT)
 

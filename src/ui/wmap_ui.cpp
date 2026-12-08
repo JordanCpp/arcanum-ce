@@ -26,14 +26,14 @@
 #include "ui/textedit_ui.h"
 #include "ui/types.h"
 
-typedef enum WmapUiMode {
+enum WmapUiMode {
     WMAP_UI_MODE_WORLD,
     WMAP_UI_MODE_CONTINENT,
     WMAP_UI_MODE_TOWN,
     WMAP_UI_MODE_COUNT,
-} WmapUiMode;
+};
 
-typedef enum WmapNoteType {
+enum WmapNoteType {
     WMAP_NOTE_TYPE_NOTE,
     WMAP_NOTE_TYPE_SKULL,
     WMAP_NOTE_TYPE_CHEST,
@@ -43,15 +43,15 @@ typedef enum WmapNoteType {
     WMAP_NOTE_TYPE_WAYPOINT,
     WMAP_NOTE_TYPE_NEW_LOC,
     WMAP_NOTE_TYPE_COUNT,
-} WmapNoteType;
+};
 
-typedef enum WmapRouteType {
+enum WmapRouteType {
     WMAP_ROUTE_TYPE_WORLD,
     WMAP_ROUTE_TYPE_TOWN,
     WMAP_ROUTE_TYPE_COUNT,
-} WmapRouteType;
+};
 
-typedef enum WmapUiState {
+enum WmapUiState {
     /**
      * The UI is stationary.
      */
@@ -79,7 +79,7 @@ typedef enum WmapUiState {
      * of the map.
      */
     WMAP_UI_STATE_NAVIGATING,
-} WmapUiState;
+};
 
 struct WmapCoords {
     int x;

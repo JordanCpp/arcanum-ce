@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum MagicTechAiAction {
+enum MagicTechAiAction {
     MAGICTECH_AI_ACTION_FLEE,
     MAGICTECH_AI_ACTION_SUMMON,
     MAGICTECH_AI_ACTION_DEFENSIVE,
@@ -14,7 +14,7 @@ typedef enum MagicTechAiAction {
     MAGICTECH_AI_ACTION_FATIGUE_RECOVER,
     MAGICTECH_AI_ACTION_RESURRECT,
     MAGICTECH_AI_ACTION_COUNT,
-} MagicTechAiAction;
+};
 
 struct MagicTechAiActionListEntry {
     /* 0000 */ int spell;

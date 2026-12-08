@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum Fate {
+enum Fate {
     FATE_FULL_HEAL,
     FATE_FORCE_GOOD_REACTION,
     FATE_CRIT_HIT,
@@ -16,7 +16,7 @@ typedef enum Fate {
     FATE_CRIT_SUCCESS_PICK_LOCKS,
     FATE_CRIT_SUCCESS_DISARM_TRAPS,
     FATE_COUNT,
-} Fate;
+};
 
 typedef void (*FateCallback)(int64_t obj, int fate);
 

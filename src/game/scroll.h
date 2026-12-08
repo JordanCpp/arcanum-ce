@@ -3,14 +3,14 @@
 #include "game/context.h"
 #include "game/location.h"
 
-typedef enum ScrollSpeed {
+enum ScrollSpeed {
     SCROLL_SPEED_SLOW,
     SCROLL_SPEED_NORMAL,
     SCROLL_SPEED_FAST,
     SCROLL_SPEED_VERY_FAST,
-} ScrollSpeed;
+};
 
-typedef enum ScrollDirection {
+enum ScrollDirection {
     SCROLL_DIRECTION_UP,
     SCROLL_DIRECTION_UP_RIGHT,
     SCROLL_DIRECTION_RIGHT,
@@ -19,7 +19,7 @@ typedef enum ScrollDirection {
     SCROLL_DIRECTION_DOWN_LEFT,
     SCROLL_DIRECTION_LEFT,
     SCROLL_DIRECTION_UP_LEFT,
-} ScrollDirection;
+};
 
 typedef void (*ScrollFunc)(int direction);
 

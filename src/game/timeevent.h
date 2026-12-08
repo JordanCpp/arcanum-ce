@@ -6,14 +6,14 @@
 
 #define TIME_STR_LENGTH 20
 
-typedef enum TimeType {
+enum TimeType {
     TIME_TYPE_REAL_TIME,
     TIME_TYPE_GAME_TIME,
     TIME_TYPE_ANIMATIONS,
     TIME_TYPE_COUNT,
-} TimeType;
+};
 
-typedef enum TimeEventType {
+enum TimeEventType {
     TIMEEVENT_TYPE_DEBUG,
     TIMEEVENT_TYPE_ANIM,
     TIMEEVENT_TYPE_BKG_ANIM,
@@ -50,15 +50,15 @@ typedef enum TimeEventType {
     TIMEEVENT_TYPE_SCENERY_RESPAWN,
     TIMEEVENT_TYPE_RANDOM_ENCOUNTER,
     TIMEEVENT_TYPE_COUNT,
-} TimeEventType;
+};
 
-typedef enum TimeEventParamType {
+enum TimeEventParamType {
     TIMEEVENT_PARAM_TYPE_INTEGER,
     TIMEEVENT_PARAM_TYPE_OBJECT,
     TIMEEVENT_PARAM_TYPE_LOCATION,
     TIMEEVENT_PARAM_TYPE_FLOAT,
     TIMEEVENT_PARAM_TYPE_COUNT,
-} TimeEventParamType;
+};
 
 // NOTE: The only way to ensure proper alignment in some structs is to denote
 // `DateTime` as 64-bit int. Otherwise things like `QuestInfo` and `RumorInfo`
@@ -68,21 +68,21 @@ typedef enum TimeEventParamType {
 // some code that relies on `DateTime` to be struct and I don't want to break or
 // refactor it. Because of these uncertanities this type is designated as a
 // union.
-typedef union DateTime {
+union DateTime {
     struct {
         unsigned int days;
         unsigned int milliseconds;
     };
     uint64_t value;
-} DateTime;
+};
 
-typedef union TimeEventParam {
+union TimeEventParam {
     int integer_value;
     int64_t object_value;
     int64_t location_value;
     float float_value;
     void* pointer_value;
-} TimeEventParam;
+};
 
 // Max number of params timeevent params.
 #define TIMEEVENT_PARAM_COUNT 4

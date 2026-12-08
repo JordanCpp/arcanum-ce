@@ -10,12 +10,12 @@
 #include "ui/textedit_ui.h"
 #include "ui/wmap_ui.h"
 
-typedef enum ApColor {
+enum ApColor {
     AP_COLOR_GREEN,
     AP_COLOR_ORANGE,
     AP_COLOR_RED,
     AP_COLOR_COUNT,
-} ApColor;
+};
 
 #define THREE 3
 #define TWENTY 20

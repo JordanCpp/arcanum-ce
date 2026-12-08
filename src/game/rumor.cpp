@@ -32,14 +32,14 @@
  * characters with low intelligence (while `RUMOR_INTERACTION_TYPE_MALE_TO_MALE`
  * is used otherwise).
  */
-typedef enum RumorInteractionType {
+enum RumorInteractionType {
     RUMOR_INTERACTION_TYPE_MALE_TO_MALE,
     RUMOR_INTERACTION_TYPE_MALE_TO_FEMALE,
     RUMOR_INTERACTION_TYPE_FEMALE_TO_FEMALE,
     RUMOR_INTERACTION_TYPE_FEMALE_TO_MALE,
     RUMOR_INTERACTION_TYPE_DUMB,
     RUMOR_INTERACTION_TYPE_COUNT,
-} RumorInteractionType;
+};
 
 static void rumor_set_known_internal(int64_t obj, int rumor, int64_t timestamp);
 static int rumor_logbook_entry_compare(const void* va, const void* vb);

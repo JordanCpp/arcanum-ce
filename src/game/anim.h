@@ -17,7 +17,7 @@
 
 #define ANIM_ID_STR_SIZE 36
 
-typedef enum AnimEyeCandy {
+enum AnimEyeCandy {
     ANIM_EYE_CANDY_NORMAL_BLOOD_SPLOTCH,
     ANIM_EYE_CANDY_POISON_BLOOD_SPLOTCH,
     ANIM_EYE_CANDY_ELECTRICAL_BLOOD_SPLOTCH,
@@ -30,18 +30,18 @@ typedef enum AnimEyeCandy {
     ANIM_EYE_CANDY_NORMAL_BLOOD_SPLOTCH_X3,
     ANIM_EYE_CANDY_NORMAL_BLOOD_SPLOTCH_X4,
     ANIM_EYE_CANDY_COUNT,
-} AnimEyeCandy;
+};
 
-typedef enum AnimWeaponEyeCandyType {
+enum AnimWeaponEyeCandyType {
     ANIM_WEAPON_EYE_CANDY_TYPE_POWER_GATHER,
     ANIM_WEAPON_EYE_CANDY_TYPE_FIRE,
     ANIM_WEAPON_EYE_CANDY_TYPE_PROJECTILE,
     ANIM_WEAPON_EYE_CANDY_TYPE_HIT,
     ANIM_WEAPON_EYE_CANDY_TYPE_SECONDARY_HIT,
     ANIM_WEAPON_EYE_CANDY_TYPE_COUNT,
-} AnimWeaponEyeCandyType;
+};
 
-typedef enum BloodSplotchType {
+enum BloodSplotchType {
     BLOOD_SPLOTCH_TYPE_NONE,
     BLOOD_SPLOTCH_TYPE_NORMAL,
     BLOOD_SPLOTCH_TYPE_POISON,
@@ -49,7 +49,7 @@ typedef enum BloodSplotchType {
     BLOOD_SPLOTCH_TYPE_FIRE,
     BLOOD_SPLOTCH_TYPE_FATIGUE,
     BLOOD_SPLOTCH_TYPE_CRITICAL,
-} BloodSplotchType;
+};
 
 extern AnimGoalNode* anim_goal_nodes[];
 

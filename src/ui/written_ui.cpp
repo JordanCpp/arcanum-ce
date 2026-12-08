@@ -36,26 +36,26 @@
  */
 #define FIRST_FILLER_ARTICLE 10
 
-typedef enum WrittenMes {
+enum WrittenMes {
     WRITTEN_MES_BOOK,
     WRITTEN_MES_NOTE,
     WRITTEN_MES_NEWSPAPER,
     WRITTEN_MES_TELEGRAM,
     WRITTEN_MES_PLAQUE,
     WRITTEN_MES_COUNT,
-} WrittenMes;
+};
 
-typedef enum WrittenTextAlignment {
+enum WrittenTextAlignment {
     WRITTEN_TEXT_ALIGNMENT_LEFT,
     WRITTEN_TEXT_ALIGNMENT_CENTER,
     WRITTEN_TEXT_ALIGNMENT_RIGHT,
-} WrittenTextAlignment;
+};
 
-typedef enum WrittenUiBookButton {
+enum WrittenUiBookButton {
     WRITTEN_UI_BOOK_BUTTON_PREV,
     WRITTEN_UI_BOOK_BUTTON_NEXT,
     WRITTEN_UI_BOOK_BUTTON_COUNT,
-} WrittenUiBookButton;
+};
 
 struct WrittenUiElement {
     /* 0000 */ int font_num;

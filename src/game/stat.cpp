@@ -27,10 +27,10 @@
 #define STAT_IS_PRIMARY(stat) ((stat) >= 0 && (stat) <= STAT_CHARISMA)
 #define STAT_IS_DERIVED(stat) ((stat) >= STAT_CARRY_WEIGHT && (stat) <= STAT_MAGICK_TECH_APTITUDE)
 
-typedef enum PoisonEventType {
+enum PoisonEventType {
     POISON_EVENT_DAMAGE,
     POISON_EVENT_RECOVERY,
-} PoisonEventType;
+};
 
 static bool poison_timeevent_check(TimeEvent* timeevent);
 static bool poison_timeevent_schedule(int64_t obj, int poison, bool recovery);

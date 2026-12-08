@@ -10,7 +10,7 @@
         anim_stats();                                                                  \
     }
 
-typedef enum AnimGoal {
+enum AnimGoal {
     AG_ANIMATE,
     AG_ANIMATE_LOOP,
     AG_ANIM_FIDGET,
@@ -99,14 +99,14 @@ typedef enum AnimGoal {
     AG_BACK_OFF_FROM,
     AG_ATTEMPT_USE_PICKPOCKET_SKILL_ON,
     ANIM_GOAL_MAX,
-} AnimGoal;
+};
 
-typedef enum AgDataType {
+enum AgDataType {
     AGDATATYPE_INT,
     AGDATATYPE_OBJ,
     AGDATATYPE_LOC,
     AGDATATYPE_SOUND,
-} AgDataType;
+};
 
 struct AnimRunInfo;
 
@@ -153,13 +153,13 @@ struct AGModifyData {
 // Serializeable.
 static_assert(sizeof(AGModifyData) == 0x30, "wrong size");
 
-typedef union AnimRunInfoParam {
+union AnimRunInfoParam {
     int64_t obj;
     int64_t loc;
     int data;
-} AnimRunInfoParam;
+};
 
-typedef enum AgData {
+enum AgData {
     AGDATA_SELF_OBJ,
     AGDATA_TARGET_OBJ,
     AGDATA_BLOCK_OBJ,
@@ -182,7 +182,7 @@ typedef enum AgData {
     AGDATA_SCRATCH_VAL6,
     AGDATA_SOUND_HANDLE,
     AGDATA_COUNT,
-} AgData;
+};
 
 #define AGDATA_SELF_TILE 31
 #define AGDATA_NULL_OBJ 33

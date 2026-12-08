@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum Tech {
+enum Tech {
     TECH_HERBOLOGY,
     TECH_CHEMISTRY,
     TECH_ELECTRIC,
@@ -12,9 +12,9 @@ typedef enum Tech {
     TECH_SMITHY,
     TECH_THERAPEUTICS,
     TECH_COUNT,
-} Tech;
+};
 
-typedef enum Degree {
+enum Degree {
     DEGREE_LAYMAN,
     DEGREE_NOVICE,
     DEGREE_ASSISTANT,
@@ -24,7 +24,7 @@ typedef enum Degree {
     DEGREE_PROFESSOR,
     DEGREE_DOCTORATE,
     DEGREE_COUNT,
-} Degree;
+};
 
 bool tech_init(GameInitInfo* init_info);
 void tech_exit(void);

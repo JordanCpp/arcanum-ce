@@ -86,13 +86,13 @@ struct TigVideoScreenshotSettings {
     /* 0004 */ int field_4;
 };
 
-typedef enum TigVideoBufferTintMode {
+enum TigVideoBufferTintMode {
     TIG_VIDEO_BUFFER_TINT_MODE_ADD,
     TIG_VIDEO_BUFFER_TINT_MODE_SUB,
     TIG_VIDEO_BUFFER_TINT_MODE_MUL,
     TIG_VIDEO_BUFFER_TINT_MODE_GRAYSCALE,
     TIG_VIDEO_BUFFER_TINT_MODE_COUNT,
-} TigVideoBufferTintMode;
+};
 
 struct TigVideoBufferSaveToBmpInfo {
     /* 0000 */ unsigned int flags;

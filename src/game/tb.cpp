@@ -34,7 +34,7 @@ typedef unsigned int TextBubbleFlags;
 /**
  * Describes possible positions for text bubbles relative to a game object.
  */
-typedef enum TbPosition {
+enum TbPosition {
     TB_POS_INVALID = -1,
     TB_POS_TOP,
     TB_POS_TOP_RIGHT,
@@ -45,7 +45,7 @@ typedef enum TbPosition {
     TB_POS_LEFT,
     TB_POS_TOP_LEFT,
     TB_POS_COUNT,
-} TbPosition;
+};
 
 /**
  * Represents a text bubble associated with a game object.

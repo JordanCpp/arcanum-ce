@@ -7,14 +7,14 @@
 typedef void (*AiFloatLineFunc)(int64_t npc_obj, int64_t pc_obj, const char* str, int speech_id);
 typedef void (*Func5F848C)(int64_t, int);
 
-typedef enum AiDangerSourceType {
+enum AiDangerSourceType {
     AI_DANGER_SOURCE_TYPE_NONE,
     AI_DANGER_SOURCE_TYPE_COMBAT_FOCUS,
     AI_DANGER_SOURCE_TYPE_FLEE,
     AI_DANGER_SOURCE_TYPE_SURRENDER,
-} AiDangerSourceType;
+};
 
-typedef enum AiSpeak {
+enum AiSpeak {
     AI_SPEAK_OK,
     AI_SPEAK_DEAD,
     AI_SPEAK_COMBAT,
@@ -22,9 +22,9 @@ typedef enum AiSpeak {
     AI_SPEAK_REACTION,
     AI_SPEAK_CANNOT,
     AI_SPEAK_SLEEP_UNCONSCIOUS,
-} AiSpeak;
+};
 
-typedef enum AiFollow {
+enum AiFollow {
     AI_FOLLOW_OK,
 
     // The NPC will not follow the PC because the PC is too good.
@@ -50,49 +50,49 @@ typedef enum AiFollow {
 
     // The NPC is too high level for the PC to be a follower.
     AI_FOLLOW_LOW_LEVEL,
-} AiFollow;
+};
 
-typedef enum AiKos {
+enum AiKos {
     AI_KOS_NO,
     AI_KOS_FACTION,
     AI_KOS_REACTION,
     AI_KOS_ALIGNMENT,
     AI_KOS_GUARD,
     AI_KOS_DECOY,
-} AiKos;
+};
 
-typedef enum AiProtect {
+enum AiProtect {
     AI_PROTECT_NO,
     AI_PROTECT_FACTION,
     AI_PROTECT_ORIGIN,
     AI_PROTECT_GROUP,
     AI_PROTECT_SELF,
-} AiProtect;
+};
 
-typedef enum AiUpsetAttacking {
+enum AiUpsetAttacking {
     AI_UPSET_ATTACKING_NONE,
     AI_UPSET_ATTACKING_GOOD,
     AI_UPSET_ATTACKING_ORIGIN,
     AI_UPSET_ATTACKING_FACTION,
     AI_UPSET_ATTACKING_PARTY,
-} AiUpsetAttacking;
+};
 
-typedef enum AiAttemptOpenPortal {
+enum AiAttemptOpenPortal {
     AI_ATTEMPT_OPEN_PORTAL_OK,
     AI_ATTEMPT_OPEN_PORTAL_LOCKED,
     AI_ATTEMPT_OPEN_PORTAL_JAMMED,
     AI_ATTEMPT_OPEN_PORTAL_MAGICALLY_HELD,
     AI_ATTEMPT_OPEN_PORTAL_NOT_ALLOWED,
     AI_ATTEMPT_OPEN_PORTAL_NOT_CRITTER,
-} AiAttemptOpenPortal;
+};
 
-typedef enum AiAttemptOpenContainer {
+enum AiAttemptOpenContainer {
     AI_ATTEMPT_OPEN_CONTAINER_OK,
     AI_ATTEMPT_OPEN_CONTAINER_LOCKED,
     AI_ATTEMPT_OPEN_CONTAINER_JAMMED,
     AI_ATTEMPT_OPEN_CONTAINER_MAGICALLY_HELD,
     AI_ATTEMPT_OPEN_CONTAINER_NOT_ALLOWED,
-} AiAttemptOpenContainer;
+};
 
 struct AiRedirect {
     /* 0000 */ int64_t source_obj;
@@ -101,23 +101,23 @@ struct AiRedirect {
     /* 0014 */ unsigned int critter_flags;
 };
 
-typedef enum AiNpcWitnessPcCritical {
+enum AiNpcWitnessPcCritical {
     AI_NPC_WITNESS_PC_CRITICAL_HIT,
     AI_NPC_WITNESS_PC_CRITICAL_MISS,
-} AiNpcWitnessPcCritical;
+};
 
-typedef enum AiUseSkill {
+enum AiUseSkill {
     AI_USE_SKILL_OK,
     AI_USE_SKILL_BAD_SOURCE,
     AI_USE_SKILL_BAD_TARGET,
-} AiUseSkill;
+};
 
-typedef enum AiActionType {
+enum AiActionType {
     AI_ACTION_TYPE_UNKNOWN,
     AI_ACTION_TYPE_CAST_SPELL,
     AI_ACTION_TYPE_USE_ITEM,
     AI_ACTION_TYPE_USE_SKILL,
-} AiActionType;
+};
 
 bool ai_init(GameInitInfo* init_info);
 void ai_exit(void);

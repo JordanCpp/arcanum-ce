@@ -3,10 +3,10 @@
 #include "game/context.h"
 #include "game/target.h"
 
-typedef enum SpellUiActivate {
+enum SpellUiActivate {
     SPELL_UI_ACTIVATE_OK,
     SPELL_UI_ACTIVATE_ERR,
-} SpellUiActivate;
+};
 
 bool spell_ui_init(GameInitInfo* init_info);
 void spell_ui_reset(void);

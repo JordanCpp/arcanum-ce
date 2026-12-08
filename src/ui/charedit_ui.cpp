@@ -27,7 +27,7 @@
 #include "ui/spell_ui.h"
 #include "ui/tech_ui.h"
 
-typedef enum ChareditStat {
+enum ChareditStat {
     CHAREDIT_STAT_UNSPENT_POINTS,
     CHAREDIT_STAT_LEVEL,
     CHAREDIT_STAT_XP_TO_NEXT_LEVEL,
@@ -52,19 +52,19 @@ typedef enum ChareditStat {
     CHAREDIT_STAT_CHARISMA_BASE,
     CHAREDIT_STAT_CHARISMA_LEVEL,
     CHAREDIT_STAT_COUNT,
-} ChareditStat;
+};
 
-typedef enum ChareditSkillGroup {
+enum ChareditSkillGroup {
     CHAREDIT_SKILL_GROUP_COMBAT,
     CHAREDIT_SKILL_GROUP_THIEVING,
     CHAREDIT_SKILL_GROUP_SOCIAL,
     CHAREDIT_SKILL_GROUP_TECHNOLOGICAL,
     CHAREDIT_SKILL_GROUP_COUNT,
-} ChareditSkillGroup;
+};
 
 #define CHAREDIT_SKILLS_PER_GROUP 4
 
-typedef enum ChareditError {
+enum ChareditError {
     CHAREDIT_ERR_STAT_AT_MAX, // "Stat has reached its maximum value."
     CHAREDIT_ERR_NOT_ENOUGH_CHARACTER_POINTS, // "You haven't enough character points."
     CHAREDIT_ERR_STAT_AT_ACCEPTED_LEVEL, // "You cannot reduce this stat below its last accepted level."
@@ -89,15 +89,15 @@ typedef enum ChareditError {
     CHAREDIT_ERR_NOT_ENOUGH_CHARISMA, // "You must raise your Charisma first."
     CHAREDIT_ERR_WILLPOWER_SPELL_PREREQUISITE, // "Your Willpower cannot be lowered because the current level is a prerequisite for a spell."
     CHAREDIT_ERR_COUNT,
-} ChareditError;
+};
 
-typedef enum MpChareditTrait {
+enum MpChareditTrait {
     MP_CHAREDIT_TRAIT_STAT,
     MP_CHAREDIT_TRAIT_BASIC_SKILL,
     MP_CHAREDIT_TRAIT_TECH_SKILL,
     MP_CHAREDIT_TRAIT_DEGREE,
     MP_CHAREDIT_TRAIT_COLLEGE,
-} MpChareditTrait;
+};
 
 struct S5C8150 {
     const char* str;

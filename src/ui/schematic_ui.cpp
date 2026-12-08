@@ -23,26 +23,26 @@
 #define SCHEMATIC_F_PROD 5
 #define SCHEMATIC_F_QTY 6
 
-typedef enum SchematicUiButton {
+enum SchematicUiButton {
     SCHEMATIC_UI_BUTTON_PREV,
     SCHEMATIC_UI_BUTTON_NEXT,
     SCHEMATIC_UI_BUTTON_COMBINE,
     SCHEMATIC_UI_BUTTON_LEARNED,
     SCHEMATIC_UI_BUTTON_FOUND,
     SCHEMATIC_UI_BUTTON_COUNT,
-} SchematicUiButton;
+};
 
-typedef enum SchematicUiView {
+enum SchematicUiView {
     SCHEMATIC_UI_VIEW_LEARNED,
     SCHEMATIC_UI_VIEW_FOUND,
-} SchematicUiView;
+};
 
-typedef enum SchematicUiReadiness {
+enum SchematicUiReadiness {
     SCHEMATIC_UI_READINESS_OK,
     SCHEMATIC_UI_READINESS_NO_ITEMS,
     SCHEMATIC_UI_READINESS_NO_EXPERTISE,
     SCHEMATIC_UI_READINESS_COUNT,
-} SchematicUiReadiness;
+};
 
 static void sub_56D0D0(void);
 static void schematic_ui_create(void);

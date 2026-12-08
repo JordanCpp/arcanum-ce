@@ -5,13 +5,13 @@
 #define TB_EXPIRE_NEVER -2
 #define TB_EXPIRE_DEFAULT -1
 
-typedef enum TbType {
+enum TbType {
     TB_TYPE_WHITE,
     TB_TYPE_RED,
     TB_TYPE_GREEN,
     TB_TYPE_BLUE,
     TB_TYPE_COUNT,
-} TbType;
+};
 
 bool tb_init(GameInitInfo* init_info);
 void tb_reset(void);

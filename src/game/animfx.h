@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum AnimFxListEntryFlags {
+enum AnimFxListEntryFlags {
     ANIMFX_LIST_ENTRY_FOREGROUND_OVERLAY = 0x01,
     ANIMFX_LIST_ENTRY_BACKGROUND_OVERLAY = 0x02,
     ANIMFX_LIST_ENTRY_UNDERLAY = 0x04,
@@ -12,7 +12,7 @@ typedef enum AnimFxListEntryFlags {
     ANIMFX_LIST_ENTRY_LOOPS = 0x40,
     ANIMFX_LIST_ENTRY_CAN_AUTOSCALE = 0x80,
     ANIMFX_LIST_ENTRY_ANY_OVERLAY = ANIMFX_LIST_ENTRY_FOREGROUND_OVERLAY | ANIMFX_LIST_ENTRY_BACKGROUND_OVERLAY,
-} AnimFxListEntryFlags;
+};
 
 struct AnimFxListEntry {
     /* 0000 */ tig_art_id_t eye_candy_art_id;
@@ -23,9 +23,9 @@ struct AnimFxListEntry {
     /* 0014 */ int projectile_speed;
 };
 
-typedef enum AnimFxListFlags {
+enum AnimFxListFlags {
     ANIMFX_LIST_LOADED = 0x1,
-} AnimFxListFlags;
+};
 
 struct AnimFxList {
     /* 0000 */ const char* path;

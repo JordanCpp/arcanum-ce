@@ -3,7 +3,7 @@
 #include "game/context.h"
 #include "game/mp_utils.h"
 
-typedef enum InvenUiMode {
+enum InvenUiMode {
     INVEN_UI_MODE_INVENTORY,
     INVEN_UI_MODE_BARTER,
     INVEN_UI_MODE_LOOT,
@@ -11,7 +11,7 @@ typedef enum InvenUiMode {
     INVEN_UI_MODE_IDENTIFY,
     INVEN_UI_MODE_NPC_IDENTIFY,
     INVEN_UI_MODE_NPC_REPAIR,
-} InvenUiMode;
+};
 
 bool inven_ui_init(GameInitInfo* init_info);
 void inven_ui_exit(void);

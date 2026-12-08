@@ -1,6 +1,6 @@
 #pragma once
 
-typedef enum Material {
+enum Material {
     MATERIAL_STONE,
     MATERIAL_BRICK,
     MATERIAL_WOOD,
@@ -16,5 +16,5 @@ typedef enum Material {
     MATERIAL_FIRE,
     MATERIAL_POWDER,
     MATERIAL_COUNT,
-} Material;
+};
 

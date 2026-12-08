@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum Reaction {
+enum Reaction {
     REACTION_LOVE,
     REACTION_AMIABLE,
     REACTION_COURTEOUS,
@@ -11,7 +11,7 @@ typedef enum Reaction {
     REACTION_DISLIKE,
     REACTION_HATRED,
     REACTION_COUNT,
-} Reaction;
+};
 
 bool reaction_init(GameInitInfo* init_info);
 void reaction_exit(void);

@@ -18,7 +18,7 @@
 #define TIG_ART_SYSTEM_BLANK 9
 #define TIG_ART_SYSTEM_FONT 10
 
-typedef enum TigArtType {
+enum TigArtType {
     TIG_ART_TYPE_TILE,
     TIG_ART_TYPE_WALL,
     TIG_ART_TYPE_CRITTER,
@@ -34,42 +34,42 @@ typedef enum TigArtType {
     TIG_ART_TYPE_MONSTER,
     TIG_ART_TYPE_UNIQUE_NPC,
     TIG_ART_TYPE_EYE_CANDY,
-} TigArtType;
+};
 
-typedef enum TigArtTileType {
+enum TigArtTileType {
     TIG_ART_TILE_TYPE_INDOOR,
     TIG_ART_TILE_TYPE_OUTDOOR,
-} TigArtTileType;
+};
 
-typedef enum TigArtCritterSize {
+enum TigArtCritterSize {
     TIG_ART_CRITTER_SIZE_SMALL,
     TIG_ART_CRITTER_SIZE_MEDIUM,
     TIG_ART_CRITTER_SIZE_LARGE,
-} TigArtCritterSize;
+};
 
-typedef enum TigArtCritterBodyType {
+enum TigArtCritterBodyType {
     TIG_ART_CRITTER_BODY_TYPE_HUMAN,
     TIG_ART_CRITTER_BODY_TYPE_DWARF,
     TIG_ART_CRITTER_BODY_TYPE_HALFLING,
     TIG_ART_CRITTER_BODY_TYPE_HALF_OGRE,
     TIG_ART_CRITTER_BODY_TYPE_ELF,
     TIG_ART_CRITTER_BODY_TYPE_COUNT,
-} TigArtCritterBodyType;
+};
 
-typedef enum TigArtCritterGender {
+enum TigArtCritterGender {
     TIG_ART_CRITTER_GENDER_FEMALE,
     TIG_ART_CRITTER_GENDER_MALE,
     TIG_ART_CRITTER_GENDER_COUNT,
-} TigArtCritterGender;
+};
 
-typedef enum TigArtPortalType {
+enum TigArtPortalType {
     TIG_ART_PORTAL_TYPE_WINDOW,
     TIG_ART_PORTAL_TYPE_DOOR,
-} TigArtPortalType;
+};
 
 // NOTE: Originally named `TIG_Art_Scenery_Category` (as mentioned in
 // `arcanum3.dat/oemes/scenery.mes`).
-typedef enum TigArtSceneryType {
+enum TigArtSceneryType {
     TIG_ART_SCENERY_TYPE_PROJECTILE,
     TIG_ART_SCENERY_TYPE_TREES_LARGE,
     TIG_ART_SCENERY_TYPE_TREES_MEDIUM,
@@ -93,16 +93,16 @@ typedef enum TigArtSceneryType {
     TIG_ART_SCENERY_TYPE_TELEPORT_FACADES,
     TIG_ART_SCENERY_TYPE_LIGHT_SOURCES,
     TIG_ART_SCENERY_TYPE_BEDS,
-} TigArtSceneryType;
+};
 
-typedef enum TigArtItemDisposition {
+enum TigArtItemDisposition {
     TIG_ART_ITEM_DISPOSITION_GROUND,
     TIG_ART_ITEM_DISPOSITION_INVENTORY,
     TIG_ART_ITEM_DISPOSITION_PAPERDOLL,
     TIG_ART_ITEM_DISPOSITION_SCHEMATIC,
-} TigArtItemDisposition;
+};
 
-typedef enum TigArtItemType {
+enum TigArtItemType {
     TIG_ART_ITEM_TYPE_WEAPON,
     TIG_ART_ITEM_TYPE_AMMO,
     TIG_ART_ITEM_TYPE_ARMOR,
@@ -113,11 +113,11 @@ typedef enum TigArtItemType {
     TIG_ART_ITEM_TYPE_KEY_RING,
     TIG_ART_ITEM_TYPE_WRITTEN,
     TIG_ART_ITEM_TYPE_GENERIC,
-} TigArtItemType;
+};
 
 // NOTE: Originally named `TIG_Art_Weapon` (as mentioned in
 // `arcanum3.dat/art/item_item_ground.mes`).
-typedef enum TigArtWeaponType {
+enum TigArtWeaponType {
     TIG_ART_WEAPON_TYPE_NO_WEAPON,
     TIG_ART_WEAPON_TYPE_UNARMED,
     TIG_ART_WEAPON_TYPE_DAGGER,
@@ -134,19 +134,19 @@ typedef enum TigArtWeaponType {
     TIG_ART_WEAPON_TYPE_STAFF,
     TIG_ART_WEAPON_TYPE_14,
     TIG_ART_WEAPON_TYPE_COUNT,
-} TigArtWeaponType;
+};
 
-typedef enum TigArtAmmoType {
+enum TigArtAmmoType {
     TIG_ART_AMMO_TYPE_ARROW,
     TIG_ART_AMMO_TYPE_BULLET,
     TIG_ART_AMMO_TYPE_CHARGE,
     TIG_ART_AMMO_TYPE_FUEL,
     TIG_ART_AMMO_TYPE_COUNT,
-} TigArtAmmoType;
+};
 
 // NOTE: Originally named `TIG_Art_Armor` (as mentioned in
 // `arcanum3.dat/art/item_item_ground.mes`).
-typedef enum TigArtArmorType {
+enum TigArtArmorType {
     TIG_ART_ARMOR_TYPE_UNDERWEAR,
     TIG_ART_ARMOR_TYPE_VILLAGER,
     TIG_ART_ARMOR_TYPE_LEATHER,
@@ -157,9 +157,9 @@ typedef enum TigArtArmorType {
     TIG_ART_ARMOR_TYPE_BARBARIAN,
     TIG_ART_ARMOR_TYPE_CITY_DWELLER,
     TIG_ART_ARMOR_TYPE_COUNT,
-} TigArtArmorType;
+};
 
-typedef enum TigArtArmorCoverage {
+enum TigArtArmorCoverage {
     TIG_ART_ARMOR_COVERAGE_TORSO,
     TIG_ART_ARMOR_COVERAGE_SHIELD,
     TIG_ART_ARMOR_COVERAGE_HELMET,
@@ -168,11 +168,11 @@ typedef enum TigArtArmorCoverage {
     TIG_ART_ARMOR_COVERAGE_RING,
     TIG_ART_ARMOR_COVERAGE_MEDALLION,
     TIG_ART_ARMOR_COVERAGE_COUNT,
-} TigArtArmorCoverage;
+};
 
 // NOTE: Originally named `TIG_Art_Container_Type` (as mentioned in
 // `arcanum3.dat/oemes/containertype.mes`).
-typedef enum TigArtContainerType {
+enum TigArtContainerType {
     TIG_ART_CONTAINER_TYPE_JUNK,
     TIG_ART_CONTAINER_TYPE_CHEST,
     TIG_ART_CONTAINER_TYPE_BARREL,
@@ -182,16 +182,16 @@ typedef enum TigArtContainerType {
     TIG_ART_CONTAINER_TYPE_BOOKSTAND,
     TIG_ART_CONTAINER_TYPE_MISC,
     TIG_ART_CONTAINER_TYPE_COUNT,
-} TigArtContainerType;
+};
 
-typedef enum TigArtEyeCandyType {
+enum TigArtEyeCandyType {
     TIG_ART_EYE_CANDY_TYPE_FOREGROUND_OVERLAY,
     TIG_ART_EYE_CANDY_TYPE_BACKGROUND_OVERLAY,
     TIG_ART_EYE_CANDY_TYPE_UNDERLAY,
     TIG_ART_EYE_CANDY_TYPE_COUNT,
-} TigArtEyeCandyType;
+};
 
-typedef enum TigArtMonsterSpecie {
+enum TigArtMonsterSpecie {
     TIG_ART_MONSTER_SPECIE_WOLF,
     TIG_ART_MONSTER_SPECIE_SPIDER,
     TIG_ART_MONSTER_SPECIE_ORC,
@@ -225,9 +225,9 @@ typedef enum TigArtMonsterSpecie {
     TIG_ART_MONSTER_SPECIE_SPIDER_QUEEN,
     TIG_ART_MONSTER_SPECIE_WEREWOLF,
     TIG_ART_MONSTER_SPECIE_COUNT,
-} TigArtMonsterSpecie;
+};
 
-typedef enum TigArtAnim {
+enum TigArtAnim {
     TIG_ART_ANIM_STAND,
     TIG_ART_ANIM_WALK,
     TIG_ART_ANIM_2,
@@ -253,11 +253,11 @@ typedef enum TigArtAnim {
     TIG_ART_ANIM_22,
     TIG_ART_ANIM_STUNNED,
     TIG_ART_ANIM_EXPLODE,
-} TigArtAnim;
+};
 
 #define IS_BLOODY_DEATH_ANIM(anim) ((anim) >= TIG_ART_ANIM_DECAPITATION && (anim) <= TIG_ART_ANIM_SEVERED_LEG)
 
-typedef enum TigArtRoofPiece {
+enum TigArtRoofPiece {
     TIG_ART_ROOF_PIECE_NORTH_WEST_OUTSIDE,
     TIG_ART_ROOF_PIECE_WEST,
     TIG_ART_ROOF_PIECE_NORTH,
@@ -272,16 +272,16 @@ typedef enum TigArtRoofPiece {
     TIG_ART_ROOF_PIECE_EAST,
     TIG_ART_ROOF_PIECE_SOUTH_EAST_INSIDE,
     TIG_ART_ROOF_PIECE_COUNT,
-} TigArtRoofPiece;
+};
 
-typedef enum TigArtAnimFlags {
+enum TigArtAnimFlags {
     TIG_ART_0x01 = 0x01,
     TIG_ART_0x02 = 0x02,
     TIG_ART_0x04 = 0x04,
     TIG_ART_0x08 = 0x08,
     TIG_ART_0x10 = 0x10,
     TIG_ART_0x20 = 0x20,
-} TigArtAnimFlags;
+};
 
 struct TigArtAnimData {
     TigArtAnimFlags flags;

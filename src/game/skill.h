@@ -4,7 +4,7 @@
 #include "game/obj.h"
 #include "game/object.h"
 
-typedef enum BasicSkill {
+enum BasicSkill {
     BASIC_SKILL_BOW,
     BASIC_SKILL_DODGE,
     BASIC_SKILL_MELEE,
@@ -18,21 +18,21 @@ typedef enum BasicSkill {
     BASIC_SKILL_HEAL,
     BASIC_SKILL_PERSUATION,
     BASIC_SKILL_COUNT,
-} BasicSkill;
+};
 
 #define IS_BASIC_SKILL_VALID(bs) ((bs) >= 0 && (bs) < BASIC_SKILL_COUNT)
 
-typedef enum TechSkill {
+enum TechSkill {
     TECH_SKILL_REPAIR,
     TECH_SKILL_FIREARMS,
     TECH_SKILL_PICK_LOCKS,
     TECH_SKILL_DISARM_TRAPS,
     TECH_SKILL_COUNT,
-} TechSkill;
+};
 
 #define IS_TECH_SKILL_VALID(ts) ((ts) >= 0 && (ts) < TECH_SKILL_COUNT)
 
-typedef enum Skill {
+enum Skill {
     SKILL_BOW,
     SKILL_DODGE,
     SKILL_MELEE,
@@ -50,19 +50,19 @@ typedef enum Skill {
     SKILL_PICK_LOCKS,
     SKILL_DISARM_TRAPS,
     SKILL_COUNT,
-} Skill;
+};
 
 #define IS_TECH_SKILL(sk) ((sk) >= BASIC_SKILL_COUNT)
 #define GET_BASIC_SKILL(sk) (sk)
 #define GET_TECH_SKILL(sk) ((sk) - BASIC_SKILL_COUNT)
 
-typedef enum Training {
+enum Training {
     TRAINING_NONE,
     TRAINING_APPRENTICE,
     TRAINING_EXPERT,
     TRAINING_MASTER,
     TRAINING_COUNT,
-} Training;
+};
 
 #define IS_TRAINING_VALID(tr) ((tr) >= 0 && (tr) < TRAINING_COUNT)
 

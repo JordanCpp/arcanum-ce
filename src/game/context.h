@@ -7,10 +7,10 @@
 #define GAME 0
 #define EDITOR 1
 
-typedef enum ViewType {
+enum ViewType {
     VIEW_TYPE_ISOMETRIC,
     VIEW_TYPE_TOP_DOWN,
-} ViewType;
+};
 
 typedef void(IsoInvalidateRectFunc)(TigRect* rect);
 typedef bool(IsoRedrawFunc)(void);

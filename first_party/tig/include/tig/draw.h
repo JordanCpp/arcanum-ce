@@ -3,14 +3,14 @@
 #include "tig/types.h"
 
 
-typedef enum TigDrawLineMode {
+enum TigDrawLineMode {
     TIG_DRAW_LINE_MODE_NORMAL = 0,
 
     // NOTE: Do not use. This mode is not implemented correctly. Due to apparent
     // bug the original game (and this implementation) only respects this mode
     // in 16-bpp. This value is never used in the game.
     TIG_DRAW_LINE_MODE_THICK = 1,
-} TigDrawLineMode;
+};
 
 struct TigDrawLineModeInfo {
     TigDrawLineMode mode;
@@ -20,13 +20,13 @@ struct TigDrawLineModeInfo {
     int thickness;
 };
 
-typedef enum TigDrawLineStyle {
+enum TigDrawLineStyle {
     TIG_LINE_STYLE_SOLID = 0,
     TIG_LINE_STYLE_DOTTED = 1,
 
     // NOTE: The pattern is 3-2 (hardcoded in `tig_video_buffer_line`).
     TIG_LINE_STYLE_DASHED = 2,
-} TigDrawLineStyle;
+};
 
 struct TigDrawLineStyleInfo {
     TigDrawLineStyle style;

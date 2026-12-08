@@ -5,7 +5,7 @@
 
 #define LOW_INTELLIGENCE 4
 
-typedef enum Stat {
+enum Stat {
     STAT_STRENGTH,
     STAT_DEXTERITY,
     STAT_CONSTITUTION,
@@ -35,15 +35,15 @@ typedef enum Stat {
     STAT_GENDER,
     STAT_RACE,
     STAT_COUNT,
-} Stat;
+};
 
-typedef enum Gender {
+enum Gender {
     GENDER_FEMALE,
     GENDER_MALE,
     GENDER_COUNT,
-} Gender;
+};
 
-typedef enum Race {
+enum Race {
     RACE_HUMAN,
     RACE_DWARF,
     RACE_ELF,
@@ -56,7 +56,7 @@ typedef enum Race {
     RACE_OGRE,
     RACE_ORC,
     RACE_COUNT,
-} Race;
+};
 
 extern const char* stat_lookup_keys_tbl[STAT_COUNT];
 

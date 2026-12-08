@@ -6,7 +6,7 @@
 
 typedef int (*TigMessageKeyboardCallback)(int);
 
-typedef enum TigMessageType {
+enum TigMessageType {
     TIG_MESSAGE_MOUSE,
     TIG_MESSAGE_BUTTON,
     TIG_MESSAGE_QUIT,
@@ -15,9 +15,9 @@ typedef enum TigMessageType {
     TIG_MESSAGE_PING,
     TIG_MESSAGE_TYPE_7,
     TIG_MESSAGE_REDRAW,
-} TigMessageType;
+};
 
-typedef enum TigMessageMouseEvent {
+enum TigMessageMouseEvent {
     TIG_MESSAGE_MOUSE_LEFT_BUTTON_DOWN,
     TIG_MESSAGE_MOUSE_LEFT_BUTTON_UP,
     TIG_MESSAGE_MOUSE_RIGHT_BUTTON_DOWN,
@@ -27,7 +27,7 @@ typedef enum TigMessageMouseEvent {
     TIG_MESSAGE_MOUSE_MOVE,
     TIG_MESSAGE_MOUSE_IDLE,
     TIG_MESSAGE_MOUSE_WHEEL,
-} TigMessageMouseEvent;
+};
 
 struct TigMouseMessageData {
     int x;

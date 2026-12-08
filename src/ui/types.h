@@ -64,13 +64,13 @@ typedef uint32_t HotkeyFlags;
 
 #define HOTKEY_DRAGGED 0x0001u
 
-typedef enum HotkeyType {
+enum HotkeyType {
     HOTKEY_NONE,
     HOTKEY_ITEM,
     HOTKEY_SKILL,
     HOTKEY_SPELL,
     HOTKEY_ITEM_SPELL,
-} HotkeyType;
+};
 
 struct Hotkey {
     /* 0000 */ int slot;

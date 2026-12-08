@@ -4,12 +4,12 @@
 #include "tig/types.h"
 
 
-typedef enum TigMouseButton {
+enum TigMouseButton {
     TIG_MOUSE_BUTTON_LEFT,
     TIG_MOUSE_BUTTON_RIGHT,
     TIG_MOUSE_BUTTON_MIDDLE,
     TIG_MOUSE_BUTTON_COUNT,
-} TigMouseButton;
+};
 
 typedef uint32_t TigMouseStateFlags;
 

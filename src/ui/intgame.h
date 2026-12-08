@@ -7,11 +7,11 @@
 #include "game/ui.h"
 #include "ui/types.h"
 
-typedef enum PcLensMode {
+enum PcLensMode {
     PC_LENS_MODE_NONE,
     PC_LENS_MODE_PASSTHROUGH,
     PC_LENS_MODE_BLACKOUT,
-} PcLensMode;
+};
 
 struct PcLens {
     tig_window_handle_t window_handle;
@@ -19,13 +19,13 @@ struct PcLens {
     tig_art_id_t art_id;
 };
 
-typedef enum IntgameBar {
+enum IntgameBar {
     INTGAME_BAR_HEALTH,
     INTGAME_BAR_FATIGUE,
     INTGAME_BAR_COUNT,
-} IntgameBar;
+};
 
-typedef enum IntgameMode {
+enum IntgameMode {
     INTGAME_MODE_MAIN,
     INTGAME_MODE_SPELL,
     INTGAME_MODE_SKILL,
@@ -48,9 +48,9 @@ typedef enum IntgameMode {
     INTGAME_MODE_NPC_IDENTIFY,
     INTGAME_MODE_NPC_REPAIR,
     INTGAME_MODE_COUNT,
-} IntgameMode;
+};
 
-typedef enum RotatingWindowType {
+enum RotatingWindowType {
     ROTWIN_TYPE_INVALID = -1,
     ROTWIN_TYPE_MSG,
     ROTWIN_TYPE_SPELLS,
@@ -64,7 +64,7 @@ typedef enum RotatingWindowType {
     ROTWIN_TYPE_QUANTITY,
     ROTWIN_TYPE_MP_KICKBAN,
     ROTWIN_TYPE_COUNT,
-} RotatingWindowType;
+};
 
 extern tig_font_handle_t intgame_morph15_white_font;
 

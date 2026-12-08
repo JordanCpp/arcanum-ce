@@ -410,7 +410,7 @@ typedef uint32_t ObjectRenderFlags;
 #define ORF_40000000 0x40000000
 #define ORF_80000000 0x80000000
 
-typedef enum ObjectFlagSet {
+enum ObjectFlagSet {
     OFS_FLAGS,
     OFS_SPELL_FLAGS,
     OFS_WALL_FLAGS,
@@ -433,7 +433,7 @@ typedef enum ObjectFlagSet {
     OFS_NPC_FLAGS,
     OFS_TRAP_FLAGS,
     OFS_COUNT,
-} ObjectFlagSet;
+};
 
 extern const char* obj_flags_fields_lookup_tbl_keys[OFS_COUNT];
 extern int obj_flags_fields_lookup_tbl_values[OFS_COUNT];

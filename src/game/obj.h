@@ -6,7 +6,7 @@
 
 #define OBJ_HANDLE_NULL 0LL
 
-typedef enum ObjectField {
+enum ObjectField {
     OBJ_F_BEGIN,
     OBJ_F_CURRENT_AID,
     OBJ_F_LOCATION,
@@ -345,9 +345,9 @@ typedef enum ObjectField {
     OBJ_F_TYPE,
     OBJ_F_PROTOTYPE_HANDLE,
     OBJ_F_MAX,
-} ObjectField;
+};
 
-typedef enum ObjectType {
+enum ObjectType {
     OBJ_TYPE_WALL,
     OBJ_TYPE_PORTAL,
     OBJ_TYPE_CONTAINER,
@@ -369,7 +369,7 @@ typedef enum ObjectType {
     OBJ_TYPE_MONSTER,
     OBJ_TYPE_UNIQUE_NPC,
     OBJ_TYPE_COUNT,
-} ObjectType;
+};
 
 bool obj_init(GameInitInfo* init_info);
 void obj_exit(void);

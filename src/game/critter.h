@@ -3,7 +3,7 @@
 #include "game/context.h"
 #include "game/timeevent.h"
 
-typedef enum SocialClass {
+enum SocialClass {
     SOCIAL_CLASS_NOBLE,
     SOCIAL_CLASS_PRIEST,
     SOCIAL_CLASS_WIZARD,
@@ -16,9 +16,9 @@ typedef enum SocialClass {
     SOCIAL_CLASS_THIEF,
     SOCIAL_CLASS_BANDIT,
     MAX_SOCIAL_CLASS,
-} SocialClass;
+};
 
-typedef enum EncumbranceLevel {
+enum EncumbranceLevel {
     ENCUMBRANCE_LEVEL_NONE,
     ENCUMBRANCE_LEVEL_LIGHT,
     ENCUMBRANCE_LEVEL_MODERATE,
@@ -27,7 +27,7 @@ typedef enum EncumbranceLevel {
     ENCUMBRANCE_LEVEL_HEAVY,
     ENCUMBRANCE_LEVEL_SEVERE,
     MAX_ENCUMBRANCE_LEVEL,
-} EncumbranceLevel;
+};
 
 bool critter_init(GameInitInfo* init_info);
 void critter_exit(void);

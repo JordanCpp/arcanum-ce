@@ -2,7 +2,7 @@
 
 // NOTE: Originally `Written_Type` in `Item.h` (as noted in
 // `oemes/written.mes`).
-typedef enum WrittenType {
+enum WrittenType {
     WRITTEN_TYPE_BOOK,
     WRITTEN_TYPE_NOTE,
     WRITTEN_TYPE_NEWSPAPER,
@@ -11,5 +11,5 @@ typedef enum WrittenType {
     WRITTEN_TYPE_SCHEMATIC,
     WRITTEN_TYPE_PLAQUE,
     WRITTEN_TYPE_COUNT,
-} WrittenType;
+};
 

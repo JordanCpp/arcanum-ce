@@ -26,13 +26,13 @@
  */
 #define rep_num_to_idx(num) ((num) - 1000)
 
-typedef enum ReputationType {
+enum ReputationType {
     GAME_RP_NPC_M2M,
     GAME_RP_NPC_M2F,
     GAME_RP_NPC_F2F,
     GAME_RP_NPC_F2M,
     GAME_RP_COUNT,
-} ReputationType;
+};
 
 struct ReputationEffectInfo {
     /* 0000 */ int adj;

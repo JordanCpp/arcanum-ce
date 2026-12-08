@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum College {
+enum College {
     COLLEGE_CONVEYANCE,
     COLLEGE_DIVINATION,
     COLLEGE_AIR,
@@ -20,11 +20,11 @@ typedef enum College {
     COLLEGE_SUMMONING,
     COLLEGE_TEMPORAL,
     COLLEGE_COUNT,
-} College;
+};
 
 #define SPELL_MASTERY_IDX COLLEGE_COUNT
 
-typedef enum Spell {
+enum Spell {
     SPELL_DISARM,
     SPELL_UNLOCKING_CANTRIP,
     SPELL_UNSEEN_FORCE,
@@ -106,7 +106,7 @@ typedef enum Spell {
     SPELL_STASIS,
     SPELL_TEMPUS_FUGIT,
     SPELL_COUNT,
-} Spell;
+};
 
 bool spell_init(GameInitInfo* init_info);
 void spell_exit(void);

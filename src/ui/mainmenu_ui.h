@@ -5,15 +5,15 @@
 #include "game/timeevent.h"
 #include "ui/types.h"
 
-typedef enum MainMenuFont {
+enum MainMenuFont {
     MM_FONT_FLARE12,
     MM_FONT_ARIAL10,
     MM_FONT_MORPH15,
     MM_FONT_MPICONS,
     MM_FONT_COUNT,
-} MainMenuFont;
+};
 
-typedef enum MainMenuColor {
+enum MainMenuColor {
     MM_COLOR_WHITE,
     MM_COLOR_RED,
     MM_COLOR_BLUE,
@@ -25,18 +25,18 @@ typedef enum MainMenuColor {
     MM_COLOR_ORANGE,
     MM_COLOR_GRAY,
     MM_COLOR_COUNT,
-} MainMenuColor;
+};
 
-typedef enum MainMenuType {
+enum MainMenuType {
     MM_TYPE_DEFAULT,
     MM_TYPE_1,
     MM_TYPE_IN_PLAY,
     MM_TYPE_IN_PLAY_LOCKED,
     MM_TYPE_OPTIONS,
     MM_TYPE_5,
-} MainMenuType;
+};
 
-typedef enum MainMenuWindowType {
+enum MainMenuWindowType {
     MM_WINDOW_0,
     MM_WINDOW_1,
     MM_WINDOW_MAINMENU,
@@ -56,7 +56,7 @@ typedef enum MainMenuWindowType {
     MM_WINDOW_CREDITS,
     MM_WINDOW_26,
     MM_WINDOW_COUNT,
-} MainMenuWindowType;
+};
 
 extern int dword_5C3618;
 extern int dword_64C420;

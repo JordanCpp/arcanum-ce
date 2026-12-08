@@ -15,7 +15,7 @@
  *
  * NOTE: These fields do not match `ItemSoundType`.
  */
-typedef enum SndItemField {
+enum SndItemField {
     SND_ITEM_F_USE,
     SND_ITEM_F_BUSTED,
     SND_ITEM_F_DESTROYED,
@@ -24,27 +24,27 @@ typedef enum SndItemField {
     SND_ITEM_F_HIT_2,
     SND_ITEM_F_CRIT_HIT,
     SND_ITEM_F_OUT_OF_AMMO,
-} SndItemField;
+};
 
 /**
  * Defines a reduced set of materials to determine sounds in melee combat.
  *
  * See `sfx_melee_sounds` how item materials are mapped to this reduced set.
  */
-typedef enum MeleeMaterialSound {
+enum MeleeMaterialSound {
     MELEE_MAT_SOUND_FLESH,
     MELEE_MAT_SOUND_LIGHT_METAL,
     MELEE_MAT_SOUND_HEAVY_METAL,
     MELEE_MAT_SOUND_STONE,
     MELEE_MAT_SOUND_WOOD,
-} MeleeMaterialSound;
+};
 
 /**
  * Defines item materials for picking up/dropping items.
  *
  * See `sfx_item_sounds` how item materials are mapped to this reduced set.
  */
-typedef enum ItemMaterialSound {
+enum ItemMaterialSound {
     ITEM_MAT_SOUND_FLESH,
     ITEM_MAT_SOUND_LIGHT_METAL,
     ITEM_MAT_SOUND_HEAVY_METAL,
@@ -53,7 +53,7 @@ typedef enum ItemMaterialSound {
     ITEM_MAT_SOUND_GLASS,
     ITEM_MAT_SOUND_CLOTH,
     ITEM_MAT_SOUND_PAPER,
-} ItemMaterialSound;
+};
 
 /**
  * Maps weapon and target material types to a reduced set of sounds used in

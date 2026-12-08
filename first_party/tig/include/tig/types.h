@@ -24,7 +24,7 @@ typedef struct TigMessage TigMessage;
 typedef struct TigBmp TigBmp;
 typedef struct TigPalette TigPalette;
 
-typedef enum TigError {
+enum TigError {
     // No error.
     TIG_OK = 0,
 
@@ -75,7 +75,7 @@ typedef enum TigError {
 
     // Indicates a generic error.
     TIG_ERR_GENERIC = 16,
-} TigError;
+};
 
 typedef unsigned int TigInitFlags;
 

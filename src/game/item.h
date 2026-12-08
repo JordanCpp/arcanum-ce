@@ -19,7 +19,7 @@
 #define IS_WEAR_INV_LOC(x) ((x) >= FIRST_WEAR_INV_LOC && (x) <= LAST_WEAR_INV_LOC)
 #define IS_HOTKEY_INV_LOC(x) ((x) >= 2000 && (x) <= 2009)
 
-typedef enum ItemCannot {
+enum ItemCannot {
     ITEM_CANNOT_OK,
     ITEM_CANNOT_TOO_HEAVY, // The item is too heavy.
     ITEM_CANNOT_NO_ROOM, // There is no room for that item.
@@ -40,7 +40,7 @@ typedef enum ItemCannot {
     ITEM_CANNOT_USE_TECH_ITEMS, // You cannot use technological items.
     ITEM_CANNOT_WIELD_MAGIC_ITEMS, // You cannot wield magickal items.
     ITEM_CANNOT_WIELD_TECH_ITEMS, // You cannot wield technological items.
-} ItemCannot;
+};
 
 bool item_init(GameInitInfo* init_info);
 void item_exit(void);

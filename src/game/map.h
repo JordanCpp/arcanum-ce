@@ -2,12 +2,12 @@
 
 #include "game/context.h"
 
-typedef enum MapType {
+enum MapType {
     MAP_TYPE_NONE,
     MAP_TYPE_START_MAP,
     MAP_TYPE_SHOPPING_MAP,
     MAP_TYPE_COUNT,
-} MapType;
+};
 
 bool map_init(GameInitInfo* init_info);
 void map_reset(void);

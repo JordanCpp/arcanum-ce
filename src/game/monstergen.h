@@ -3,7 +3,7 @@
 #include "game/context.h"
 #include "game/timeevent.h"
 
-typedef enum GeneratorRate {
+enum GeneratorRate {
     GENERATOR_RATE_SECOND,
     GENERATOR_RATE_HALF_MINUTE,
     GENERATOR_RATE_MINUTE,
@@ -13,7 +13,7 @@ typedef enum GeneratorRate {
     GENERATOR_RATE_MONTH,
     GENERATOR_RATE_YEAR,
     GENERATOR_RATE_COUNT,
-} GeneratorRate;
+};
 
 typedef unsigned int GeneratorFlags;
 

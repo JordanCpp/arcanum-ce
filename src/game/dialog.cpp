@@ -25,7 +25,7 @@
 #include "game/timeevent.h"
 #include "game/ui.h"
 
-typedef enum GeneratedDialog {
+enum GeneratedDialog {
     GD_PC2M,
     GD_PC2F,
     GD_CLS_M2M,
@@ -59,9 +59,9 @@ typedef enum GeneratedDialog {
     GD_STO_F2F,
     GD_STO_F2M,
     GD_COUNT,
-} GeneratedDialog;
+};
 
-typedef enum DialogCondition {
+enum DialogCondition {
     DIALOG_COND_PS,
     DIALOG_COND_CH,
     DIALOG_COND_PE,
@@ -100,9 +100,9 @@ typedef enum DialogCondition {
     DIALOG_COND_IA,
     DIALOG_COND_SC,
     DIALOG_COND_COUNT,
-} DialogCondition;
+};
 
-typedef enum DialogAction {
+enum DialogAction {
     DIALOG_ACTION_GOLD,
     DIALOG_ACTION_RE,
     DIALOG_ACTION_QU,
@@ -139,13 +139,13 @@ typedef enum DialogAction {
     DIALOG_ACTION_RI,
     DIALOG_ACTION_ET,
     DIALOG_ACTION_COUNT,
-} DialogAction;
+};
 
-typedef enum DialogHealingOfferType {
+enum DialogHealingOfferType {
     DIALOG_HEALING_OFFER_OPTIONS,
     DIALOG_HEALING_OFFER_MAGICKAL_HEALING,
     DIALOG_HEALING_OFFER_MAGICKAL_POISON_HEALING,
-} DialogHealingOfferType;
+};
 
 struct DialogFileEntry {
     /* 0000 */ int num;

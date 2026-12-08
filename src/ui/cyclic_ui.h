@@ -2,11 +2,11 @@
 
 #include "game/context.h"
 
-typedef enum CyclicUiControlType {
+enum CyclicUiControlType {
     CYCLIC_UI_CONTROL_NUMERIC_BAR,
     CYCLIC_UI_CONTROL_MESSAGE_FILE,
     CYCLIC_UI_CONTROL_TEXT_ARRAY,
-} CyclicUiControlType;
+};
 
 typedef void (*CyclicUiControlValueChanged)(int value);
 

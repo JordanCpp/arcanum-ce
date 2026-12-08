@@ -6,12 +6,12 @@
 
 #define TIG_BUTTON_HANDLE_INVALID ((tig_button_handle_t)(-1))
 
-typedef enum TigButtonState {
+enum TigButtonState {
     TIG_BUTTON_STATE_PRESSED,
     TIG_BUTTON_STATE_RELEASED,
     TIG_BUTTON_STATE_MOUSE_INSIDE,
     TIG_BUTTON_STATE_MOUSE_OUTSIDE,
-} TigButtonState;
+};
 
 typedef unsigned int TigButtonFlags;
 

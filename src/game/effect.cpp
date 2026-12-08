@@ -13,7 +13,7 @@
  */
 #define EFFECT_LIST_CAPACITY 400
 
-typedef enum EffectSpecial {
+enum EffectSpecial {
     EFFECT_SPECIAL_MAX_HIT_POINTS,
     EFFECT_SPECIAL_MAX_FATIGUE,
     EFFECT_SPECIAL_REACTION,
@@ -25,16 +25,16 @@ typedef enum EffectSpecial {
     EFFECT_SPECIAL_GOOD_REACTION_ADJUSTMENT,
     EFFECT_SPECIAL_XP_GAIN,
     EFFECT_SPECIAL_COUNT,
-} EffectSpecial;
+};
 
-typedef enum EffectOperator {
+enum EffectOperator {
     EFFECT_OPERATOR_ADD,
     EFFECT_OPERATOR_MULTIPLY,
     EFFECT_OPERATOR_DIVIDE,
     EFFECT_OPERATOR_MIN,
     EFFECT_OPERATOR_MAX,
     EFFECT_OPERATOR_PERCENT,
-} EffectOperator;
+};
 
 /**
  * Defines the maximum number of changes a single effect is allowed to have

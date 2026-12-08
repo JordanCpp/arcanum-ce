@@ -20,7 +20,7 @@
 /**
  * World map terrain types used by the random encounter system.
  */
-typedef enum WmapTerrainType {
+enum WmapTerrainType {
     WMAP_TERRAIN_TYPE_INVALID,
     WMAP_TERRAIN_TYPE_GREEN_GRASSLANDS,
     WMAP_TERRAIN_TYPE_PLAINS,
@@ -31,7 +31,7 @@ typedef enum WmapTerrainType {
     WMAP_TERRAIN_TYPE_FOREST,
     WMAP_TERRAIN_TYPE_SNOWY_PLAINS,
     WMAP_TERRAIN_TYPE_VOID,
-} WmapTerrainType;
+};
 
 /**
  * A single entry in an encounter chart. Each entry defines a world-map

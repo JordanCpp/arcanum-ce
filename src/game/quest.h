@@ -4,7 +4,7 @@
 #include "game/obj.h"
 #include "game/timeevent.h"
 
-typedef enum QuestState {
+enum QuestState {
     QUEST_STATE_UNKNOWN,
     QUEST_STATE_MENTIONED,
     QUEST_STATE_ACCEPTED,
@@ -13,7 +13,7 @@ typedef enum QuestState {
     QUEST_STATE_OTHER_COMPLETED,
     QUEST_STATE_BOTCHED,
     QUEST_STATE_COUNT,
-} QuestState;
+};
 
 struct QuestLogbookEntry {
     /* 0000 */ int num;

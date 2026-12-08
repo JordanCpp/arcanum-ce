@@ -44,11 +44,11 @@
 #include "ui/wmap_rnd.h"
 #include "ui/wmap_ui.h"
 
-typedef enum MainMenuUiNewCharHoverMode {
+enum MainMenuUiNewCharHoverMode {
     MMUI_NEW_CHAR_HOVER_MODE_BACKGROUND,
     MMUI_NEW_CHAR_HOVER_MODE_GENDER,
     MMUI_NEW_CHAR_HOVER_MODE_RACE,
-} MainMenuUiNewCharHoverMode;
+};
 
 struct S64B870 {
     /* 0000 */ tig_art_id_t art_id;

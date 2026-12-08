@@ -5,7 +5,7 @@
 #include "game/timeevent.h"
 #include "game/written.h"
 
-typedef enum UiMessageType {
+enum UiMessageType {
     UI_MSG_TYPE_LEVEL,
     UI_MSG_TYPE_POISON,
     UI_MSG_TYPE_CURSE,
@@ -21,7 +21,7 @@ typedef enum UiMessageType {
     UI_MSG_TYPE_STAT,
     UI_MSG_TYPE_SCHEMATIC,
     UI_MSG_TYPE_COUNT,
-} UiMessageType;
+};
 
 struct UiMessage {
     int type;
@@ -31,14 +31,14 @@ struct UiMessage {
     int64_t field_10;
 };
 
-typedef enum UiPrimaryButton {
+enum UiPrimaryButton {
     UI_PRIMARY_BUTTON_CHAR,
     UI_PRIMARY_BUTTON_LOGBOOK,
     UI_PRIMARY_BUTTON_TOWNMAP,
     UI_PRIMARY_BUTTON_WORLDMAP,
     UI_PRIMARY_BUTTON_INVENTORY,
     UI_PRIMARY_BUTTON_COUNT,
-} UiPrimaryButton;
+};
 
 // TODO: Remove forward declarations.
 typedef struct Packet81 Packet81;

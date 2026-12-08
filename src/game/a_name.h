@@ -2,7 +2,7 @@
 
 #include "game/obj.h"
 
-typedef enum TileSoundType {
+enum TileSoundType {
     TILE_SOUND_DIRT,
     TILE_SOUND_SAND,
     TILE_SOUND_SNOW,
@@ -10,7 +10,7 @@ typedef enum TileSoundType {
     TILE_SOUND_WATER,
     TILE_SOUND_WOOD,
     TILE_SOUND_COUNT,
-} TileSoundType;
+};
 
 bool a_name_tile_init(void);
 void a_name_tile_exit(void);

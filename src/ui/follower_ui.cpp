@@ -24,7 +24,7 @@
  * Menu labels for each command is loaded from "mes\follower_ui.mes", keyed by
  * command index.
  */
-typedef enum FollowerUiCommand {
+enum FollowerUiCommand {
     FOLLOWER_UI_COMMAND_WALK,
     FOLLOWER_UI_COMMAND_ATTACK,
     FOLLOWER_UI_COMMAND_STAY_CLOSE,
@@ -34,7 +34,7 @@ typedef enum FollowerUiCommand {
     FOLLOWER_UI_COMMAND_INVENTORY,
     FOLLOWER_UI_COMMAND_CHARACTER_SHEET,
     FOLLOWER_UI_COMMAND_COUNT,
-} FollowerUiCommand;
+};
 
 /**
  * The maximum number of followers visible at one time in the panel.
@@ -47,12 +47,12 @@ typedef enum FollowerUiCommand {
 /**
  * Indices for the non-portrait UI buttons that appear below the slot area.
  */
-typedef enum FollowerUiButton {
+enum FollowerUiButton {
     FOLLOWER_UI_BUTTON_TOGGLE = FOLLOWER_UI_SLOTS,
     FOLLOWER_UI_BUTTON_SCROLL_UP,
     FOLLOWER_UI_BUTTON_SCROLL_DOWN,
     FOLLOWER_UI_BUTTON_COUNT,
-} FollowerUiButton;
+};
 
 /**
  * Initial allocation size for the followers array.

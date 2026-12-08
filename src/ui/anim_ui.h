@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum AnimUiEventType {
+enum AnimUiEventType {
     ANIM_UI_EVENT_TYPE_UPDATE_HEALTH_BAR,
     ANIM_UI_EVENT_TYPE_UPDATE_FATIGUE_BAR,
     ANIM_UI_EVENT_TYPE_2,
@@ -18,7 +18,7 @@ typedef enum AnimUiEventType {
     ANIM_UI_EVENT_TYPE_REFRESH_COMBAT_UI,
     ANIM_UI_EVENT_TYPE_END_RANDOM_ENCOUNTER,
     ANIM_UI_EVENT_TYPE_HIDE_COMPACT_UI,
-} AnimUiEventType;
+};
 
 bool anim_ui_init(GameInitInfo* init_info);
 void anim_ui_exit(void);

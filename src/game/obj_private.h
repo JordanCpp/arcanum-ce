@@ -7,7 +7,7 @@
 #include "game/sa.h"
 #include "game/script.h"
 
-typedef enum ObjDataType {
+enum ObjDataType {
     OD_TYPE_INVALID = 0,
     OD_TYPE_BEGIN = 1,
     OD_TYPE_END = 2,
@@ -24,7 +24,7 @@ typedef enum ObjDataType {
     OD_TYPE_HANDLE_ARRAY = 13,
     OD_TYPE_PTR = 14,
     OD_TYPE_PTR_ARRAY = 15,
-} ObjDataType;
+};
 
 struct WriteBuffer {
     uint8_t* base;

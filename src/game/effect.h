@@ -10,7 +10,7 @@
 #define EFFECT_ENCUMBRANCE 158
 #define EFFECT_FEMALE 330
 
-typedef enum EffectCause {
+enum EffectCause {
     EFFECT_CAUSE_RACE,
     EFFECT_CAUSE_BACKGROUND,
     EFFECT_CAUSE_CLASS,
@@ -22,7 +22,7 @@ typedef enum EffectCause {
     EFFECT_CAUSE_TECH,
     EFFECT_CAUSE_GENDER,
     EFFECT_CAUSE_COUNT,
-} EffectCause;
+};
 
 extern const char* effect_cause_lookup_tbl[EFFECT_CAUSE_COUNT];
 

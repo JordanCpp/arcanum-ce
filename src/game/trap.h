@@ -5,16 +5,16 @@
 #include "game/script.h"
 #include "game/timeevent.h"
 
-typedef enum TrapType {
+enum TrapType {
     TRAP_TYPE_INVALID,
     TRAP_TYPE_NONMAGICAL,
     TRAP_TYPE_MAGICAL,
-} TrapType;
+};
 
-typedef enum TrapKnownReason {
+enum TrapKnownReason {
     TRAP_KNOWN_SPOTTED,
     TRAP_KNOWN_PLACED,
-} TrapKnownReason;
+};
 
 bool trap_init(GameInitInfo* init_info);
 void trap_exit(void);

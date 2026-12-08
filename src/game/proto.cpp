@@ -19,7 +19,7 @@
 #include "game/stat.h"
 #include "game/tech.h"
 
-typedef enum ProtoField {
+enum ProtoField {
     PROTO_F_DESCRIPTION,
     PROTO_F_INTERNAL_NAME,
     PROTO_F_LEVEL,
@@ -58,7 +58,7 @@ typedef enum ProtoField {
     PROTO_F_AUTO_LEVEL_SCHEME,
     PROTO_F_CATEGORY,
     PROTO_F_COUNT,
-} ProtoField;
+};
 
 static ObjectType sub_4685D0(int description);
 static int sub_468600(ObjectType object_type);

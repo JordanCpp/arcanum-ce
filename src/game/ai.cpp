@@ -35,7 +35,7 @@
 
 #define AI_PARAMS_MAX 17
 
-typedef union AiParams {
+union AiParams {
     struct {
         /* 0000 */ int field_0; // Percentage of NPC hit points below which NPC will flee.
         /* 0004 */ int field_4; // Number of people besides PC beyond which NPC will flee.
@@ -56,7 +56,7 @@ typedef union AiParams {
         /* 0040 */ int field_40; // The NPC can open portals if this is nonzero and cannot if it is zero.
     };
     int values[AI_PARAMS_MAX];
-} AiParams;
+};
 
 struct Ai {
     /* 0000 */ int64_t obj;

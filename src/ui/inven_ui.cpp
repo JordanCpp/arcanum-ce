@@ -34,21 +34,21 @@
 #include "ui/spell_ui.h"
 #include "ui/tb_ui.h"
 
-typedef enum InvenUiPanel {
+enum InvenUiPanel {
     INVEN_UI_PANEL_INVENTORY,
     INVEN_UI_PANEL_PAPERDOLL,
-} InvenUiPanel;
+};
 
-typedef enum InvenUiSummary {
+enum InvenUiSummary {
     INVEN_UI_SUMMARY_WEIGHT,
     INVEN_UI_SUMMARY_ENCUMBRANCE,
     INVEN_UI_SUMMARY_INFO_SPEED,
-} InvenUiSummary;
+};
 
-typedef enum InvenUiTotalStat {
+enum InvenUiTotalStat {
     INVEN_UI_TOTAL_ATTACK,
     INVEN_UI_TOTAL_DEFENSE,
-} InvenUiTotalStat;
+};
 
 struct S5754C0 {
     /* 0000 */ int x;

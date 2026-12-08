@@ -18,20 +18,20 @@ struct CombatCallbacks {
     CombatCallbackF10 field_10;
 };
 
-typedef enum Loudness {
+enum Loudness {
     LOUDNESS_SILENT,
     LOUDNESS_NORMAL,
     LOUDNESS_LOUD,
     LOUDNESS_COUNT,
-} Loudness;
+};
 
-typedef enum HitLocation {
+enum HitLocation {
     HIT_LOC_TORSO,
     HIT_LOC_HEAD,
     HIT_LOC_ARM,
     HIT_LOC_LEG,
     HIT_LOC_COUNT,
-} HitLocation;
+};
 
 // clang-format off
 #define CF_AIM                  0x00000001

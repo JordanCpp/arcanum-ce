@@ -27,10 +27,10 @@
 #include "game/tf.h"
 #include "game/ui.h"
 
-typedef enum FatigueEventType {
+enum FatigueEventType {
     FATIGUE_EVENT_RECOVERY,
     FATIGUE_EVENT_DAMAGE,
-} FatigueEventType;
+};
 
 static void critter_disband_internal(int64_t obj);
 static bool fatigue_timeevent_check(TimeEvent* timeevent);

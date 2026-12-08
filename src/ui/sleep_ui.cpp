@@ -16,7 +16,7 @@
 #include "ui/anim_ui.h"
 #include "ui/intgame.h"
 
-typedef enum SleepUiOption {
+enum SleepUiOption {
     SLEEP_UI_OPTION_ONE_HOUR,
     SLEEP_UI_OPTION_TWO_HOURS,
     SLEEP_UI_OPTION_FOUR_HOURS,
@@ -26,7 +26,7 @@ typedef enum SleepUiOption {
     SLEEP_UI_OPTION_UNTIL_EVENING,
     SLEEP_UI_OPTION_UNTIL_HEALED,
     SLEEP_UI_OPTION_COUNT,
-} SleepUiOption;
+};
 
 /**
  * As opposed to sleeping, waiting does not recover health, so "Until Healed"

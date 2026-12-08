@@ -10,7 +10,7 @@
 #include "game/text_filter.h"
 #include "game/ui.h"
 
-typedef enum BroadcastCommandType {
+enum BroadcastCommandType {
     BROADCAST_CMD_TYPE_NONE,
     BROADCAST_CMD_TYPE_LEAVE,
     BROADCAST_CMD_TYPE_WAIT,
@@ -26,7 +26,7 @@ typedef enum BroadcastCommandType {
     BROADCAST_CMD_TYPE_BACK_OFF,
     BROADCAST_CMD_TYPE_FOLLOW_OTHER,
     BROADCAST_CMD_TYPE_COUNT,
-} BroadcastCommandType;
+};
 
 struct BroadcastCommand {
     char* str;

@@ -2,21 +2,21 @@
 
 #include "game/context.h"
 
-typedef enum TextFloaterType {
+enum TextFloaterType {
     TF_TYPE_WHITE,
     TF_TYPE_RED,
     TF_TYPE_GREEN,
     TF_TYPE_BLUE,
     TF_TYPE_YELLOW,
     TF_TYPE_COUNT,
-} TextFloaterType;
+};
 
-typedef enum TextFloaterLevel {
+enum TextFloaterLevel {
     TF_LEVEL_NEVER,
     TF_LEVEL_MINIMAL,
     TF_LEVEL_VERBOSE,
     TF_LEVEL_COUNT,
-} TextFloaterLevel;
+};
 
 bool tf_init(GameInitInfo* init_info);
 void tf_resize(GameResizeInfo* resize_info);

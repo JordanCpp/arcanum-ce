@@ -69,7 +69,7 @@
 #define MAX_MESSAGE_HISTORY_ITEMS 10
 #define MAX_MESSAGE_HISTORY_STRING_SIZE 200
 
-typedef enum IntgameCounter {
+enum IntgameCounter {
     INTGAME_COUNTER_HEALTH,
     INTGAME_COUNTER_FATIGUE,
     INTGAME_COUNTER_FATE,
@@ -77,35 +77,35 @@ typedef enum IntgameCounter {
     INTGAME_COUNTER_MANA,
     INTGAME_COUNTER_POISON,
     INTGAME_COUNTER_COUNT,
-} IntgameCounter;
+};
 
-typedef enum IntgamePrimaryButton {
+enum IntgamePrimaryButton {
     INTGAME_PRIMARY_BUTTON_LOGBOOK,
     INTGAME_PRIMARY_BUTTON_CHAR,
     INTGAME_PRIMARY_BUTTON_INVENTORY,
     INTGAME_PRIMARY_BUTTON_MAP,
     INTGAME_PRIMARY_BUTTON_FATE,
     INTGAME_PRIMARY_BUTTON_COUNT,
-} IntgamePrimaryButton;
+};
 
-typedef enum IntgameSecondaryButton {
+enum IntgameSecondaryButton {
     INTGAME_SECONDARY_BUTTON_SKILLS,
     INTGAME_SECONDARY_BUTTON_SPELLS,
     INTGAME_SECONDARY_BUTTON_COMBAT,
     INTGAME_SECONDARY_BUTTON_SCHEMATICS,
     INTGAME_SECONDARY_BUTTON_COUNT,
-} IntgameSecondaryButton;
+};
 
-typedef enum IntgameQuantityButton {
+enum IntgameQuantityButton {
     INTGAME_QUANTITY_BUTTON_TAKE_ALL,
     INTGAME_QUANTITY_BUTTON_PLUS,
     INTGAME_QUANTITY_BUTTON_MINUS,
     INTGAME_QUANTITY_BUTTON_OK,
     INTGAME_QUANTITY_BUTTON_CANCEL,
     INTGAME_QUANTITY_BUTTON_COUNT,
-} IntgameQuantityButton;
+};
 
-typedef enum IntgamePenalty {
+enum IntgamePenalty {
     INTGAME_PENALTY_MSR,
     INTGAME_PENALTY_RANGE,
     INTGAME_PENALTY_PERCEPTION,
@@ -115,7 +115,7 @@ typedef enum IntgamePenalty {
     INTGAME_PENALTY_BLOCKED_SHOT,
     INTGAME_PENALTY_MAGIC_TECH,
     INTGAME_PENALTY_COUNT,
-} IntgamePenalty;
+};
 
 #define INTGAME_PENALTY_SLOTS 6
 

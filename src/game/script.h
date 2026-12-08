@@ -3,7 +3,7 @@
 #include "game/context.h"
 #include "game/timeevent.h"
 
-typedef enum ScriptAttachmentPoint {
+enum ScriptAttachmentPoint {
     SAP_EXAMINE,
     SAP_USE,
     SAP_DESTROY,
@@ -40,9 +40,9 @@ typedef enum ScriptAttachmentPoint {
     SAP_CAUGHT_THIEF,
     SAP_CRITICAL_HIT,
     SAP_CRITICAL_MISS,
-} ScriptAttachmentPoint;
+};
 
-typedef enum ScriptFocusObject {
+enum ScriptFocusObject {
     SFO_TRIGGERER,
     SFO_ATTACHEE,
     SFO_EVERY_FOLLOWER,
@@ -67,9 +67,9 @@ typedef enum ScriptFocusObject {
     SFO_PLAYER,
     SFO_EVERY_ITEM_IN_VICINITY,
     SFO_ANY_ITEM_IN_VICINITY,
-} ScriptFocusObject;
+};
 
-typedef enum ScriptValueType {
+enum ScriptValueType {
     SVT_COUNTER,
     SVT_GL_VAR,
     SVT_LC_VAR,
@@ -77,7 +77,7 @@ typedef enum ScriptValueType {
     SVT_GL_FLAG,
     SVT_PC_VAR,
     SVT_PC_FLAG,
-} ScriptValueType;
+};
 
 typedef unsigned int ScriptFlags;
 
@@ -91,7 +91,7 @@ typedef unsigned int ScriptFlags;
 #define SF_RADIUS_FIVE 0x0080u
 #define SF_TELEPORT_TRIGGER 0x0100u
 
-typedef enum ScriptConditionType {
+enum ScriptConditionType {
     SCT_TRUE,
     SCT_DAYTIME,
     SCT_HAS_GOLD,
@@ -145,9 +145,9 @@ typedef enum ScriptConditionType {
     SCT_ITEMS_ARE_BEING_REWIELDED,
     SCT_PROWLING,
     SCT_WAITING_FOR_LEADER,
-} ScriptConditionType;
+};
 
-typedef enum ScriptActionType {
+enum ScriptActionType {
     SAT_DO_NOTHING,
     SAT_RETURN_AND_SKIP_DEFAULT,
     SAT_RETURN_AND_RUN_DEFAULT,
@@ -290,7 +290,7 @@ typedef enum ScriptActionType {
     SAT_SET_AUTOLEVEL_SCHEME,
     SAT_SET_DAY_STANDPOINT_EX,
     SAT_SET_NIGHT_STANDPOINT_EX,
-} ScriptActionType;
+};
 
 typedef void (*ScriptStartDialogFunc)(int64_t pc_obj, int64_t npc_obj, int script_num, int script_line, int num);
 typedef void (*ScriptFloatLineFunc)(int64_t npc_obj, int64_t pc_obj, const char* str, int speech_id);

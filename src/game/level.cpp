@@ -39,11 +39,11 @@
 #define LEVEL_SCHEME_TECH_MAX TECH_COUNT
 #define LEVEL_SCHEME_MISC_MAX 2
 
-typedef enum AutoLevelError {
+enum AutoLevelError {
     AUTO_LEVEL_OK,
     AUTO_LEVEL_INSUFFIICIENT_POINTS,
     AUTO_LEVEL_UPDATE_FAILED,
-} AutoLevelError;
+};
 
 typedef int (*MiscGetter)(int64_t obj);
 typedef int (*MiscSetter)(int64_t obj, int value);

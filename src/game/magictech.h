@@ -13,16 +13,16 @@
 #define MT_140 140
 #define MT_SPELL_COUNT 223
 
-typedef enum MagicTechAction {
+enum MagicTechAction {
     MAGICTECH_ACTION_BEGIN,
     MAGICTECH_ACTION_MAINTAIN,
     MAGICTECH_ACTION_END,
     MAGICTECH_ACTION_CALLBACK,
     MAGICTECH_ACTION_END_CALLBACK,
     MAGICTECH_ACTION_COUNT,
-} MagicTechAction;
+};
 
-typedef enum MagicTechEyeCandyType {
+enum MagicTechEyeCandyType {
     MAGICTECH_EYE_CANDY_TYPE_CASTING,
     MAGICTECH_EYE_CANDY_TYPE_PROJECTILE,
     MAGICTECH_EYE_CANDY_TYPE_DESTINATION,
@@ -30,13 +30,13 @@ typedef enum MagicTechEyeCandyType {
     MAGICTECH_EYE_CANDY_TYPE_SECONDARY_CASTING,
     MAGICTECH_EYE_CANDY_TYPE_DAMAGE,
     MAGICTECH_EYE_CANDY_TYPE_COUNT,
-} MagicTechEyeCandyType;
+};
 
 #define MAGICTECH_FX_COMBAT_TOGGLE 223
 #define MAGICTECH_FX_RESURRECT 643
 #define MAGICTECH_FX_CHEST_BREAK 1203
 
-typedef enum MagicTechComponent {
+enum MagicTechComponent {
     MTC_NOOP,
     MTC_AGOAL,
     MTC_AGOALTERMINATE,
@@ -62,7 +62,7 @@ typedef enum MagicTechComponent {
     MTC_TRAITIDX,
     MTC_TRAIT64,
     MTC_USE,
-} MagicTechComponent;
+};
 
 struct MagicTechComponentTrait {
     /* 0004 */ int fld;
@@ -176,7 +176,7 @@ struct MagicTechComponentList {
 };
 
 // NOTE: Usage in 0x4CC310 implies array-like access.
-typedef union MagicTechInfoAI {
+union MagicTechInfoAI {
     struct {
         /* 0000 */ int flee;
         /* 0004 */ int summon;
@@ -190,7 +190,7 @@ typedef union MagicTechInfoAI {
         /* 0024 */ int resurrect;
     };
     int values[10];
-} MagicTechInfoAI;
+};
 
 struct MagicTechResistance {
     int stat;

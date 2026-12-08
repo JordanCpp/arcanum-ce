@@ -31,11 +31,11 @@
 typedef bool (*GameExtraSaveFunc)(void);
 typedef bool (*GameExtraLoadFunc)(void);
 
-typedef enum GameDifficulty {
+enum GameDifficulty {
     GAME_DIFFICULTY_EASY,
     GAME_DIFFICULTY_NORMAL,
     GAME_DIFFICULTY_HARD,
-} GameDifficulty;
+};
 
 struct GameModuleList {
     unsigned int count;
@@ -49,10 +49,10 @@ struct GameSaveList {
     char** names;
 };
 
-typedef enum GameSaveListOrder {
+enum GameSaveListOrder {
     GAME_SAVE_LIST_ORDER_DATE,
     GAME_SAVE_LIST_ORDER_NAME,
-} GameSaveListOrder;
+};
 
 struct GameSaveInfo {
     /* 0000 */ int version;

@@ -11,11 +11,11 @@
 #define BLEND_COUNT 7
 #define SCALE_COUNT 8
 
-typedef enum EffectType {
+enum EffectType {
     EFFECT_TYPE_TRANSLUCENCY,
     EFFECT_TYPE_TINTING,
     EFFECT_TYPE_COUNT,
-} EffectType;
+};
 
 static bool sub_4CD9C0(AnimFxListEntry* entry, int64_t obj);
 static void sub_4CDCD0(AnimFxList* list);

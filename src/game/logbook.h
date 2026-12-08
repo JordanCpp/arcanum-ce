@@ -2,7 +2,7 @@
 
 #include "game/context.h"
 
-typedef enum LogbookKill {
+enum LogbookKill {
     LBK_TOTAL_KILLS,
     LBK_MOST_POWERFUL_NAME,
     LBK_MOST_POWERFUL_LEVEL,
@@ -17,14 +17,14 @@ typedef enum LogbookKill {
     LBK_MOST_TECH_NAME,
     LBK_MOST_TECH_VALUE,
     LBK_COUNT,
-} LogbookKill;
+};
 
-typedef enum LogbookInjury {
+enum LogbookInjury {
     LBI_BLINDED,
     LBI_CRIPPLED_ARM,
     LBI_CRIPPLED_LEG,
     LBI_SCARRED,
-} LogbookInjury;
+};
 
 void logbook_add_kill(int64_t pc_obj, int64_t npc_obj);
 void logbook_get_kills(int64_t pc_obj, int* values);

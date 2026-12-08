@@ -7,21 +7,21 @@ typedef int tig_sound_handle_t;
 
 #define TIG_SOUND_HANDLE_INVALID ((tig_sound_handle_t)(-1))
 
-typedef enum TigSoundType {
+enum TigSoundType {
     TIG_SOUND_TYPE_EFFECT,
     TIG_SOUND_TYPE_MUSIC,
     TIG_SOUND_TYPE_VOICE,
     TIG_SOUND_TYPE_COUNT,
-} TigSoundType;
+};
 
 // Represents the size of positional sound.
-typedef enum TigSoundPositionalSize {
+enum TigSoundPositionalSize {
     TIG_SOUND_SIZE_SMALL,
     TIG_SOUND_SIZE_MEDIUM,
     TIG_SOUND_SIZE_LARGE,
     TIG_SOUND_SIZE_EXTRA_LARGE,
     TIG_SOUND_SIZE_COUNT,
-} TigSoundPositionalSize;
+};
 
 // Signature of a callback used by `tig_sound_enumerate_positional`.
 typedef void (*TigSoundEnumerateFunc)(tig_sound_handle_t sound_handle);

@@ -19,14 +19,14 @@
 #include "game/stat.h"
 #include "game/ui.h"
 
-typedef enum TrapEyeCandyType {
+enum TrapEyeCandyType {
     TRAP_EYE_CANDY_TYPE_TRIGGER_EFFECT,
     TRAP_EYE_CANDY_TYPE_VICTIM_EFFECT,
     TRAP_EYE_CANDY_TYPE_SPOTTED,
     TRAP_EYE_CANDY_TYPE_COUNT,
-} TrapEyeCandyType;
+};
 
-typedef enum TrapScript {
+enum TrapScript {
     TRAP_SCRIPT_MAGICAL = 30000,
     TRAP_SCRIPT_MECHANICAL = 30001,
     TRAP_SCRIPT_ARROW = 30002,
@@ -39,7 +39,7 @@ typedef enum TrapScript {
     TRAP_SCRIPT_COUNT,
     TRAP_SCRIPT_FIRST = TRAP_SCRIPT_MAGICAL,
     TRAP_SCRIPT_LAST = TRAP_SCRIPT_POISON,
-} TrapScript;
+};
 
 static int trap_type_from_scr(Script* scr);
 static void trap_remove_internal(int64_t trap_obj);
